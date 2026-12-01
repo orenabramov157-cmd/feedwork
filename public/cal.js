@@ -23,6 +23,14 @@
   var script = document.createElement('script');
   script.src = 'https://assets.calendly.com/assets/external/widget.js'; script.async = true;
   script.onerror = function () { mount.innerHTML = fallback; mount.prepend(direct); };
+  /* the widget script only builds calendars on its own if it is on the page before the page
+     finishes loading; added late, as here, it has to be told to build this one */
+  script.onload = function () {
+    if (window.Calendly && typeof window.Calendly.initInlineWidget === 'function' && !box.querySelector('iframe')) {
+      box.removeAttribute('data-url');
+      window.Calendly.initInlineWidget({ url: url.href, parentElement: box });
+    }
+  };
   document.head.appendChild(script);
   if (window.posthog) window.posthog.capture('book_call_view');
 })();

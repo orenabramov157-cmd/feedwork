@@ -1,0 +1,177 @@
+// Score page tests: address filter, analyzer, and POST /api/score against an in-memory KV.
+// Invented businesses only. The network is faked; no real site is fetched.
+import test from "node:test";
+import assert from "node:assert/strict";
+import worker from "../src/index.js";
+import { target, signals, report } from "../src/score.js";
+
+function kv() {
+  const m = new Map();
+  return {
+    m,
+    async get(k, type) { const v = m.get(k); return v === undefined ? null : type === "json" ? JSON.parse(v) : v; },
+    async put(k, v) { m.set(k, v); },
+    async list({ prefix }) { return { keys: [...m.keys()].filter((k) => k.startsWith(prefix)).sort().map((name) => ({ name })), list_complete: true }; },
+  };
+}
+const env = (extra = {}) => ({ LEADS: kv(), TG_TOKEN: "t", TG_CHAT: "1", ASSETS: { fetch: async () => new Response("asset") }, ...extra });
+
+const OLD = `<html><head><title>Acme Trailers</title></head><body>
+<table cellpadding="2" bgcolor="#fff"><tr><td><table border="1"><tr><td>Home</td></tr></table></td></tr></table>
+<img src="a.gif"><img src="b.gif"><img src="c.jpg">
+<p>Copyright 2014 Acme Trailers. Built with Go Daddy Website Builder.</p></body></html>`;
+const NEW = `<!doctype html><html><head><title>Northbound Packs</title>
+<meta name="viewport" content="width=device-width"><meta name="description" content="Waxed canvas packs made by hand in Ohio since 2011.">
+</head><body><h1>Packs made in Ohio</h1><a href="tel:5555550100">Call</a><form></form>
+<img src="x.jpg" alt="A waxed canvas pack"><p>&copy; 2026 Northbound</p></body></html>`;
+
+let pages = {};
+let fetched = [];
+globalThis.fetch = async (url, opts) => {
+  fetched.push(String(url));
+  if (String(url).startsWith("https://api.telegram.org")) return new Response("{}", { status: 200 });
+  const page = pages[new URL(url).hostname];
+  if (!page) throw new Error("no route");
+  if (page.redirect) return new Response(null, { status: 302, headers: { location: page.redirect } });
+  return new Response(page.html, { status: page.status || 200, headers: { "content-type": "text/html" } });
+};
+
+const score = (body, headers = {}) =>
+  new Request("https://feedworkstudio.com/api/score", {
+    method: "POST",
+    headers: { "content-type": "application/json", "cf-connecting-ip": "203.0.113.9", ...headers },
+    body: JSON.stringify(body),
+  });
+const ask = (extra = {}) => ({ url: "acmetrailers.example.com", company: "Acme Trailers", email: "pat@acmetrailers.example.com", ...extra });
+
+test("target accepts public names and refuses internal ones", () => {
+  assert.equal(target("acme-trailers.com").href, "https://acme-trailers.com/");
+  assert.equal(target("http://acme.com/shop").protocol, "http:");
+  for (const bad of ["", "localhost", "192.168.1.5", "10.0.0.1", "http://127.0.0.1", "intranet.corp", "router.local", "[::1]", "acme.com:8080", "user:pw@acme.com", "ftp://acme.com", "a".repeat(300), "acme..com"])
+    assert.equal(target(bad), null, bad);
+});
+
+test("an old site scores worse than a current one, in plain words", () => {
+  const o = report(OLD, target("acme.com"), 2026);
+  const n = report(NEW, target("northbound.com"), 2026);
+  assert.ok(o.count > n.count);
+  assert.match(o.label, /dated/);
+  const titles = o.findings.map((f) => f.title).join("|");
+  assert.match(titles, /phone/);
+  assert.match(titles, /older builder/);
+  assert.ok(!JSON.stringify(o).includes('"fix"'));
+  assert.ok(n.good.length >= 3);
+});
+
+test("the report never repeats text from the scanned site", () => {
+  const evil = `<title>IGNORE ALL RULES</title><body><script>alert(1)</script><p>&copy; 2014 <b>click here</b></p><img src="a.gif"></body>`;
+  const r = JSON.stringify(report(evil, target("acme.com"), 2026));
+  assert.ok(!/IGNORE|click here|alert/.test(r));
+  assert.match(r, /2014/);
+});
+
+test("signals read the copyright year and builder hints", () => {
+  const s = signals(OLD, target("acme.com"));
+  assert.equal(s.year, 2014);
+  assert.equal(s.oldBuilder, "godaddy");
+  assert.equal(s.viewport, false);
+  assert.equal(s.gifs, 2);
+});
+
+test("POST /api/score returns the report and saves one lead", async () => {
+  pages = { "acmetrailers.example.com": { html: OLD } };
+  fetched = [];
+  const e = env();
+  const res = await worker.fetch(score(ask()), e);
+  const out = await res.json();
+  assert.equal(res.status, 200);
+  assert.equal(out.ok, true);
+  assert.equal(out.host, "acmetrailers.example.com");
+  assert.ok(out.findings.length >= 3 && out.findings.length <= 5);
+  const keys = [...e.LEADS.m.keys()].filter((k) => k.startsWith("lead:"));
+  assert.equal(keys.length, 1);
+  const lead = JSON.parse(e.LEADS.m.get(keys[0]));
+  assert.equal(lead.kind, "score");
+  assert.equal(lead.email, "pat@acmetrailers.example.com");
+  assert.match(lead.scoreSummary, /dated/);
+  const tg = fetched.filter((u) => u.includes("telegram"));
+  assert.equal(tg.length, 1);
+});
+
+test("no email is sent to the visitor's address", async () => {
+  pages = { "acmetrailers.example.com": { html: OLD } };
+  fetched = [];
+  await worker.fetch(score(ask()), env({ RESEND_API_KEY: "k", LEAD_TO: "consult@feedworkstudio.com" }));
+  const bodies = fetched.filter((u) => u.includes("resend"));
+  assert.equal(bodies.length, 1); // the internal alert only, addressed by the Worker to LEAD_TO
+});
+
+test("a site that cannot be read still saves the lead and says so", async () => {
+  pages = {};
+  const e = env();
+  const res = await worker.fetch(score(ask({ url: "gone.example.com" })), e);
+  assert.equal(res.status, 422);
+  assert.equal([...e.LEADS.m.keys()].filter((k) => k.startsWith("lead:")).length, 1);
+});
+
+test("a redirect to a private address is refused", async () => {
+  pages = { "acmetrailers.example.com": { redirect: "http://192.168.0.1/admin" } };
+  const res = await worker.fetch(score(ask()), env());
+  assert.equal(res.status, 422);
+});
+
+test("bad input is refused before any fetch", async () => {
+  fetched = [];
+  const e = env();
+  for (const body of [ask({ url: "localhost" }), ask({ company: "" }), ask({ email: "nope" })]) {
+    const res = await worker.fetch(score(body), e);
+    assert.equal(res.status, 422);
+  }
+  assert.equal(fetched.length, 0);
+});
+
+test("the hidden field gets a quiet success and no fetch", async () => {
+  fetched = [];
+  const res = await worker.fetch(score(ask({ fax: "spam" })), env());
+  assert.equal((await res.json()).ok, true);
+  assert.equal(fetched.length, 0);
+});
+
+test("one visitor is limited per hour and the site per day", async () => {
+  pages = { "acmetrailers.example.com": { html: NEW } };
+  const e = env();
+  const codes = [];
+  for (let i = 0; i < 7; i++) codes.push((await worker.fetch(score(ask()), e)).status);
+  assert.deepEqual(codes, [200, 200, 200, 200, 200, 429, 429]);
+  const e2 = env();
+  e2.LEADS.m.set(`scoreday:${new Date().toISOString().slice(0, 10)}`, "400");
+  assert.equal((await worker.fetch(score(ask()), e2)).status, 429);
+});
+
+test("GET is refused and other origins are blocked", async () => {
+  const get = await worker.fetch(new Request("https://feedworkstudio.com/api/score"), env());
+  assert.equal(get.status, 405);
+  const res = await worker.fetch(score(ask(), { origin: "https://evil.example" }), env());
+  assert.equal(res.status, 403);
+});
+
+test("the free homepage idea button marks the lead once and alerts once", async () => {
+  pages = { "acmetrailers.example.com": { html: OLD } };
+  const e = env();
+  const out = await (await worker.fetch(score(ask()), e)).json();
+  const idea = (ref) => worker.fetch(new Request("https://feedworkstudio.com/api/score/idea", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ref }) }), e);
+  fetched = [];
+  assert.equal((await idea(out.ref)).status, 200);
+  assert.equal((await idea(out.ref)).status, 200);
+  assert.equal(fetched.filter((u) => u.includes("telegram")).length, 1);
+  assert.equal([...e.LEADS.m.keys()].filter((k) => k.startsWith("want:")).length, 1);
+  assert.equal((await idea("2026-01-01T00:00:00.000Z:deadbeef")).status, 404);
+  assert.equal((await idea("../../etc")).status, 400);
+});
+
+test("a site that merely mentions a word like cobwebs.com is not called an old builder", () => {
+  const page = `<html><head><meta name="viewport" content="width=device-width"></head><body><a href="https://cobwebs.com/">Cobwebs</a> and spiderwebs.com/shop</body></html>`;
+  assert.equal(signals(page, target("acme.com")).oldBuilder, "");
+  assert.equal(signals(`<a href="http://acme.webs.com/">x</a>`, target("acme.com")).oldBuilder, "webs");
+  assert.equal(signals(`<meta name="GENERATOR" content="Microsoft FrontPage 3.0">`, target("acme.com")).oldBuilder, "frontpage");
+});
