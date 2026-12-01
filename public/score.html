@@ -10,79 +10,53 @@
 <meta property="og:url" content="https://feedworkstudio.com/score">
 <meta property="og:site_name" content="Feedwork Studio">
 <meta property="og:title" content="Free website score · Feedwork Studio">
-<meta property="og:description" content="Paste your website address and see, in plain words, what looks dated or is holding the site back.">
+<meta property="og:description" content="Paste your website address and see, in plain words, what looks dated or is holding the site back. Free, takes about ten seconds.">
 <meta property="og:image" content="https://feedworkstudio.com/og.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Jost:wght@400;500;600;700&family=Instrument+Sans:wght@400;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="journey.css">
-<link rel="stylesheet" href="score.css?v=6">
-<script src="/journey.js" defer></script>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=1">
+<link rel="stylesheet" href="/score.css?v=1">
 <script src="/fw.js" defer></script>
-<script src="/score.js?v=6" defer></script>
+<script src="/journey.js" defer></script>
 </head>
-<body class="journey"><a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <div class="nav-in">
-    <a class="mark" href="/"><svg class="mark-sq" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="10" y="8" width="34" height="34" rx="4" fill="#12358F" transform="rotate(-8 27 25)"/><rect x="20" y="16" width="34" height="34" rx="4" fill="#E7DFCC" stroke="#12358F" stroke-width="2" transform="rotate(8 37 33)"/></svg><b>Feedwork</b></a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="/#process">Process</a>
-      <a href="/#built">How it's built</a>
-      <a href="/websites">Websites</a>
-      <a href="/consult">Consult</a>
-      <a href="/score" class="nav-score">Free score</a>
-    </nav>
-<details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="/">Home</a><a href="/websites">Websites</a><a href="/consult">Consult</a><a href="/score">Free score</a><a href="/call">Book a call</a><a href="/start">Start a project</a></nav></details>    <a class="cta" href="/start">Start a project</a>
-  </div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav pad">
+  <a class="mark" href="/">Feedwork</a>
+  <nav class="links" aria-label="Main navigation"><a href="/websites">Websites</a><a href="/ads">Ad creative</a><a href="/score" aria-current="page">Free score</a></nav>
+  <div class="side"><a class="go" href="/start">Start a project</a>
+  <details class="mm mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="/">Home</a><a href="/websites">Websites</a><a href="/ads">Ad creative</a><a href="/score" aria-current="page">Free score</a><a href="/call">Book a call</a><a href="/start">Start a project</a></nav></details></div>
 </header>
-<main id="main" class="j-wrap sc">
-<section class="sc-wrap" id="scoreIntro">
-  <div class="sc-left">
-    <p class="sc-kick">Free website score · 10 seconds</p>
-    <h1 class="sc-h1">See your site the way <em>a customer does.</em></h1>
-    <p class="sc-lead">Paste your address. You see your homepage on a phone, and what may be costing you calls.</p>
-    <div class="sc-sample" aria-hidden="true">
-      <div><small>Sample result</small><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i></div></div>
-      <span><b>8 of 13</b> checks passed</span>
+<main id="main">
+<section class="rp pad" id="scoreIntro">
+  <div class="rhead"><div><p class="k">Free website score · 10 seconds</p><h1>See your site<span class="o">the way a customer does.</span></h1></div></div>
+  <div class="grid2">
+    <div class="card"><span class="k">Score my website</span>
+      <form id="scoreForm" novalidate>
+        <label class="fl" for="url" style="margin-top:6px">Website address</label><input class="in" id="url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourbrand.com" maxlength="200" aria-describedby="url-error" required><em class="err" id="url-error"></em>
+        <label class="fl" for="company">Business name</label><input class="in" id="company" name="company" type="text" autocomplete="organization" placeholder="Your business" maxlength="160" aria-describedby="company-error" required><em class="err" id="company-error"></em>
+        <label class="fl" for="email">Email</label><input class="in" id="email" name="email" type="email" autocomplete="email" placeholder="you@yourbrand.com" maxlength="160" aria-describedby="email-error" required><em class="err" id="email-error"></em>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="fax" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn" type="submit" id="scoreBtn">Score my website</button>
+        <div class="sc-progress" id="scoreProgress" hidden><i></i></div>
+        <p class="fine" id="scoreNote" role="status" aria-live="polite">Free. We may email you once about your score.</p>
+        <p class="fine"><a href="/privacy">How we use your details</a></p>
+      </form>
+      <noscript><p class="fine">This page needs JavaScript. You can also <a href="mailto:consult@feedworkstudio.com">email us your address</a> and we will look at it by hand.</p></noscript>
     </div>
-    <ol class="sc-steps">
-      <li><i>01</i><b>We read your homepage</b><span>Only the public page. Nothing to install.</span></li>
-      <li><i>02</i><b>You see it on a phone</b><span>With what a visitor runs into.</span></li>
-      <li><i>03</i><b>You decide what’s next</b><span>A free SEO review, if you want one.</span></li>
-    </ol>
-  </div>
-  <div class="sc-card">
-    <div class="sc-cardh"><h2>Score my website</h2><span>Free · 3 fields</span></div>
-    <form id="scoreForm" class="sc-form" novalidate>
-      <label class="sc-f"><span>Website address</span>
-        <input id="url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourbrand.com" maxlength="200" aria-describedby="url-error" required><em class="field-error" id="url-error"></em>
-      </label>
-      <label class="sc-f"><span>Business name</span>
-        <input id="company" name="company" type="text" autocomplete="organization" maxlength="160" aria-describedby="company-error" required><em class="field-error" id="company-error"></em>
-      </label>
-      <label class="sc-f"><span>Email</span>
-        <input id="email" name="email" type="email" autocomplete="email" maxlength="160" aria-describedby="email-error" required><em class="field-error" id="email-error"></em>
-      </label>
-      <label class="hp" aria-hidden="true">Leave this empty<input name="fax" type="text" tabindex="-1" autocomplete="off"></label>
-      <button class="sc-btn" type="submit" id="scoreBtn">Score my website</button>
-      <div class="sc-progress" id="scoreProgress" hidden><i></i></div>
-      <p class="sc-fine" id="scoreNote" role="status" aria-live="polite">We may email you once about your score.</p>
-      <p class="sc-fine"><a href="/privacy">How we use your details</a></p>
-    </form>
-    <noscript><p class="sc-fine">This page needs JavaScript. You can also <a href="mailto:consult@feedworkstudio.com">email us your address</a> and we will look at it by hand.</p></noscript>
+    <div class="prev" aria-hidden="true"><div><span class="tagS">Sample result</span><div class="crop"><div class="phone"><div class="screen"><div class="bar"><b>Not secure</b><span>haldenpottery.example</span></div><div class="port"><img src="/websites/halden-before.jpg" alt="" style="display:block;width:938px;max-width:none;margin-left:-215px"></div><div class="spot-wrap"><div class="lens"><img src="/websites/halden-before.jpg" alt="" style="position:absolute;width:3190px;max-width:none;left:-790px;top:-360px"></div><span class="spot-cap">Zoomed in 3.4x just to read it</span></div></div></div></div></div>
+      <div class="stk"><div class="card big"><span class="k">Checks passed</span><div class="num"><b>6</b><span>of 13</span></div><div class="sg"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="on" style="--d:2"></i><i class="on" style="--d:3"></i><i class="on" style="--d:4"></i><i class="on" style="--d:5"></i><i class="" style="--d:6"></i><i class="" style="--d:7"></i><i class="" style="--d:8"></i><i class="" style="--d:9"></i><i class="" style="--d:10"></i><i class="" style="--d:11"></i><i class="" style="--d:12"></i></div></div><div class="card"><span class="k">By area</span><div class="crow"><b>Phone</b><div class="sg"><i class="on" style="--d:0"></i><i class="" style="--d:1"></i><i class="" style="--d:2"></i></div><em>1 of 3</em></div><div class="crow"><b>Security</b><div class="sg"><i class="" style="--d:0"></i></div><em>0 of 1</em></div><div class="crow"><b>Freshness</b><div class="sg"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="" style="--d:2"></i><i class="" style="--d:3"></i></div><em>2 of 4</em></div><div class="crow"><b>Contact</b><div class="sg"><i class="" style="--d:0"></i></div><em>0 of 1</em></div><div class="crow"><b>Search</b><div class="sg"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="on" style="--d:2"></i><i class="" style="--d:3"></i></div><em>3 of 4</em></div></div></div></div>
   </div>
 </section>
-<div id="scoreOut" class="score-out" hidden tabindex="-1" aria-live="polite"></div>
+<section class="rp pad score-out" id="scoreOut" hidden tabindex="-1" aria-live="polite"></section>
 </main>
-<footer>
-  <div class="foot">
-    <span class="mono">Feedwork Studio</span>
-    <span class="mono"><a href="tel:+19727422543">+1 972-742-2543</a> &nbsp;·&nbsp; <a href="mailto:consult@feedworkstudio.com">consult@feedworkstudio.com</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/terms">Terms</a></span>
-  </div>
-</footer>
+<footer class="ft plain pad"><span>Feedwork Studio</span><span><a href="tel:+19727422543">+1 972-742-2543</a><a href="mailto:consult@feedworkstudio.com">consult@feedworkstudio.com</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span></footer>
+<script src="/score.js?v=7" defer></script>
 </body></html>

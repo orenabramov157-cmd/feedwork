@@ -12,10 +12,8 @@
     <loc>https://feedworkstudio.com/call</loc>
     <lastmod>2026-10-29</lastmod>
   </url>
-  <url>
-    <loc>https://feedworkstudio.com/consult</loc>
-    <lastmod>2026-10-29</lastmod>
-  </url>
+  <url><loc>https://feedworkstudio.com/ads</loc></url>
+  <url><loc>https://feedworkstudio.com/score</loc></url>
   <url><loc>https://feedworkstudio.com/websites</loc></url>
   <url><loc>https://feedworkstudio.com/privacy</loc></url>
   <url><loc>https://feedworkstudio.com/terms</loc></url>

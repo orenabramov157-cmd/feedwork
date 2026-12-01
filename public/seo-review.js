@@ -5,9 +5,11 @@
   try {
     var s = JSON.parse(sessionStorage.getItem('fwScore') || 'null');
     if (s && /^[a-z0-9.-]{3,120}$/.test(String(s.host)) && Number.isInteger(s.passed) && Number.isInteger(s.total) && s.total > 0 && s.total <= 50 && s.passed >= 0 && s.passed <= s.total) {
-      document.getElementById('yourNum').textContent = s.passed + '/' + s.total;
+      document.getElementById('yourNum').textContent = String(s.passed);
+      document.getElementById('yourOf').textContent = 'of ' + s.total;
       document.getElementById('yourHost').textContent = s.host;
-      document.getElementById('yourLine').textContent = 'passed ' + s.passed + ' of ' + s.total + ' checks in your free score.';
+      var bar = document.getElementById('yourBar');
+      for (var i = 0; i < s.total; i++) { var seg = document.createElement('i'); if (i < s.passed) seg.className = 'on'; seg.style.setProperty('--d', i); bar.appendChild(seg); }
       document.getElementById('yourScore').hidden = false;
     }
   } catch (e) { /* no stored score: the page works without it */ }
@@ -21,8 +23,8 @@
   url.searchParams.set('embed_type', 'Inline');
   url.searchParams.set('hide_gdpr_banner', '1');
   url.searchParams.set('hide_event_type_details', '1');
-  url.searchParams.set('primary_color', '1B48C9');
-  url.searchParams.set('text_color', '151310');
+  url.searchParams.set('primary_color', '1a82e1');
+  url.searchParams.set('text_color', '0c2a4d');
   url.searchParams.set('background_color', 'ffffff');
   var wait = document.getElementById('calWait');
   var frame = document.createElement('iframe');
@@ -49,7 +51,7 @@
       var p = document.createElement('p');
       p.textContent = 'The calendar is not loading here. Open it in a new tab to pick a time.';
       wait.appendChild(p);
-      if (direct) { direct.className = 'sc-btn'; direct.textContent = 'Open the calendar'; wait.appendChild(direct); }
+      if (direct) { direct.className = 'btn'; direct.textContent = 'Open the calendar'; wait.appendChild(direct); }
     }
     frame.remove();
     box.classList.add('is-fallback');
