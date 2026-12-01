@@ -66,7 +66,7 @@
 .knife .s{color:#fff}.knife .s .hd{left:7cqw;top:21cqw;font-size:13.6cqw}
 .knife .s .sh{background:linear-gradient(180deg,rgba(10,12,14,.6),rgba(10,12,14,0) 45%)}.knife .s .pill{background:#ff6a3d;color:#16181a}
 @media(max-width:820px){
-  .wtop h1{font-size:14.5vw}.ba .fr{aspect-ratio:1/1}.ba .fr img{object-position:left top}.ba .hl::after{width:46px;height:46px;margin:-23px}.ba .under a{margin:0 14px 0 0}
+  .wtop h1{font-size:14.5vw}.ba .fr{aspect-ratio:1/1}.ba .fr img{object-position:center top}.ba .hl::after{width:46px;height:46px;margin:-23px}.ba .under a{margin:0 14px 0 0}
   .looks{grid-template-columns:1fr}.chips button{padding:10px 14px}
   .flow{grid-template-columns:1fr;gap:16px}.arr{display:none}.raws{grid-template-columns:repeat(3,1fr)}.flow>.st{width:74%;margin:0 auto}
 }
