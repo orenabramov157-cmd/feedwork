@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.js";
-import { target, signals, report } from "../src/score.js";
+import { target, signals, report, unreadable, fetchHome } from "../src/score.js";
 
 function kv() {
   const m = new Map();
@@ -174,4 +174,51 @@ test("a site that merely mentions a word like cobwebs.com is not called an old b
   assert.equal(signals(page, target("acme.com")).oldBuilder, "");
   assert.equal(signals(`<a href="http://acme.webs.com/">x</a>`, target("acme.com")).oldBuilder, "webs");
   assert.equal(signals(`<meta name="GENERATOR" content="Microsoft FrontPage 3.0">`, target("acme.com")).oldBuilder, "frontpage");
+});
+
+test("a request form drawn by a script still counts as a form", () => {
+  const hub = `<html><body><h1>Acme</h1><script src="https://js.hsforms.net/forms/v2.js"></script><script>hbspt.forms.create({portalId:"1"})</script></body></html>`;
+  assert.equal(signals(hub, target("acme.com")).form, true);
+  assert.equal(signals(`<div class="wpcf7">loading</div>`, target("acme.com")).form, true);
+  assert.equal(signals(`<body><p>Call us</p></body>`, target("acme.com")).form, false);
+});
+
+test("a bot check or an empty script-built page is not scored", () => {
+  assert.equal(unreadable(`<html><head><title>Just a moment...</title></head><body>Checking your browser</body></html>`), "blocked");
+  assert.equal(unreadable(`<html><head><title>Acme</title></head><body><div id="root"></div><script src="/app.js"></script></body></html>`), "shell");
+  assert.equal(unreadable(`<html><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="main"></div></body></html>`), "shell");
+  assert.equal(unreadable(OLD), "");
+  assert.equal(unreadable(NEW), "");
+});
+
+test("a slow or failing server gets one more try, a refusal does not", async () => {
+  let calls = 0;
+  const flaky = async () => { calls++; if (calls === 1) throw new Error("timeout"); return new Response(NEW, { headers: { "content-type": "text/html" } }); };
+  const got = await fetchHome(target("acme.com"), flaky);
+  assert.equal(got.ok, true);
+  assert.equal(calls, 2);
+  calls = 0;
+  const down = async () => { calls++; return new Response("", { status: 503 }); };
+  assert.equal((await fetchHome(target("acme.com"), down)).why, "status 503");
+  assert.equal(calls, 2);
+  calls = 0;
+  const refused = async () => { calls++; return new Response("", { status: 403 }); };
+  assert.equal((await fetchHome(target("acme.com"), refused)).why, "status 403");
+  assert.equal(calls, 1);
+});
+
+test("a site that cannot be scored is promised a hand score, and the lead says so", async () => {
+  pages = { "acmetrailers.example.com": { html: `<html><head><title>Acme</title></head><body><div id="root"></div></body></html>` } };
+  const e = env();
+  const res = await worker.fetch(score(ask()), e);
+  const out = await res.json();
+  assert.equal(res.status, 422);
+  assert.equal(out.manual, true);
+  assert.match(out.error, /by hand/);
+  const lead = JSON.parse(e.LEADS.m.get([...e.LEADS.m.keys()].find((k) => k.startsWith("lead:"))));
+  assert.match(lead.need, /hand score/);
+  assert.match(lead.scoreSummary, /shell/);
+  pages = { "acmetrailers.example.com": { redirect: "http://192.168.0.1/admin" } };
+  const bad = await (await worker.fetch(score(ask()), env())).json();
+  assert.equal(bad.manual, false);
 });

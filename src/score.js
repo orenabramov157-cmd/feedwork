@@ -13,6 +13,15 @@ const OLD_BUILDERS = {
 };
 
 const FETCH_MS = 8000;
+const RETRY_MS = 15000;
+
+/* Request forms that are drawn by a script after the page loads. The raw page has no <form>
+   tag for these, so their loader is treated as a form being present. */
+const FORM_TOOLS = [
+  "hsforms.net", "hs-form", "hbspt.forms", "jotform.com", "typeform.com", "wpforms", "gform_wrapper", "gravityforms",
+  "formstack.com", "elementor-form", "wpcf7", "contact-form-7", "wufoo.com", "ninja-forms", "frm_forms", "formidable",
+  "docs.google.com/forms", "cognitoforms.com", "paperform.co", "tally.so", "fluentform",
+];
 const PAGE_MAX = 1_000_000;
 const MAX_HOPS = 3;
 const UA = "FeedworkScoreBot/1.0 (+https://feedworkstudio.com/score)";
@@ -66,15 +75,23 @@ async function readCapped(res) {
   return new TextDecoder("utf-8", { fatal: false }).decode(all);
 }
 
-/* { ok, html, finalUrl } or { ok:false, why } */
+/* { ok, html, finalUrl } or { ok:false, why }. A slow or briefly failing server gets one more,
+   more patient try before the visitor is told their site could not be read. */
 export async function fetchHome(start, doFetch = fetch) {
+  const first = await fetchOnce(start, doFetch, FETCH_MS);
+  if (first.ok || !(first.why === "unreachable" || /^status (429|5\d\d)$/.test(first.why))) return first;
+  const second = await fetchOnce(start, doFetch, RETRY_MS);
+  return second.ok ? second : first;
+}
+
+async function fetchOnce(start, doFetch, ms) {
   let url = start;
   for (let hop = 0; hop <= MAX_HOPS; hop++) {
     let res;
     try {
       res = await doFetch(url.href, {
         redirect: "manual",
-        signal: AbortSignal.timeout(FETCH_MS),
+        signal: AbortSignal.timeout(ms),
         headers: { "user-agent": UA, accept: "text/html,*/*;q=0.8" },
       });
     } catch {
@@ -108,6 +125,35 @@ function has(lower, needles) {
   return needles.some((n) => lower.includes(n));
 }
 
+function visibleWords(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
+/* "" when the page can be scored, or why it cannot: "blocked" when the server answered with a
+   bot check instead of the site, "shell" when the page is an empty frame that a script fills in
+   later. Scoring either would grade something the visitor's customers never see, so both go to
+   a hand review instead of getting a wrong score. */
+export function unreadable(html) {
+  const lower = html.toLowerCase();
+  const title = (lower.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1] || "").trim();
+  const words = visibleWords(html);
+  if (/^(just a moment|attention required|access denied|403 forbidden|are you a robot|pardon our interruption|security check|verifying you are human)/.test(title)) return "blocked";
+  if (words < 120 && /cf-chl-|challenge-platform|px-captcha|_incapsula_resource|sucuri website firewall/.test(lower)) return "blocked";
+  if (words < 80) {
+    const app = /id=["'](root|app|__next|__nuxt|svelte)["']|ng-version=|data-reactroot|__next_data__|window\.__nuxt__/.test(lower);
+    const asks = /(enable|requires?|need) javascript|javascript (is )?(required|disabled)/.test(lower.replace(/<script[\s\S]*?<\/script>/g, " "));
+    const scripts = (lower.match(/<script\b/g) || []).length;
+    const pictures = (lower.match(/<(img|table)\b/g) || []).length;
+    if (app || asks || (scripts >= 5 && pictures === 0)) return "shell";
+  }
+  return "";
+}
+
 export function signals(html, finalUrl) {
   const lower = html.toLowerCase();
   const builders = Object.keys(OLD_BUILDERS).filter((k) => has(lower, OLD_BUILDERS[k]));
@@ -116,10 +162,6 @@ export function signals(html, finalUrl) {
   const years = [];
   for (const m of html.matchAll(/(?:©|&copy;|copyright)[^<]{0,40}?((?:19|20)\d\d)/gi)) years.push(Number(m[1]));
   const imgs = html.match(/<img\b[^>]*>/gi) || [];
-  const text = html
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ");
   return {
     https: finalUrl.protocol === "https:",
     viewport: /<meta[^>]+name=["']?viewport/i.test(html),
@@ -133,8 +175,8 @@ export function signals(html, finalUrl) {
     description: /<meta[^>]+name=["']description["'][^>]*content=["'][^"']{20,}/i.test(html) || /<meta[^>]+content=["'][^"']{20,}["'][^>]*name=["']description["']/i.test(html),
     h1: (lower.match(/<h1\b/g) || []).length,
     telLink: /href=["']tel:/i.test(html),
-    form: /<form\b/i.test(html),
-    words: text.split(/\s+/).filter(Boolean).length,
+    form: /<form\b/i.test(html) || has(lower, FORM_TOOLS),
+    words: visibleWords(html),
     flash: /\.swf\b|<embed\b[^>]*shockwave/i.test(html),
   };
 }

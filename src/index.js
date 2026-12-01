@@ -6,7 +6,7 @@
    sent to Telegram and mail, so an outage on either never loses a lead. A KV key is
    written at most once per request: KV allows one write per key per second. */
 
-import { target, fetchHome, report } from "./score.js";
+import { target, fetchHome, report, unreadable } from "./score.js";
 
 const MAX = { name: 120, company: 160, email: 160, phone: 40, product: 200, website: 200, location: 120, need: 40, notes: 4000 };
 const OREN_TZ = "America/Los_Angeles";
@@ -258,6 +258,20 @@ function scoreSummary(r) {
   return lines.join("\n");
 }
 
+/* Reasons the site owner did nothing wrong and a person can still score the site by hand. A bad
+   address or a redirect somewhere it should not go gets no such promise. */
+function handScored(why) {
+  return why === "unreachable" || why === "blocked" || why === "shell" || /^status /.test(why);
+}
+
+function unreadMessage(host, why) {
+  const byHand = "Oren will score it by hand and email you within two business days.";
+  if (why === "blocked" || why === "status 403" || why === "status 401") return `${host} does not allow automatic scans. ${byHand}`;
+  if (why === "shell") return `${host} builds its pages in the browser, so a quick scan cannot read it. ${byHand}`;
+  if (handScored(why)) return `We could not open ${host} just now. If the address has a typo, fix it and try again. Otherwise ${byHand}`;
+  return "We could not open that website. Check the address, or email consult@feedworkstudio.com and we will look at it by hand.";
+}
+
 /* POST /api/score: a visitor gives a site address, a business name and an email, gets the
    report on the page, and the request is saved and alerted like any other lead. Nothing is
    emailed to the visitor, so the form cannot be used to send mail to someone else. */
@@ -304,7 +318,10 @@ async function postScore(request, env) {
   await env.LEADS.put(dayKey, String(used + 1), { expirationTtl: 2 * 86400 });
 
   const fetched = await fetchHome(url);
-  const result = fetched.ok ? report(fetched.html, fetched.finalUrl, new Date().getUTCFullYear(), fetched.frame) : null;
+  /* a page that loaded but cannot be judged (a bot check, an empty script-built frame) is
+     never scored: a hand review beats a wrong score */
+  const why = fetched.ok ? unreadable(fetched.html) : fetched.why;
+  const result = why ? null : report(fetched.html, fetched.finalUrl, new Date().getUTCFullYear(), fetched.frame);
 
   /* the request is a real lead even when their site could not be read */
   const lead = {
@@ -314,12 +331,12 @@ async function postScore(request, env) {
     email,
     phone: "",
     product: "",
-    need: "Website score",
+    need: result ? "Website score" : "Website score, needs a hand score",
     website: url.hostname,
     location: "",
     timezone: zone(body.timezone),
     notes: "",
-    scoreSummary: result ? scoreSummary(result) : `${url.hostname}: could not be read (${fetched.why})`,
+    scoreSummary: result ? scoreSummary(result) : `${url.hostname}: could not be read automatically (${why}). Score it by hand and email them.`,
     prospectToken: /^[a-z0-9]{6,12}$/.test(String(body.prospectToken || "")) ? String(body.prospectToken) : "",
     page: "/score",
     at: new Date().toISOString(),
@@ -337,7 +354,7 @@ async function postScore(request, env) {
     console.error("score lead delivery bookkeeping failed", err && err.message);
   }
 
-  if (!result) return json({ ok: false, error: "We could not open that website just now. Check the address, or email consult@feedworkstudio.com and we will look at it by hand." }, 422);
+  if (!result) return json({ ok: false, manual: handScored(why), error: unreadMessage(url.hostname, why) }, 422);
   return json({ ok: true, ref: key.slice(5), ...result });
 }
 
