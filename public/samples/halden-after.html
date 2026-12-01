@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden Clayworks · sample rebuild</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--page:#f3f0ea;--ink:#26272a;--ink2:#6b6d70;--acc:#5f6b58;--line:rgba(38,39,42,.16)}
+body{background:var(--page);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:16px;line-height:1.55}
+.s{font-family:'Cormorant Garamond',serif;font-weight:400;letter-spacing:-.01em}
+.k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.g{padding-left:clamp(20px,4.5vw,72px);padding-right:clamp(20px,4.5vw,72px)}
+.hero{position:relative;height:min(100vh,760px);min-height:600px;background:#e9e5dd url(/samples/img/clay-hero.webp) right bottom/cover}
+.nav{position:absolute;inset:0 0 auto 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:26px;padding-bottom:26px}
+.nav .l{display:flex;gap:30px}.nav b{font-size:26px;font-weight:500;letter-spacing:.02em}.nav .r{justify-self:end;display:flex;gap:30px}
+.hero .c{position:absolute;top:50%;transform:translateY(-46%);max-width:560px}
+.hero h1{font-size:clamp(52px,6.4vw,104px);line-height:.94;margin:22px 0 22px}.hero h1 em{font-style:italic}
+.hero p{color:var(--ink2);font-size:18px;max-width:400px}
+.lnk{display:inline-block;margin-top:30px;padding-bottom:6px;border-bottom:1px solid var(--ink);font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.set{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,110px);align-items:center;padding-top:clamp(70px,9vw,140px);padding-bottom:clamp(50px,7vw,110px)}
+.set .pic img{display:block;width:min(100%,560px);margin:0 auto}
+.set h2{font-size:clamp(34px,3.6vw,56px);line-height:1.04;margin:18px 0 18px}
+.set p{color:var(--ink2);max-width:440px}
+.set ul{list-style:none;padding:0;margin-top:34px;border-top:1px solid var(--line);max-width:460px}
+.set li{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.set li span{font-size:24px}.set li em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.row{display:grid;grid-template-columns:1fr 1.25fr .8fr;gap:clamp(20px,5vw,90px);align-items:end;padding-bottom:clamp(70px,9vw,140px)}
+.row img{display:block;width:100%;max-height:300px;object-fit:contain;object-position:bottom}
+.row b{display:block;font-size:26px;font-weight:400;margin-top:22px}.row span{color:var(--ink2);font-size:14px}
+.band{position:relative;height:min(64vw,560px);background:#d9d5cd url(/samples/img/clay-hands.webp) center/cover;display:flex;align-items:flex-end}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,22,0) 45%,rgba(20,20,22,.55))}
+.band p{position:relative;z-index:1;color:#fff;font-size:clamp(30px,3.6vw,56px);line-height:1.05;max-width:760px;padding-bottom:clamp(26px,4vw,60px)}
+.ft{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:30px;padding-bottom:36px;color:var(--ink2);font-size:14px}
+@media(max-width:820px){.nav{grid-template-columns:1fr auto}.nav .l{display:none}.nav b{font-size:22px}.nav .r span:first-child{display:none}
+.hero{height:780px;min-height:0;background-color:#bbb6af;background-size:185% auto;background-repeat:no-repeat;background-position:82% bottom}.hero::before{content:'';position:absolute;inset:0 0 auto 0;height:66%;background:linear-gradient(#bbb6af 52%,rgba(187,182,175,0))}.hero .nav,.hero .c{z-index:2}.hero p{color:#4a4b4d}.hero .c{top:92px;transform:none}.hero h1{font-size:54px;margin:16px 0}.hero p{font-size:16px}.lnk{margin-top:20px}
+.set,.row{grid-template-columns:1fr}.set .pic img{width:78%}.row>div{max-width:300px}.row img{max-height:230px;object-position:left bottom}.band{height:420px}}
+</style></head><body>
+<section class="hero">
+  <div class="nav g k"><span class="l"><span>Shop</span><span>The studio</span><span>Journal</span></span><b class="s" style="text-transform:none;letter-spacing:.01em">Halden Clayworks</b><span class="r"><span>Stockists</span><span>Cart (0)</span></span></div>
+  <div class="c g"><span class="k">Stoneware · thrown by hand</span><h1 class="s">Made slowly.<br><em>Used daily.</em></h1><p>Bowls, mugs and pitchers thrown one at a time, glazed in small batches, and made to be on the table every day.</p><span class="lnk">Shop the everyday set</span></div>
+</section>
+<section class="set g">
+  <div class="pic"><img src="/samples/img/clay-mug.webp" alt=""></div>
+  <div><span class="k">The everyday set</span><h2 class="s">Four pieces that cover breakfast through dinner.</h2><p>One glaze, oat with a fine speckle, on every piece. The rim is left bare so you can feel the clay.</p>
+  <ul><li><span class="s">The mug</span><em>$38</em></li><li><span class="s">The pasta bowl</span><em>$46</em></li><li><span class="s">The pitcher</span><em>$84</em></li></ul>
+  <span class="lnk">See the full set</span></div>
+</section>
+<section class="row g">
+  <div><img src="/samples/img/clay-pitcher.webp" alt=""><b class="s">The pitcher</b><span>One litre. Pours clean.</span></div>
+  <div><img src="/samples/img/clay-bowl.webp" alt=""><b class="s">The pasta bowl</b><span>Wide, shallow, nine inches across.</span></div>
+  <div><img src="/samples/img/clay-mug.webp" alt=""><b class="s">The mug</b><span>Twelve ounces. Fits two hands.</span></div>
+</section>
+<section class="band"><p class="s g">Every piece passes through one pair of hands, from wet clay to the box it ships in.</p></section>
+<div class="ft g"><span>Halden Clayworks · sample brand</span><span>hello@haldenclayworks.example</span></div>
+</body></html>

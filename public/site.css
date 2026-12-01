@@ -137,3 +137,4 @@ textarea.in{min-height:128px;resize:vertical;line-height:1.45}
   .alt{line-height:1.7}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}

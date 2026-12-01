@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ostrand Knife Works · sample rebuild</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--page:#eceeef;--ink:#16181a;--ink2:#63686d;--acc:#2f4f66;--line:rgba(22,24,26,.16)}
+body{background:var(--page);color:var(--ink);font-family:'Familjen Grotesk',system-ui,sans-serif;font-size:16px;line-height:1.5}
+.k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.g{padding-left:clamp(20px,4.5vw,72px);padding-right:clamp(20px,4.5vw,72px)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding-top:24px;padding-bottom:24px}
+.nav b{font-size:20px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.nav .l{display:flex;gap:30px}
+.nav .p{border:1px solid var(--ink);padding:11px 18px;border-radius:999px}
+.hero{position:relative;padding-top:clamp(20px,3vw,44px);padding-bottom:clamp(40px,5vw,70px);overflow:hidden}
+.hero h1{font-weight:700;letter-spacing:-.045em;line-height:.86;font-size:clamp(64px,15.4vw,280px);color:#d6dadd;text-transform:uppercase;white-space:nowrap}
+.hero .kn{position:relative;display:block;width:min(108%,1500px);margin:clamp(-84px,-5.2vw,-26px) 0 0 -2%;filter:drop-shadow(0 30px 28px rgba(22,24,26,.22))}
+.hero .b{display:grid;grid-template-columns:1.2fr 1fr auto;gap:40px;align-items:end;margin-top:clamp(10px,2vw,30px)}
+.hero h2{font-size:clamp(30px,3.4vw,54px);font-weight:500;letter-spacing:-.03em;line-height:1.02}
+.hero p{color:var(--ink2);max-width:380px}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:17px 26px;border-radius:999px;font-weight:600;white-space:nowrap}
+.list{padding-top:clamp(40px,6vw,90px);padding-bottom:clamp(50px,7vw,110px)}
+.list .hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:14px}
+.list .hd b{font-size:clamp(26px,2.6vw,40px);font-weight:500;letter-spacing:-.03em}
+.r{display:grid;grid-template-columns:220px 1fr 240px 90px;gap:30px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.r b{font-size:26px;font-weight:500;letter-spacing:-.02em;display:block}.r span{color:var(--ink2);font-size:14px}
+.r img{display:block;max-width:100%;max-height:110px;justify-self:start}
+.r em{font-style:normal;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.band{position:relative;height:min(60vw,540px);background:#cfd3d6 url(/samples/img/knife-hands.webp) center/cover;display:flex;align-items:flex-end}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,18,20,0) 40%,rgba(16,18,20,.62))}
+.band p{position:relative;z-index:1;color:#fff;font-size:clamp(28px,3.4vw,54px);font-weight:500;letter-spacing:-.03em;line-height:1.04;max-width:820px;padding-bottom:clamp(26px,4vw,60px)}
+.ft{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:28px;padding-bottom:34px;color:var(--ink2);font-size:14px}
+@media(max-width:820px){.nav .l{display:none}.nav b{font-size:15px}.nav .p{padding:9px 14px;font-size:11px}
+.hero h1{font-size:25vw;white-space:normal}.hero .kn{width:150%;margin:-5vw 0 0 -14%}.list .hd{flex-direction:column;gap:6px}.hero .b{grid-template-columns:1fr;gap:16px}.btn{text-align:center}
+.r{grid-template-columns:1fr auto;gap:8px 16px}.r img{grid-column:1/-1;max-height:74px}.r .d{display:none}.band{height:400px}}
+</style></head><body>
+<div class="nav g k"><b>Ostrand</b><span class="l"><span>Knives</span><span>Sharpening</span><span>The forge</span></span><span class="p">Order list open</span></div>
+<section class="hero g"><h1>Forged<br>to last</h1><img class="kn" src="/samples/img/knife-chef.webp" alt="">
+  <div class="b"><h2>Kitchen knives, forged and ground by one maker.</h2><p>Carbon steel, pale ash handles, a hammered finish that sheds food. Made to order, sharpened free for life.</p><span class="btn">Join the order list</span></div></section>
+<section class="list g"><div class="hd"><b>Three knives</b><span class="k">Made to order · about 14 weeks</span></div>
+<div class="r"><div><b>The chef</b><span>8 inch</span></div><img src="/samples/img/knife-chef.webp" alt=""><span class="d">The one you reach for. Rocks, slices and chops.</span><em>$340</em></div>
+<div class="r"><div><b>The santoku</b><span>6.5 inch</span></div><img src="/samples/img/knife-santoku.webp" alt="" style="max-height:96px"><span class="d">Flatter edge, shorter blade, quick on vegetables.</span><em>$310</em></div>
+<div class="r"><div><b>The petty</b><span>5 inch</span></div><img src="/samples/img/knife-petty.webp" alt="" style="max-height:68px"><span class="d">Small work in the hand or on the board.</span><em>$190</em></div>
+</section>
+<section class="band"><p class="g">Every edge is set by hand on a stone before the knife leaves the shop.</p></section>
+<div class="ft g"><span>Ostrand Knife Works · sample brand</span><span>shop@ostrandknives.example</span></div>
+</body></html>

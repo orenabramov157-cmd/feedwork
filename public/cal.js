@@ -11,9 +11,9 @@
   var link = document.createElement('a');
   link.href = url.href; link.textContent = 'Open the booking calendar';
   link.target = '_blank'; link.rel = 'noopener'; direct.appendChild(link);
-  url.searchParams.set('primary_color', '1B48C9');
+  url.searchParams.set('primary_color', '1a82e1');
   url.searchParams.set('background_color', 'FFFFFF');
-  url.searchParams.set('text_color', '20251F');
+  url.searchParams.set('text_color', '0c2a4d');
   var box = document.createElement('div');
   box.className = 'calendly-inline-widget';
   box.setAttribute('data-url', url.href);
