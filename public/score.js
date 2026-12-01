@@ -274,7 +274,7 @@
         .then(function (j) {
           if (!j || !j.ok) throw new Error('no');
           want.hidden = true;
-          said.textContent = 'Got it. Oren will email you within two business days.';
+          said.textContent = 'Got it. We will email you within two business days.';
         })
         .catch(function () { want.disabled = false; said.textContent = 'That did not go through. Email consult@feedworkstudio.com.'; });
     });

@@ -266,7 +266,7 @@ function handScored(why) {
 }
 
 function unreadMessage(host, why) {
-  const byHand = "Oren will score it by hand and email you within two business days.";
+  const byHand = "We will score it by hand and email you within two business days.";
   if (why === "blocked" || why === "status 403" || why === "status 401") return `${host} does not allow automatic scans. ${byHand}`;
   if (why === "shell") return `${host} builds its pages in the browser, so a quick scan cannot read it. ${byHand}`;
   if (handScored(why)) return `We could not open ${host} just now. If the address has a typo, fix it and try again. Otherwise ${byHand}`;
