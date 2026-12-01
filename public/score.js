@@ -123,14 +123,25 @@
     bar.appendChild(el('span', '', r.host));
     screen.appendChild(bar);
     var port = el('div', 'port');
-    if (v.frame) {
-      var layoutW = v.mobile ? 390 : DESKTOP_W;
-      port.appendChild(liveFrame(v.url, layoutW, PHONE_W / layoutW));
-    } else {
+    var noPreview = function () {
       var ph = el('div', 'port-none');
       ph.appendChild(el('b', '', r.host));
       ph.appendChild(el('span', '', v.secure ? 'This site does not allow a live preview.' : 'No live preview for a site that is not secure.'));
+      port.textContent = '';
       port.appendChild(ph);
+    };
+    if (v.frame) {
+      var layoutW = v.mobile ? 390 : DESKTOP_W;
+      port.appendChild(liveFrame(v.url, layoutW, PHONE_W / layoutW));
+    } else if (v.shot && r.ref) {
+      /* the site refuses a live preview, so show a picture of it taken on a phone-sized browser */
+      var pic = el('img', 'shot');
+      pic.alt = '';
+      pic.addEventListener('error', noPreview);
+      pic.src = '/api/score/shot?ref=' + encodeURIComponent(r.ref);
+      port.appendChild(pic);
+    } else {
+      noPreview();
     }
     screen.appendChild(port);
     var spot = spotlight(r, r.findings[0], 1);
@@ -138,7 +149,7 @@
     phone.appendChild(screen);
     crop.appendChild(phone);
     left.appendChild(crop);
-    left.appendChild(el('p', 'rep-cap', v.frame ? 'Your live homepage, sized like a phone' : 'Your homepage on a phone'));
+    left.appendChild(el('p', 'rep-cap', v.frame ? 'Your live homepage, sized like a phone' : v.shot ? 'Your homepage, photographed on a phone' : 'Your homepage on a phone'));
     wrap.appendChild(left);
 
     /* right: the headline, the count and what each gap may cost */

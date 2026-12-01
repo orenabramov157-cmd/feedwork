@@ -88,6 +88,7 @@
 .bar span{overflow:hidden;text-overflow:ellipsis}
 .port{position:relative;height:960px;overflow:hidden;background:#fff}
 .live{border:0;display:block;transform-origin:0 0;pointer-events:none;background:#fff}
+.shot{display:block;width:100%;height:auto}
 .port-none{padding:34px 40px 0;text-align:center;display:flex;flex-direction:column;gap:12px}
 .port-none b{font-size:24px;font-weight:700;overflow-wrap:anywhere}
 .port-none span{font-size:16px;line-height:1.45;color:var(--ink2)}

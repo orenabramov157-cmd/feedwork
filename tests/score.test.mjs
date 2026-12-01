@@ -222,3 +222,34 @@ test("a site that cannot be scored is promised a hand score, and the lead says s
   const bad = await (await worker.fetch(score(ask()), env())).json();
   assert.equal(bad.manual, false);
 });
+
+test("a site that refuses a live preview gets one phone picture per request, kept for reuse", async () => {
+  pages = { "acmetrailers.example.com": { html: OLD } };
+  let launches = 0;
+  const fakeBrowser = async () => { launches++; return { newPage: async () => ({ setViewport: async () => {}, goto: async () => {}, screenshot: async () => new Uint8Array([255, 216, 255, 1, 2, 3]).buffer }), close: async () => {} }; };
+  const store = kv();
+  const get = store.get.bind(store);
+  store.get = async (k, type) => (type === "arrayBuffer" ? (store.m.has(k) ? store.m.get(k) : null) : get(k, type));
+  const e = env({ LEADS: store, BROWSER: {}, SHOT_LAUNCH: fakeBrowser });
+  const out = await (await worker.fetch(score(ask()), e)).json();
+  assert.equal(out.view.shot, true);
+  const shot = (ref) => worker.fetch(new Request("https://feedworkstudio.com/api/score/shot?ref=" + encodeURIComponent(ref)), e);
+  const first = await shot(out.ref);
+  assert.equal(first.status, 200);
+  assert.equal(first.headers.get("content-type"), "image/jpeg");
+  assert.equal((await shot(out.ref)).status, 200);
+  assert.equal(launches, 1);
+  assert.equal((await shot("2026-01-01T00:00:00.000Z:deadbeef")).status, 404);
+  assert.equal((await shot("../etc")).status, 400);
+  const none = env();
+  const plain = await (await worker.fetch(score(ask()), none)).json();
+  assert.equal(plain.view.shot, false);
+});
+
+test("a browser that is busy or over its allowance gives no picture, not an error page", async () => {
+  pages = { "acmetrailers.example.com": { html: OLD } };
+  const e = env({ BROWSER: {}, SHOT_LAUNCH: async () => { throw new Error("429 Browser time limit exceeded for today"); } });
+  const out = await (await worker.fetch(score(ask()), e)).json();
+  const res = await worker.fetch(new Request("https://feedworkstudio.com/api/score/shot?ref=" + encodeURIComponent(out.ref)), e);
+  assert.equal(res.status, 503);
+});

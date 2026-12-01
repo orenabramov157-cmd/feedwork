@@ -7,6 +7,7 @@
    written at most once per request: KV allows one write per key per second. */
 
 import { target, fetchHome, report, unreadable } from "./score.js";
+import { cachedShot } from "./shot.js";
 
 const MAX = { name: 120, company: 160, email: 160, phone: 40, product: 200, website: 200, location: 120, need: 40, notes: 4000 };
 const OREN_TZ = "America/Los_Angeles";
@@ -336,6 +337,8 @@ async function postScore(request, env) {
     location: "",
     timezone: zone(body.timezone),
     notes: "",
+    /* the exact page that was scored, so the phone picture is taken of the same one */
+    scored: result ? result.view.url : "",
     scoreSummary: result ? scoreSummary(result) : `${url.hostname}: could not be read automatically (${why}). Score it by hand and email them.`,
     prospectToken: /^[a-z0-9]{6,12}$/.test(String(body.prospectToken || "")) ? String(body.prospectToken) : "",
     page: "/score",
@@ -355,7 +358,22 @@ async function postScore(request, env) {
   }
 
   if (!result) return json({ ok: false, manual: handScored(why), error: unreadMessage(url.hostname, why) }, 422);
-  return json({ ok: true, ref: key.slice(5), ...result });
+  /* shot: the page may ask for a server-taken phone picture when the site refuses a live preview */
+  return json({ ok: true, ref: key.slice(5), ...result, view: { ...result.view, shot: Boolean(env.BROWSER) } });
+}
+
+/* GET /api/score/shot?ref=...: the phone picture for one saved score request. The reference is
+   the lead's own key, so this cannot be used to photograph arbitrary addresses. */
+async function getShot(request, env) {
+  const ref = new URL(request.url).searchParams.get("ref") || "";
+  if (!/^\d{4}-\d\d-\d\dT[\d:.]+Z:[0-9a-f]{8}$/.test(ref)) return json({ ok: false, error: "Bad request." }, 400);
+  if (!env.BROWSER) return json({ ok: false, error: "No picture." }, 404);
+  const lead = await env.LEADS.get(`lead:${ref}`, "json");
+  const page = lead && lead.kind === "score" && lead.scored ? target(lead.scored) : null;
+  if (!page) return json({ ok: false, error: "No picture." }, 404);
+  const bytes = await cachedShot(env, ref, page.href, env.SHOT_LAUNCH);
+  if (!bytes) return json({ ok: false, error: "No picture just now." }, 503);
+  return new Response(bytes, { headers: { "content-type": "image/jpeg", "cache-control": "private, max-age=3600" } });
 }
 
 /* POST /api/score/idea: the visitor pressed "Send me a free homepage idea" under their
@@ -524,6 +542,16 @@ export default {
       } catch (err) {
         console.error("idea failed", err && err.message);
         return secured(json({ ok: false, error: "That could not be sent just now." }, 500));
+      }
+    }
+
+    if (url.pathname === "/api/score/shot") {
+      if (request.method !== "GET") return secured(json({ ok: false, error: "Use GET." }, 405));
+      try {
+        return secured(await getShot(request, env));
+      } catch (err) {
+        console.error("shot route failed", err && err.message);
+        return secured(json({ ok: false, error: "No picture just now." }, 503));
       }
     }
 
