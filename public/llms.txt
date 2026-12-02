@@ -7,6 +7,9 @@
 - [Ad creative](https://feedworkstudio.com/ads): the client sends product photos and gets finished ads back in every size. Files only. We do not run ad accounts.
 - [Free website score](https://feedworkstudio.com/score): a free tool that checks any website on 13 points (phone, security, freshness, contact, search) in about ten seconds.
 
+## Research
+- [We checked 986 maker websites](https://feedworkstudio.com/research/maker-websites): results of 13 homepage checks on 986 US maker websites across 18 trades, December 1, 2026. 42% had no tap-to-call number, 40% had no request form on the homepage, 11% passed every check. Average 10.8 of 13.
+
 ## By trade
 Each page reports what we found scanning about 55 real websites in that trade on December 1, 2026 (986 sites in total).
 - [Websites for BBQ pit builders](https://feedworkstudio.com/for/bbq-pit-builders): 53 sites checked · average 11.0 of 13
