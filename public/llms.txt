@@ -11,6 +11,7 @@
 - [We checked 986 maker websites](https://feedworkstudio.com/research/maker-websites): results of 13 homepage checks on 986 US maker websites across 18 trades, December 1, 2026. 42% had no tap-to-call number, 40% had no request form on the homepage, 11% passed every check. Average 10.8 of 13.
 - [Why your website is not getting leads](https://feedworkstudio.com/guides/website-not-getting-leads): the five most common reasons a maker website gets visits but no calls, each with a number from the 986-site check and a one-minute way to test your own site.
 - [How to sell custom knives](https://feedworkstudio.com/guides/how-to-sell-custom-knives): seven places US makers sell handmade knives (own website, Instagram and Facebook, Etsy, eBay, BladeForums, dealers, shows), what each costs and its rules, with every fee linked to its source and checked December 1, 2026.
+- [How to get more cabinet jobs](https://feedworkstudio.com/guides/how-to-get-more-cabinet-jobs): who hires cabinet shops, what homeowners look for, and what each lead source costs in 2026, with figures from Houzz, BrightLocal, NKBA and KCMA and our scan of 58 cabinet maker websites.
 
 ## By trade
 Each page reports what we found scanning about 55 real websites in that trade on December 1, 2026 (986 sites in total).
