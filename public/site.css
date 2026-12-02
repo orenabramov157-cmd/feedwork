@@ -7,7 +7,7 @@
 html{-webkit-text-size-adjust:100%}
 body{background:var(--page);color:var(--ink);font-family:'Switzer',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.45;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-img{max-width:100%}
+img{max-width:100%;height:auto}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 .pad{padding-left:clamp(18px,4.4vw,64px);padding-right:clamp(18px,4.4vw,64px)}
