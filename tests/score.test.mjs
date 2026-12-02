@@ -78,6 +78,31 @@ test("signals read the copyright year and builder hints", () => {
   assert.equal(s.gifs, 2);
 });
 
+test("a visitor from an email link gets a score with only the address and their token", async () => {
+  pages = { "acmetrailers.example.com": { html: OLD } };
+  fetched = [];
+  const e = env();
+  const res = await worker.fetch(score({ url: "acmetrailers.example.com", company: "", email: "", prospectToken: "abc123xy" }), e);
+  const out = await res.json();
+  assert.equal(res.status, 200);
+  assert.equal(out.ok, true);
+  const keys = [...e.LEADS.m.keys()].filter((k) => k.startsWith("lead:"));
+  assert.equal(keys.length, 1);
+  const lead = JSON.parse(e.LEADS.m.get(keys[0]));
+  assert.equal(lead.prospectToken, "abc123xy");
+  assert.equal(lead.company, "acmetrailers.example.com");
+  assert.equal(lead.email, "");
+  assert.match(lead.need, /from the email link/);
+});
+
+test("without a token the name and email are still required", async () => {
+  pages = { "acmetrailers.example.com": { html: OLD } };
+  const res = await worker.fetch(score({ url: "acmetrailers.example.com", company: "", email: "", prospectToken: "" }, { "cf-connecting-ip": "203.0.113.77" }), env());
+  assert.equal(res.status, 422);
+  const bad = await worker.fetch(score({ url: "acmetrailers.example.com", company: "", email: "", prospectToken: "NOT A TOKEN!" }, { "cf-connecting-ip": "203.0.113.78" }), env());
+  assert.equal(bad.status, 422);
+});
+
 test("POST /api/score returns the report and saves one lead", async () => {
   pages = { "acmetrailers.example.com": { html: OLD } };
   fetched = [];

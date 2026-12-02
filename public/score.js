@@ -293,14 +293,14 @@
   }
 
   /* an address typed into the homepage's score box arrives here already filled in */
+  var arrived = false;
   try {
     var given = new URLSearchParams(location.search).get('site');
-    if (given && given.length <= 200) { form.url.value = given; history.replaceState(null, '', location.pathname); form.company.focus(); }
+    if (given && given.length <= 200) { form.url.value = given; arrived = true; history.replaceState(null, '', location.pathname); if (!window.fwToken) form.company.focus(); }
   } catch (e) { /* the form works without it */ }
 
-  form.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    if (busy || !validate()) return;
+  function run(direct) {
+    if (busy || (!direct && !validate())) return;
     busy = true; btn.disabled = true; if (progress) progress.hidden = false;
     note.textContent = 'Reading your homepage. This takes a few seconds.';
     var body = {
@@ -316,5 +316,10 @@
       })
       .catch(function () { note.textContent = 'We could not reach the server. Check your connection and try again.'; })
       .then(function () { busy = false; btn.disabled = false; if (progress) progress.hidden = true; });
-  });
+  }
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); run(false); });
+
+  /* arriving from the score link in an email: the address is filled in and the company token is
+     known, so the score runs straight away with no name or email asked for */
+  if (arrived && window.fwToken) run(true);
 })();

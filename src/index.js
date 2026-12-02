@@ -273,7 +273,8 @@ function unreadMessage(host, why) {
   return "We could not open that website. Check the address, or email consult@feedworkstudio.com and we will look at it by hand.";
 }
 
-/* POST /api/score: a visitor gives a site address, a business name and an email, gets the
+/* POST /api/score: a visitor gives a site address, a business name and an email (or arrives
+   from a cold email link carrying their company token and gives only the address), gets the
    report on the page, and the request is saved and alerted like any other lead. Nothing is
    emailed to the visitor, so the form cannot be used to send mail to someone else. */
 async function postScore(request, env) {
@@ -300,8 +301,14 @@ async function postScore(request, env) {
   const name = line(body.name, MAX.name);
   const url = target(body.url);
   if (!url) return json({ ok: false, error: "Enter the address of your website, like yourbrand.com." }, 422);
-  if (!company) return json({ ok: false, error: "Tell me the business name." }, 422);
-  if (!EMAIL.test(email)) return json({ ok: false, error: "That email doesn't look right." }, 422);
+  /* someone who clicked the score link in a cold email already carries the token the funnel
+     gave their company, so they get the score without typing a name or an email first */
+  const token = /^[a-z0-9]{6,12}$/.test(String(body.prospectToken || "")) ? String(body.prospectToken) : "";
+  const direct = Boolean(token) && !company && !email;
+  if (!direct) {
+    if (!company) return json({ ok: false, error: "Tell me the business name." }, 422);
+    if (!EMAIL.test(email)) return json({ ok: false, error: "That email doesn't look right." }, 422);
+  }
 
   /* a per-visitor hourly cap and a site-wide daily cap bound what a bot can make this Worker fetch */
   const day = new Date().toISOString().slice(0, 10);
@@ -327,12 +334,12 @@ async function postScore(request, env) {
   /* the request is a real lead even when their site could not be read */
   const lead = {
     kind: "score",
-    company,
+    company: company || url.hostname,
     name,
     email,
     phone: "",
     product: "",
-    need: result ? "Website score" : "Website score, needs a hand score",
+    need: (result ? "Website score" : "Website score, needs a hand score") + (direct ? ", from the email link" : ""),
     website: url.hostname,
     location: "",
     timezone: zone(body.timezone),
@@ -340,7 +347,7 @@ async function postScore(request, env) {
     /* the exact page that was scored, so the phone picture is taken of the same one */
     scored: result ? result.view.url : "",
     scoreSummary: result ? scoreSummary(result) : `${url.hostname}: could not be read automatically (${why}). Score it by hand and email them.`,
-    prospectToken: /^[a-z0-9]{6,12}$/.test(String(body.prospectToken || "")) ? String(body.prospectToken) : "",
+    prospectToken: token,
     page: "/score",
     at: new Date().toISOString(),
     ip,
