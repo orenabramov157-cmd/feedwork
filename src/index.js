@@ -354,14 +354,21 @@ async function postScore(request, env) {
     country: request.headers.get("cf-ipcountry") || "",
   };
   const key = `lead:${lead.at}:${crypto.randomUUID().slice(0, 8)}`;
+  /* one alert per company from the email link: repeat scores are still saved, never re-alerted */
+  const alertKey = direct ? `scorealert:${token}` : "";
+  const alerted = alertKey ? Boolean(await env.LEADS.get(alertKey)) : false;
+  if (alerted) lead.repeat = true;
   await env.LEADS.put(key, JSON.stringify(lead));
-  try {
-    const [telegrammed, mailed] = await Promise.all([telegram(env, lead), mail(env, lead)]);
-    if (telegrammed !== "sent" || (mailed !== "sent" && mailed !== "not configured")) {
-      await env.LEADS.put(`delivery:${key}`, JSON.stringify({ telegrammed, mailed }));
+  if (!alerted) {
+    if (alertKey) await env.LEADS.put(alertKey, lead.at, { expirationTtl: 30 * 86400 });
+    try {
+      const [telegrammed, mailed] = await Promise.all([telegram(env, lead), mail(env, lead)]);
+      if (telegrammed !== "sent" || (mailed !== "sent" && mailed !== "not configured")) {
+        await env.LEADS.put(`delivery:${key}`, JSON.stringify({ telegrammed, mailed }));
+      }
+    } catch (err) {
+      console.error("score lead delivery bookkeeping failed", err && err.message);
     }
-  } catch (err) {
-    console.error("score lead delivery bookkeeping failed", err && err.message);
   }
 
   if (!result) return json({ ok: false, manual: handScored(why), error: unreadMessage(url.hostname, why) }, 422);

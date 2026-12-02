@@ -276,9 +276,19 @@
       .catch(function () { note.textContent = 'We could not reach the server. Check your connection and try again.'; })
       .then(function () { busy = false; btn.disabled = false; if (progress) progress.hidden = true; });
   }
-  form.addEventListener('submit', function (ev) { ev.preventDefault(); run(false); });
-
   /* arriving from the score link in an email: the address is filled in and the company token is
-     known, so the score runs straight away with no name or email asked for */
-  if (arrived && window.fwOpenedWithToken && window.fwToken) run(true);
+     known, so no name or email is asked for. The score waits for a press of the button: mail
+     security scanners open every link in an email, and they never press anything. */
+  var direct = Boolean(arrived && window.fwOpenedWithToken && window.fwToken);
+  if (direct) {
+    ['company', 'email'].forEach(function (n) {
+      var f = form[n], l = form.querySelector('label[for="' + n + '"]'), e = document.getElementById(n + '-error');
+      if (f) { f.hidden = true; f.required = false; }
+      if (l) l.hidden = true;
+      if (e) e.hidden = true;
+    });
+    btn.textContent = 'Show my score';
+    note.textContent = 'Your address is filled in. Press the button to see your score.';
+  }
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); run(direct); });
 })();

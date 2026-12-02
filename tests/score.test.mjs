@@ -95,6 +95,20 @@ test("a visitor from an email link gets a score with only the address and their 
   assert.match(lead.need, /from the email link/);
 });
 
+test("repeat email-link scores for one company are saved but alerted only once", async () => {
+  pages = { "acmetrailers.example.com": { html: OLD } };
+  fetched = [];
+  const e = env();
+  for (const ip of ["198.51.100.1", "198.51.100.2", "198.51.100.3"]) {
+    const res = await worker.fetch(score({ url: "acmetrailers.example.com", company: "", email: "", prospectToken: "dup123xy" }, { "cf-connecting-ip": ip }), e);
+    assert.equal(res.status, 200);
+  }
+  const leads = [...e.LEADS.m.keys()].filter((k) => k.startsWith("lead:"));
+  assert.equal(leads.length, 3);
+  assert.equal(fetched.filter((u) => u.includes("telegram")).length, 1);
+  assert.equal(leads.map((k) => JSON.parse(e.LEADS.m.get(k))).filter((l) => l.repeat).length, 2);
+});
+
 test("without a token the name and email are still required", async () => {
   pages = { "acmetrailers.example.com": { html: OLD } };
   const res = await worker.fetch(score({ url: "acmetrailers.example.com", company: "", email: "", prospectToken: "" }, { "cf-connecting-ip": "203.0.113.77" }), env());
