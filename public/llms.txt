@@ -1,0 +1,35 @@
+# Feedwork Studio
+
+> Feedwork Studio builds websites with SEO built in, and makes ad creative, for businesses that make their own products: cabinet makers, knife makers, potters, sawmill builders and similar trades. Based in the US, works with makers nationwide.
+
+## What we do
+- [Websites](https://feedworkstudio.com/websites): a rebuilt site on the client's own domain and hosting, phone first, SEO setup included, two revision rounds.
+- [Ad creative](https://feedworkstudio.com/ads): the client sends product photos and gets finished ads back in every size. Files only. We do not run ad accounts.
+- [Free website score](https://feedworkstudio.com/score): a free tool that checks any website on 13 points (phone, security, freshness, contact, search) in about ten seconds.
+
+## By trade
+Each page reports what we found scanning about 55 real websites in that trade on December 1, 2026 (986 sites in total).
+- [Websites for BBQ pit builders](https://feedworkstudio.com/for/bbq-pit-builders): 53 sites checked · average 11.0 of 13
+- [Websites for Butcher block makers](https://feedworkstudio.com/for/butcher-block-makers): 54 sites checked · average 11.0 of 13
+- [Websites for Cabinet door makers](https://feedworkstudio.com/for/cabinet-door-makers): 54 sites checked · average 10.8 of 13
+- [Websites for Cabinet makers](https://feedworkstudio.com/for/cabinet-makers): 58 sites checked · average 10.9 of 13
+- [Websites for Fire pit builders](https://feedworkstudio.com/for/fire-pit-builders): 56 sites checked · average 11.2 of 13
+- [Websites for Greenhouse makers](https://feedworkstudio.com/for/greenhouse-makers): 56 sites checked · average 10.3 of 13
+- [Websites for Hunting blind makers](https://feedworkstudio.com/for/hunting-blind-makers): 56 sites checked · average 11.1 of 13
+- [Websites for Ornamental ironwork shops](https://feedworkstudio.com/for/ironwork-shops): 52 sites checked · average 10.2 of 13
+- [Websites for Knife makers](https://feedworkstudio.com/for/knife-makers): 54 sites checked · average 10.9 of 13
+- [Websites for Log furniture makers](https://feedworkstudio.com/for/log-furniture-makers): 55 sites checked · average 10.5 of 13
+- [Websites for Millwork shops](https://feedworkstudio.com/for/millwork-shops): 53 sites checked · average 10.4 of 13
+- [Websites for Outdoor kitchen builders](https://feedworkstudio.com/for/outdoor-kitchen-builders): 59 sites checked · average 11.4 of 13
+- [Websites for Pottery makers](https://feedworkstudio.com/for/pottery-makers): 51 sites checked · average 10.1 of 13
+- [Websites for Sauna makers](https://feedworkstudio.com/for/sauna-makers): 60 sites checked · average 10.9 of 13
+- [Websites for Sawmill makers](https://feedworkstudio.com/for/sawmill-makers): 55 sites checked · average 10.4 of 13
+- [Websites for Smoker makers](https://feedworkstudio.com/for/smoker-makers): 53 sites checked · average 10.7 of 13
+- [Websites for Trailer makers](https://feedworkstudio.com/for/trailer-makers): 51 sites checked · average 11.0 of 13
+- [Websites for Wood stove makers](https://feedworkstudio.com/for/wood-stove-makers): 56 sites checked · average 11.0 of 13
+
+## Contact
+- [Start a project](https://feedworkstudio.com/start)
+- [Book a call](https://feedworkstudio.com/call)
+- Email: consult@feedworkstudio.com
+- Phone: +1 972-742-2543
