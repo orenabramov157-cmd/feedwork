@@ -55,44 +55,6 @@
     return f;
   }
 
-  /* the one picture that matches this site's biggest problem, drawn over the phone */
-  function spotlight(r, top) {
-    var v = r.view, box, cap;
-    if (!top) return null;
-    if (top.key === 'viewport' && v.frame) {
-      var zoom = 1.75, base = PHONE_W / DESKTOP_W;
-      box = el('div', 'lens');
-      var inner = liveFrame(v.url, DESKTOP_W, zoom);
-      inner.classList.add('lens-live');
-      /* aim the lens at the upper-left of their page, where a site's first words usually are */
-      inner.style.left = Math.round(165 - 300 * zoom) + 'px';
-      inner.style.top = Math.round(165 - 330 * zoom) + 'px';
-      box.appendChild(inner);
-      cap = 'Zoomed in ' + (zoom / base).toFixed(1) + 'x just to read it';
-    } else if (top.key === 'tel' || top.key === 'form') {
-      box = el('div', 'spot spot-ghost');
-      box.appendChild(el('b', '', top.key === 'tel' ? 'Tap to call' : 'Request a quote'));
-      cap = 'This button is missing from your homepage';
-    } else if (top.key === 'year' && r.facts.year) {
-      box = el('div', 'spot spot-year');
-      box.appendChild(el('b', '', '© ' + r.facts.year));
-      cap = 'Still showing in your footer';
-    } else if (top.key === 'meta' || top.key === 'h1' || top.key === 'alt') {
-      box = el('div', 'spot spot-search');
-      box.appendChild(el('span', 'sr-host', r.host));
-      box.appendChild(el('b', '', r.host));
-      box.appendChild(el('i', ''));
-      box.appendChild(el('i', 'short'));
-      cap = 'How search may show you: no description of your own';
-    } else {
-      return null;
-    }
-    var wrap = el('div', 'spot-wrap');
-    wrap.appendChild(box);
-    wrap.appendChild(el('span', 'spot-cap', cap));
-    return wrap;
-  }
-
   function segs(list) {
     var bar = el('div', 'sg');
     list.slice().sort(function (a, b) { return (b.ok ? 1 : 0) - (a.ok ? 1 : 0); }).forEach(function (c, i) {
@@ -110,7 +72,6 @@
     pic.setAttribute('aria-hidden', 'true');
     if (k === 'viewport') {
       n = el('div', 'mph'); for (i = 0; i < 9; i++) n.appendChild(el('s')); pic.appendChild(n);
-      pic.appendChild(el('div', 'mag', (1.75 / (PHONE_W / DESKTOP_W)).toFixed(1) + 'x'));
     } else if (k === 'https') {
       n = el('div', 'abar'); n.appendChild(el('span', 'w', 'Not secure')); n.appendChild(document.createTextNode(r.host.length > 9 ? r.host.slice(0, 8) + '…' : r.host)); pic.appendChild(n);
     } else if (k === 'tables' || k === 'builder' || k === 'flash') {
@@ -179,8 +140,6 @@
       noPreview();
     }
     screen.appendChild(port);
-    var spot = spotlight(r, r.findings[0]);
-    if (spot) screen.appendChild(spot);
     phone.appendChild(screen);
     crop.appendChild(phone);
     left.appendChild(crop);
@@ -296,7 +255,7 @@
   var arrived = false;
   try {
     var given = new URLSearchParams(location.search).get('site');
-    if (given && given.length <= 200) { form.url.value = given; arrived = true; history.replaceState(null, '', location.pathname); if (!window.fwToken) form.company.focus(); }
+    if (given && given.length <= 200) { form.url.value = given; arrived = true; history.replaceState(null, '', location.pathname); if (!window.fwOpenedWithToken) form.company.focus(); }
   } catch (e) { /* the form works without it */ }
 
   function run(direct) {
@@ -321,5 +280,5 @@
 
   /* arriving from the score link in an email: the address is filled in and the company token is
      known, so the score runs straight away with no name or email asked for */
-  if (arrived && window.fwToken) run(true);
+  if (arrived && window.fwOpenedWithToken && window.fwToken) run(true);
 })();
