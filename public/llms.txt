@@ -15,6 +15,11 @@
 - [Should you put prices on your website?](https://feedworkstudio.com/guides/prices-on-your-website): only 20% of 984 US maker homepages show a dollar price (trailer makers 37%, cabinet makers 10%, ironwork shops 4%), with outside survey data on what buyers want, the case against, and three ways to show a price without a price list.
 - [Woodworking website examples, scored](https://feedworkstudio.com/guides/woodworking-website-examples): 18 US woodworking and cabinet websites named as best examples by at least two design publications, each run through 13 homepage checks. Average 11.2 of 13, 2 passed everything, 8 had no tap-to-call number.
 
+## Comparisons
+- [Wix alternative for small shops and makers](https://feedworkstudio.com/compare/wix-alternative): an honest side by side of Wix (free plan, paid plans $17 to $159 a month, read December 3, 2026) and a Feedwork rebuild (from $1,200, once), with where Wix is better and who each suits.
+- [Feedwork vs Squarespace for a small shop](https://feedworkstudio.com/compare/feedwork-vs-squarespace): Squarespace (Basic $19 a month paid yearly, Core $29, read December 3, 2026) against a Feedwork rebuild (from $1,200, once), with where Squarespace is better and who each suits.
+- [Feedwork vs hiring a web agency for a small shop](https://feedworkstudio.com/compare/feedwork-vs-web-agency): a web agency ($5,000 to $15,000 and up, per WP Engine's 2026 guide) against a Feedwork rebuild (one page, from $1,200), with when an agency is the right call.
+
 ## By trade
 Each page reports what we found scanning about 55 real websites in that trade on December 1, 2026 (986 sites in total).
 - [Websites for BBQ pit builders](https://feedworkstudio.com/for/bbq-pit-builders): 53 sites checked · average 11.0 of 13
