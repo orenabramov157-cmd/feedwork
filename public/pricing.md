@@ -10,6 +10,19 @@ Last updated: December 3, 2026
 
 ## Ad creative
 - You send product photos. You get finished ads back in every size, as files.
+- Price: quoted in writing before work begins.
+
+## New websites
+- For shops with a Facebook page or no site yet. One clear page on a domain the shop owns.
+- Price: quoted in writing before work begins.
+
+## SEO
+- We check a site against what search engines need, fix what is missing, and run the same checks again after.
+- Price: quoted in writing before work begins.
+
+## AI search visibility
+- We ask the main AI assistants the questions a shop's buyers ask, record who they name, and make the site and listings easy for assistants to read and cite.
+- Price: quoted in writing before work begins.
 
 ## Free website score
 - Price: free.

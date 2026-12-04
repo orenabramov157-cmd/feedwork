@@ -3,8 +3,12 @@
 > Feedwork Studio builds websites with SEO built in, and makes ad creative, for businesses that make their own products: cabinet makers, knife makers, potters, sawmill builders and similar trades. Based in the US, works with makers nationwide.
 
 ## What we do
-- [Websites](https://feedworkstudio.com/websites): a rebuilt site on the client's own domain and hosting, phone first, SEO setup included, two revision rounds.
+- [All services](https://feedworkstudio.com/services): the five services below on one page.
+- [Website redesigns](https://feedworkstudio.com/websites): a rebuilt site on the client's own domain and hosting, phone first, SEO setup included, two revision rounds. From $1,200.
+- New websites: for shops with a Facebook page or no site yet. One clear page on a domain the shop owns. Quoted in writing before work begins.
 - [Ad creative](https://feedworkstudio.com/ads): the client sends product photos and gets finished ads back in every size. Files only. We do not run ad accounts.
+- SEO: we check a site against what search engines need, fix what is missing, and run the same checks again after.
+- AI search visibility (AIO, GEO): we ask the main AI assistants the questions a shop's buyers ask, record who they name, and make the site and listings easy for assistants to read and cite.
 - [Free website score](https://feedworkstudio.com/score): a free tool that checks any website on 13 points (phone, security, freshness, contact, search) in about ten seconds.
 
 ## Price and how to hire us
@@ -25,6 +29,12 @@
 - [How to get more cabinet jobs](https://feedworkstudio.com/guides/how-to-get-more-cabinet-jobs): who hires cabinet shops, what homeowners look for, and what each lead source costs in 2026, with figures from Houzz, BrightLocal, NKBA and KCMA and our scan of 58 cabinet maker websites.
 - [Should you put prices on your website?](https://feedworkstudio.com/guides/prices-on-your-website): only 20% of 984 US maker homepages show a dollar price (trailer makers 37%, cabinet makers 10%, ironwork shops 4%), with outside survey data on what buyers want, the case against, and three ways to show a price without a price list.
 - [Woodworking website examples, scored](https://feedworkstudio.com/guides/woodworking-website-examples): 18 US woodworking and cabinet websites named as best examples by at least two design publications, each run through 13 homepage checks. Average 11.2 of 13, 2 passed everything, 8 had no tap-to-call number.
+- [Can AI read maker websites? We checked 1,534.](https://feedworkstudio.com/research/ai-access-maker-websites): scan of 1,534 US maker websites on December 3, 2026: 7% turn AI visitors away, 43% carry no business details in code, 35% have an llms.txt file, mostly made by the site builder.
+- [Five search basics. 1,534 maker websites.](https://feedworkstudio.com/research/seo-basics-maker-websites): only 31% of 1,534 US maker websites have all five search basics (title, description, one headline, sitemap, business details in code). 26% have no description. December 3, 2026.
+- [Makers are on Instagram. Few are set up to advertise.](https://feedworkstudio.com/research/maker-websites-ads): 63% of 1,534 US maker websites link to Facebook and 50% to Instagram, but 8% carry a Meta pixel, 18% any ad tag, and 46% no tracking at all. December 3, 2026.
+- [How to tell if ChatGPT can find your shop](https://feedworkstudio.com/guides/can-chatgpt-find-your-shop): five checks a shop owner can run in five minutes to see whether AI assistants can find and read their website.
+- [No website yet? What a shop needs first](https://feedworkstudio.com/guides/no-website-yet): what a first website needs (one page, a number to tap, a short form, real photos, your own domain) and what each route costs in 2026.
+- [Phone photos that make good ads](https://feedworkstudio.com/guides/product-photos-for-ads): five kinds of phone photo that cover most ads for a maker, and three rules for every shot.
 
 ## Comparisons
 - [Wix alternative for small shops and makers](https://feedworkstudio.com/compare/wix-alternative): an honest side by side of Wix (free plan, paid plans $17 to $159 a month, read December 3, 2026) and a Feedwork rebuild (from $1,200, once), with where Wix is better and who each suits.
