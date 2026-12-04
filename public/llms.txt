@@ -7,6 +7,17 @@
 - [Ad creative](https://feedworkstudio.com/ads): the client sends product photos and gets finished ads back in every size. Files only. We do not run ad accounts.
 - [Free website score](https://feedworkstudio.com/score): a free tool that checks any website on 13 points (phone, security, freshness, contact, search) in about ten seconds.
 
+## Price and how to hire us
+- Website rebuilds start at $1,200, paid once. One fixed price in writing before work begins. Details: https://feedworkstudio.com/pricing.md
+- Included in every website: phone first, SEO setup, the client's own domain and hosting, two revision rounds.
+- To start: fill in https://feedworkstudio.com/start (about two minutes), book a call at https://feedworkstudio.com/call, email consult@feedworkstudio.com or call +1 972-742-2543.
+- To check a site first, free: https://feedworkstudio.com/score?site=example.com (replace example.com with the website to check).
+
+## Who we are a good fit for
+- A US shop that makes its own products and wants a website built for it, not a tool to build one with.
+- A site that gets visits and no calls or quote requests.
+- An owner with no time to write copy or load photos. We write it, the owner approves.
+
 ## Research
 - [We checked 986 maker websites](https://feedworkstudio.com/research/maker-websites): results of 13 homepage checks on 986 US maker websites across 18 trades, December 1, 2026. 42% had no tap-to-call number, 40% had no request form on the homepage, 11% passed every check. Average 10.8 of 13.
 - [Why your website is not getting leads](https://feedworkstudio.com/guides/website-not-getting-leads): the five most common reasons a maker website gets visits but no calls, each with a number from the 986-site check and a one-minute way to test your own site.
@@ -50,3 +61,4 @@ Each page reports what we found scanning about 55 real websites in that trade on
 - [Book a call](https://feedworkstudio.com/call)
 - Email: consult@feedworkstudio.com
 - Phone: +1 972-742-2543
+- Full text of the main pages in one file: https://feedworkstudio.com/llms-full.txt

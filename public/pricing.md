@@ -1,0 +1,23 @@
+# Pricing: Feedwork Studio
+
+Last updated: December 3, 2026
+
+## Website rebuilds
+- Price: starts at $1,200, paid once.
+- You get one fixed price in writing before work begins.
+- Included: built for phones first, SEO setup, your own domain, hosting you own and pay for directly, two revision rounds.
+- Who it is for: US businesses that make their own products. Cabinet makers, knife makers, ironwork shops, smoker builders, sawmill makers and similar trades.
+
+## Ad creative
+- You send product photos. You get finished ads back in every size, as files.
+
+## Free website score
+- Price: free.
+- 13 checks on any website in about ten seconds: https://feedworkstudio.com/score
+
+## How to start
+1. Send your current site and photos of your work: https://feedworkstudio.com/start
+2. Or book a call: https://feedworkstudio.com/call
+3. Or email consult@feedworkstudio.com, or call +1 972-742-2543.
+
+Scope, price and timeline are agreed in writing before work begins.
