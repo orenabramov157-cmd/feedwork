@@ -40,6 +40,7 @@
 
 ## Comparisons
 - [Wix alternative for small shops and makers](https://feedworkstudio.com/compare/wix-alternative): an honest side by side of Wix (free plan, paid plans $17 to $159 a month, read December 3, 2026) and a Feedwork rebuild (from $1,200, once), with where Wix is better and who each suits.
+- [Shopify alternative for shops that make things](https://feedworkstudio.com/compare/shopify-alternative): Shopify (Basic $39 a month, or $29 paid yearly, plus card fees from 2.9% + 30 cents, read December 4, 2026) against a built-for-you Feedwork site from $1,200 once. Shopify is better for selling stock items online; Feedwork is for makers whose work is custom and quoted.
 - [Feedwork vs Squarespace for a small shop](https://feedworkstudio.com/compare/feedwork-vs-squarespace): Squarespace (Basic $19 a month paid yearly, Core $29, read December 3, 2026) against a Feedwork rebuild (from $1,200, once), with where Squarespace is better and who each suits.
 - [Feedwork vs hiring a web agency for a small shop](https://feedworkstudio.com/compare/feedwork-vs-web-agency): a web agency ($5,000 to $15,000 and up, per WP Engine's 2026 guide) against a Feedwork rebuild (one page, from $1,200), with when an agency is the right call.
 
