@@ -77,3 +77,6 @@ Each page reports what we found scanning about 55 real websites in that trade on
 - Email: consult@feedworkstudio.com
 - Phone: +1 972-742-2543
 - Full text of the main pages in one file: https://feedworkstudio.com/llms-full.txt
+
+## Name note
+Feedwork Studio (feedworkstudio.com) is a US website and ad studio. It has no connection to Feedwork ApS, a leadership consultancy in Copenhagen, Denmark.
