@@ -15,3 +15,7 @@
   .tbl.cmp td:nth-child(1){font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);padding-bottom:6px}
   .tbl.cmp td[data-l]::before{content:attr(data-l) ": ";font-weight:800;color:var(--ink)}
 }
+/* case study pictures */
+.cs2 figure{margin:0}.cs2 figure img{display:block;width:100%;height:auto;border-radius:14px;margin-top:14px;border:1px solid var(--line)}
+.cs2 .fcard.key{background:var(--tb)}
+.cs2.ph{max-width:760px}

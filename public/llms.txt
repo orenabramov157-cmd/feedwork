@@ -52,6 +52,9 @@ Each page reports what we found scanning about 55 real websites in that trade on
 - [Websites for Trailer makers](https://feedworkstudio.com/for/trailer-makers): 51 sites checked · average 11.0 of 13
 - [Websites for Wood stove makers](https://feedworkstudio.com/for/wood-stove-makers): 56 sites checked · average 11.0 of 13
 
+## Client work
+- [Pinnacle Corn Stoves website rebuild](https://feedworkstudio.com/work/pinnacle-corn-stoves): before and after of the site we rebuilt for Pinnacle Corn Stoves, a corn and pellet stove maker in Lamar, South Carolina. Same domain, 18 pages, built for phones. Live at pinnaclecornstoves.com.
+
 ## About
 - [About Feedwork Studio](https://feedworkstudio.com/about): who we are, how we work and how we get our numbers. Based in Los Angeles, working with makers across the United States.
 - [All guides and research](https://feedworkstudio.com/guides)
