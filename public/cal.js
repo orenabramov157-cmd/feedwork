@@ -22,7 +22,8 @@
   mount.replaceChildren(direct, box);
   var script = document.createElement('script');
   script.src = 'https://assets.calendly.com/assets/external/widget.js'; script.async = true;
-  script.onerror = function () { mount.innerHTML = fallback; mount.prepend(direct); };
+  /* the plain-HTML fallback already carries the booking link, so restoring it is enough */
+  script.onerror = function () { mount.innerHTML = fallback; };
   /* the widget script only builds calendars on its own if it is on the page before the page
      finishes loading; added late, as here, it has to be told to build this one */
   script.onload = function () {
