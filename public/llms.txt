@@ -4,7 +4,7 @@
 
 ## What we do
 - [All services](https://feedworkstudio.com/services): the five services below on one page.
-- [Website redesigns](https://feedworkstudio.com/websites): a rebuilt site on the client's own domain and hosting, phone first, SEO setup included, two revision rounds. From $1,200.
+- [Website redesigns](https://feedworkstudio.com/websites): a rebuilt site on the client's own domain and hosting, phone first, SEO setup included, two revision rounds.
 - New websites: for shops with a Facebook page or no site yet. One clear page on a domain the shop owns. Quoted in writing before work begins.
 - [Ad creative](https://feedworkstudio.com/ads): the client sends product photos and gets finished ads back in every size. Files only. We do not run ad accounts.
 - SEO: we check a site against what search engines need, fix what is missing, and run the same checks again after.
@@ -12,7 +12,7 @@
 - [Free website score](https://feedworkstudio.com/score): a free tool that checks any website on 13 points (phone, security, freshness, contact, search) in about ten seconds.
 
 ## Price and how to hire us
-- Website rebuilds start at $1,200, paid once. One fixed price in writing before work begins. Details: https://feedworkstudio.com/pricing.md
+- Website redesigns start at $1,200, paid once. One fixed price in writing before work begins. Details: https://feedworkstudio.com/pricing.md
 - Included in every website: phone first, SEO setup, the client's own domain and hosting, two revision rounds.
 - To start: fill in https://feedworkstudio.com/start (about two minutes), book a call at https://feedworkstudio.com/call, email consult@feedworkstudio.com or call +1 972-742-2543.
 - To check a site first, free: https://feedworkstudio.com/score?site=example.com (replace example.com with the website to check).
@@ -28,6 +28,7 @@
 - [How to sell custom knives](https://feedworkstudio.com/guides/how-to-sell-custom-knives): seven places US makers sell handmade knives (own website, Instagram and Facebook, Etsy, eBay, BladeForums, dealers, shows), what each costs and its rules, with every fee linked to its source and checked December 1, 2026.
 - [How to get more cabinet jobs](https://feedworkstudio.com/guides/how-to-get-more-cabinet-jobs): who hires cabinet shops, what homeowners look for, and what each lead source costs in 2026, with figures from Houzz, BrightLocal, NKBA and KCMA and our scan of 58 cabinet maker websites.
 - [Should you put prices on your website?](https://feedworkstudio.com/guides/prices-on-your-website): only 20% of 984 US maker homepages show a dollar price (trailer makers 37%, cabinet makers 10%, ironwork shops 4%), with outside survey data on what buyers want, the case against, and three ways to show a price without a price list.
+- [How much does a website cost for a small shop?](https://feedworkstudio.com/guides/website-cost-for-a-small-shop): about $120 a year to build it yourself (GoDaddy), $500 to $5,000+ for a freelancer and $5,000 to $15,000+ for an agency (WP Engine), domain $10 to $20 a year, figures re-read December 4, 2026; what moves the price for a fabrication or cabinet shop, and six questions to ask before signing.
 - [Woodworking website examples, scored](https://feedworkstudio.com/guides/woodworking-website-examples): 18 US woodworking and cabinet websites named as best examples by at least two design publications, each run through 13 homepage checks. Average 11.2 of 13, 2 passed everything, 8 had no tap-to-call number.
 - [Can AI read maker websites? We checked 1,534.](https://feedworkstudio.com/research/ai-access-maker-websites): scan of 1,534 US maker websites on December 3, 2026: 7% turn AI visitors away, 43% carry no business details in code, 35% have an llms.txt file, mostly made by the site builder.
 - [Five search basics. 1,534 maker websites.](https://feedworkstudio.com/research/seo-basics-maker-websites): only 31% of 1,534 US maker websites have all five search basics (title, description, one headline, sitemap, business details in code). 26% have no description. December 3, 2026.
@@ -39,10 +40,10 @@
 - [Phone photos that make good ads](https://feedworkstudio.com/guides/product-photos-for-ads): five kinds of phone photo that cover most ads for a maker, and three rules for every shot.
 
 ## Comparisons
-- [Wix alternative for small shops and makers](https://feedworkstudio.com/compare/wix-alternative): an honest side by side of Wix (free plan, paid plans $17 to $159 a month, read December 3, 2026) and a Feedwork rebuild (from $1,200, once), with where Wix is better and who each suits.
-- [Shopify alternative for shops that make things](https://feedworkstudio.com/compare/shopify-alternative): Shopify (Basic $39 a month, or $29 paid yearly, plus card fees from 2.9% + 30 cents, read December 4, 2026) against a built-for-you Feedwork site from $1,200 once. Shopify is better for selling stock items online; Feedwork is for makers whose work is custom and quoted.
-- [Feedwork vs Squarespace for a small shop](https://feedworkstudio.com/compare/feedwork-vs-squarespace): Squarespace (Basic $19 a month paid yearly, Core $29, read December 3, 2026) against a Feedwork rebuild (from $1,200, once), with where Squarespace is better and who each suits.
-- [Feedwork vs hiring a web agency for a small shop](https://feedworkstudio.com/compare/feedwork-vs-web-agency): a web agency ($5,000 to $15,000 and up, per WP Engine's 2026 guide) against a Feedwork rebuild (one page, from $1,200), with when an agency is the right call.
+- [Wix alternative for small shops and makers](https://feedworkstudio.com/compare/wix-alternative): an honest side by side of Wix (free plan, paid plans $17 to $159 a month, read December 3, 2026) and a Feedwork rebuild, with where Wix is better and who each suits.
+- [Shopify alternative for shops that make things](https://feedworkstudio.com/compare/shopify-alternative): Shopify (Basic $39 a month, or $29 paid yearly, plus card fees from 2.9% + 30 cents, read December 4, 2026) against a built-for-you Feedwork site for one fixed price. Shopify is better for selling stock items online; Feedwork is for makers whose work is custom and quoted.
+- [Feedwork vs Squarespace for a small shop](https://feedworkstudio.com/compare/feedwork-vs-squarespace): Squarespace (Basic $19 a month paid yearly, Core $29, read December 3, 2026) against a Feedwork rebuild, with where Squarespace is better and who each suits.
+- [Feedwork vs hiring a web agency for a small shop](https://feedworkstudio.com/compare/feedwork-vs-web-agency): a web agency ($5,000 to $15,000 and up, per WP Engine's 2026 guide) against a Feedwork rebuild (one page, one fixed price), with when an agency is the right call.
 
 ## By trade
 Each page reports what we found scanning about 55 real websites in that trade on December 1, 2026 (986 sites in total).

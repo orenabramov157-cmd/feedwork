@@ -3,7 +3,7 @@
 Last updated: December 3, 2026
 
 ## Website rebuilds
-- Price: starts at $1,200, paid once.
+- Price: website redesigns start at $1,200, paid once.
 - You get one fixed price in writing before work begins.
 - Included: built for phones first, SEO setup, your own domain, hosting you own and pay for directly, two revision rounds.
 - Who it is for: US businesses that make their own products. Cabinet makers, knife makers, ironwork shops, smoker builders, sawmill makers and similar trades.

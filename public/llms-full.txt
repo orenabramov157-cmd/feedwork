@@ -1,6 +1,6 @@
 # Feedwork Studio: full text of the main pages
 
-Feedwork Studio builds websites with SEO built in, and makes ad creative, for US businesses that make their own products. Website rebuilds start at $1,200. Start at https://feedworkstudio.com/start, email consult@feedworkstudio.com or call +1 972-742-2543.
+Feedwork Studio builds websites with SEO built in, and makes ad creative, for US businesses that make their own products. Start at https://feedworkstudio.com/start, email consult@feedworkstudio.com or call +1 972-742-2543.
 
 Generated December 3, 2026 from the live pages. Short index: https://feedworkstudio.com/llms.txt
 
@@ -9,7 +9,7 @@ Generated December 3, 2026 from the live pages. Short index: https://feedworkstu
 Last updated: December 3, 2026
 
 ### Website rebuilds
-- Price: starts at $1,200, paid once.
+- Price: website redesigns start at $1,200, paid once.
 - You get one fixed price in writing before work begins.
 - Included: built for phones first, SEO setup, your own domain, hosting you own and pay for directly, two revision rounds.
 - Who it is for: US businesses that make their own products. Cabinet makers, knife makers, ironwork shops, smoker builders, sawmill makers and similar trades.
@@ -233,8 +233,8 @@ Wix costs less. If you have the time and like doing it yourself, use Wix. Feedwo
 Wix, paid plans $17
 a month is the lowest paid plan listed. There is also a free plan.
 
-Feedwork $1,200
-is where a rebuild starts. Paid once.
+Feedwork: fixed
+One price, agreed in writing before work starts.
 
 Who builds it You
 on Wix. On Feedwork, we do.
@@ -247,7 +247,7 @@ Wix prices are the listed plan prices on wix.com, read December 3, 2026. Check t
 
 | Wix | Feedwork Studio |
 Who builds it | You | We do |
-Price | Free plan, then $17 to $159 a month by plan | From $1,200, once |
+Price | Free plan, then $17 to $159 a month by plan | One fixed price, in writing |
 Your time | Yours. You pick a template, write it and load the photos | You send photos and your current site |
 Who writes the words | You | We do, you approve |
 Domain and hosting | Included in paid plans, with a free domain for the first year | Your own domain, on hosting you own and pay for directly |
@@ -325,7 +325,7 @@ Yes, for many shops. What decides whether it brings in work is what you put on i
 
 ### How do the prices compare?
 
-Wix has a free plan and paid plans from $17 a month, and you build the site. Feedwork starts at $1,200, paid once, and we build it for you.
+Wix has a free plan and paid plans from $17 a month, and you build the site. Feedwork is one fixed price, agreed in writing, and we build it for you.
 
 ### Can I keep my domain name?
 
@@ -372,13 +372,13 @@ Source: https://feedworkstudio.com/compare/feedwork-vs-squarespace
 For makers deciding between building their own site on Squarespace and having one built for them.
 
 The short answer
-Squarespace is a good tool with good-looking templates, from $19 a month paid yearly. You do the building. Feedwork builds it for you from $1,200, once. Pick Squarespace if you have the time. Pick us if you do not.
+Squarespace is a good tool with good-looking templates, from $19 a month paid yearly. You do the building. Feedwork builds it for you for one fixed price. Pick Squarespace if you have the time. Pick us if you do not.
 
 Squarespace Basic $19
 a month when paid yearly. $25 month to month.
 
-Feedwork $1,200
-is where a rebuild starts. Paid once.
+Feedwork: fixed
+One price, agreed in writing before work starts.
 
 Who builds it You
 on Squarespace. On Feedwork, we do.
@@ -391,7 +391,7 @@ Squarespace prices are the listed plan prices on squarespace.com, read December 
 
 | Squarespace | Feedwork Studio |
 Who builds it | You | We do |
-Price | Basic $19 a month paid yearly, or $25 month to month. Core $29, or $39 month to month | From $1,200, once |
+Price | Basic $19 a month paid yearly, or $25 month to month. Core $29, or $39 month to month | One fixed price, in writing |
 Design | Many templates, well designed | Built for your shop |
 Selling online | Built in, with a 2% store fee on the Basic plan | Built for quote requests and calls |
 Domain | Free custom domain offered. See their terms | Your own domain, on hosting you own and pay for directly |
@@ -468,7 +468,7 @@ Yes, for many shops. What decides whether it brings in work is what you put on i
 
 ### How do the prices compare?
 
-Squarespace starts at $19 a month paid yearly, and you build the site. Feedwork starts at $1,200, paid once, and we build it for you.
+Squarespace starts at $19 a month paid yearly, and you build the site. Feedwork is one fixed price, agreed in writing, and we build it for you.
 
 ### Can I keep my domain name?
 
@@ -515,13 +515,13 @@ Source: https://feedworkstudio.com/compare/feedwork-vs-web-agency
 For shop owners who know they want a site built for them and are deciding who should build it.
 
 The short answer
-An agency gives you a team and usually costs $5,000 to $15,000 or more. That is the right call for a big catalog, online ordering or several locations. Feedwork is one page that works on a phone, from $1,200, for a shop that needs to show its work and take calls.
+An agency gives you a team and usually costs $5,000 to $15,000 or more. That is the right call for a big catalog, online ordering or several locations. Feedwork is one page that works on a phone, for one fixed price, for a shop that needs to show its work and take calls.
 
 Agency build $5,000+
 to $15,000 and up, by one hosting company's 2026 guide.
 
-Feedwork $1,200
-is where a rebuild starts. Paid once.
+Feedwork: fixed
+One price, agreed in writing before work starts.
 
 Who you deal with 1 studio
 at Feedwork. No account manager in between.
@@ -533,7 +533,7 @@ Published December 3, 2026 · Feedwork Studio · WP Engine
 The agency range is from WP Engine's 2026 cost guide, read December 2, 2026. It is a hosting company's guide, not an independent survey.
 
 | Web agency | Feedwork Studio |
-Price | $5,000 to $15,000 and up | From $1,200, once |
+Price | $5,000 to $15,000 and up | One fixed price, in writing |
 Size of site | Many pages, custom features | One clear page |
 Who you deal with | A team, often with an account manager | One studio |
 Best for | Large catalogs, online stores, several locations | Shops that build to order and need calls and requests |
@@ -541,7 +541,6 @@ Domain and hosting | Varies by agency. Ask who owns them | Your own domain, on h
 
 ### What a build costs
 
-Feedwork from $1,200
 Freelancer $500 to $5,000+
 Web agency $5,000 to $15,000+
 
@@ -610,7 +609,7 @@ Most do not. An agency makes sense for a big catalog, online ordering or several
 
 ### Is Feedwork cheaper than an agency?
 
-Usually, yes. WP Engine's 2026 guide puts an agency build at $5,000 to $15,000 or more. Feedwork starts at $1,200 for one clear page built for phones.
+Usually, yes. WP Engine's 2026 guide puts an agency build at $5,000 to $15,000 or more. Our price is on our services page.
 
 ### Can I keep my domain name?
 
