@@ -137,7 +137,33 @@ async function mail(env, lead) {
 }
 
 /* plain text, no parse_mode, so nothing a visitor types can break the message */
+/* Score and idea alerts say first who this was (Oren, 2026-12-05: "I need to distinguish ... from someone actually
+   clicking the link off our emails"). A token means the business got one of our cold emails and pressed the button
+   itself; the score never runs on page load, so it is a person, not a mail scanner and not us. */
+function scoreTelegramText(lead) {
+  const fromEmail = Boolean(lead.prospectToken);
+  const lines = [
+    fromEmail
+      ? (lead.kind === "idea" ? "HOT: a business from your cold emails asked for a free homepage idea" : "A real person from your cold emails ran their website score")
+      : (lead.kind === "idea" ? "Someone on the site asked for a free homepage idea (not from our emails)" : "Someone ran a website score on the site (not from our emails)"),
+    "",
+    `Business: ${lead.website || lead.company || "not given"}${lead.company && lead.website && lead.company !== lead.website ? ` (typed: ${lead.company})` : ""}`,
+    fromEmail
+      ? "How: they got our email, opened the link and pressed the score button themselves. Not us, not a test."
+      : "How: they typed their details on feedworkstudio.com/score.",
+  ];
+  const gave = [lead.name && `name ${lead.name}`, lead.email && `email ${lead.email}`, lead.phone && `phone ${lead.phone}`].filter(Boolean);
+  if (gave.length) lines.push(`They gave: ${gave.join(", ")}`);
+  if (lead.notes) lines.push("", "Notes:", quoted(lead.notes.length > 2500 ? `${lead.notes.slice(0, 2500)}...` : lead.notes));
+  lines.push(`When: ${at(lead.at)}${theirTime(lead)}${lead.country ? `, ${lead.country}` : ""}`);
+  if (lead.scoreSummary) lines.push("", "What their score showed:", lead.scoreSummary);
+  if (fromEmail) lines.push("", `Funnel ref: ${lead.prospectToken}`);
+  lines.push("Inbox: https://feedworkstudio.com/leads");
+  return lines.join("\n");
+}
+
 function telegramText(lead) {
+  if (lead.kind === "score" || lead.kind === "idea") return scoreTelegramText(lead);
   const who = [lead.name, lead.company].filter(Boolean).join(" at ");
   const lines = [
     lead.kind === "idea" ? "HOT: asked for a free homepage idea (score page)" : lead.kind === "score" ? "New website score request (free score page)" : "New project request",

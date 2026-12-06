@@ -27,9 +27,10 @@ const NEW = `<!doctype html><html><head><title>Northbound Packs</title>
 
 let pages = {};
 let fetched = [];
+let alerts = [];
 globalThis.fetch = async (url, opts) => {
   fetched.push(String(url));
-  if (String(url).startsWith("https://api.telegram.org")) return new Response("{}", { status: 200 });
+  if (String(url).startsWith("https://api.telegram.org")) { alerts.push(JSON.parse(opts.body).text); return new Response("{}", { status: 200 }); }
   const page = pages[new URL(url).hostname];
   if (!page) throw new Error("no route");
   if (page.redirect) return new Response(null, { status: 302, headers: { location: page.redirect } });
@@ -291,4 +292,22 @@ test("a browser that is busy or over its allowance gives no picture, not an erro
   const out = await (await worker.fetch(score(ask()), e)).json();
   const res = await worker.fetch(new Request("https://feedworkstudio.com/api/score/shot?ref=" + encodeURIComponent(out.ref)), e);
   assert.equal(res.status, 503);
+});
+
+test("the score alert says first whether a cold-email recipient ran it or a site visitor did", async () => {
+  pages = { "acmetrailers.example.com": { html: OLD } };
+  alerts = [];
+  await worker.fetch(score({ url: "acmetrailers.example.com", company: "", email: "", prospectToken: "who123xy" }, { "cf-connecting-ip": "203.0.113.90" }), env());
+  assert.equal(alerts.length, 1);
+  assert.match(alerts[0], /^A real person from your cold emails ran their website score/);
+  assert.match(alerts[0], /Business: acmetrailers\.example\.com/);
+  assert.match(alerts[0], /pressed the score button themselves\. Not us, not a test\./);
+  assert.match(alerts[0], /Funnel ref: who123xy/);
+  assert.doesNotMatch(alerts[0], /Typed by the visitor/);
+  alerts = [];
+  await worker.fetch(score(ask(), { "cf-connecting-ip": "203.0.113.91" }), env());
+  assert.equal(alerts.length, 1);
+  assert.match(alerts[0], /^Someone ran a website score on the site \(not from our emails\)/);
+  assert.match(alerts[0], /They gave: email pat@acmetrailers\.example\.com/);
+  assert.doesNotMatch(alerts[0], /Funnel ref/);
 });
