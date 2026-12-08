@@ -154,6 +154,18 @@ export function unreadable(html) {
   return "";
 }
 
+/* Is there a clear way to reach out on the first screen? Judged on the visible words a visitor
+   sees first, and on early contact links. Lenient on purpose: this only fails when nothing is there. */
+const ASK = /(quote|estimate|contact|call (?:us|now|today)|get started|book (?:now|a|an|online)|schedule|request|get in touch|free consult|order now|shop now|buy now)/i;
+function topAsk(html) {
+  const body = html.slice(Math.max(0, html.search(/<body\b/i)));
+  const clean = body.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ");
+  const firstWords = clean.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).slice(0, 300).join(" ");
+  if (ASK.test(firstWords)) return true;
+  const early = clean.slice(0, Math.floor(clean.length * 0.4));
+  return /href=["'](?:tel:|mailto:)/i.test(early) || /<a\b[^>]*href=["'][^"']*(?:contact|quote|estimate|book|schedule)/i.test(early);
+}
+
 export function signals(html, finalUrl) {
   const lower = html.toLowerCase();
   const builders = Object.keys(OLD_BUILDERS).filter((k) => has(lower, OLD_BUILDERS[k]));
@@ -178,6 +190,12 @@ export function signals(html, finalUrl) {
     form: /<form\b/i.test(html) || has(lower, FORM_TOOLS),
     words: visibleWords(html),
     flash: /\.swf\b|<embed\b[^>]*shockwave/i.test(html),
+    lazy: imgs.some((i) => /\bloading\s*=\s*["']?lazy|data-(?:lazy-)?src=|lazyload|class=["'][^"']*\blazy/i.test(i)),
+    schema: /application\/ld\+json|itemtype=["']https?:\/\/schema\.org/i.test(html),
+    ogImage: /<meta[^>]+property=["']og:image["']/i.test(html),
+    titleText: (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "").replace(/\s+/g, " ").trim(),
+    reviews: /testimonial|reviews?\b|\u2605|&#9733;|5[- ]star|google rating|what (?:our )?(?:customers|clients) say/i.test(html),
+    topAsk: topAsk(html),
   };
 }
 
@@ -190,15 +208,20 @@ const RULES = [
   { key: "https", cat: "Security", sev: 8, fail: (s) => !s.https, name: "Secure connection (https)", title: "Browsers mark the site Not secure", why: "That warning can make a visitor hesitate before calling or sending their details." },
   { key: "builder", cat: "Freshness", sev: 9, fail: (s) => Boolean(s.oldBuilder), name: "Modern build", title: "The site runs on an older builder", why: "Older builders can look dated next to competitors, which can cost trust in the first few seconds." },
   { key: "tables", cat: "Freshness", sev: 8, fail: (s) => s.tableLayout, name: "Modern layout", title: "The layout comes from an earlier era of the web", why: "It can break or shrink on small screens, so the page may not look the way you intend." },
-  { key: "year", cat: "Freshness", sev: 6, fail: (s, y) => Boolean(s.year) && y - s.year >= 3, name: "Current footer year", title: (s) => `The footer still says ${s.year}`, why: "An old year can make a visitor wonder whether the business is still active." },
+  { key: "year", cat: "Freshness", sev: 6, fail: (s, y) => Boolean(s.year) && y - s.year >= 2, name: "Current footer year", title: (s) => `The footer still says ${s.year}`, why: "An old year can make a visitor wonder whether the business is still active." },
   { key: "gifs", cat: "Freshness", sev: 4, fail: (s) => s.gifs > 0, name: "Modern image formats", title: "Some images are in an older format", why: "They can look soft and load slowly, which undersells the quality of your work." },
   { key: "form", cat: "Contact", sev: 4, fail: (s) => !s.form, name: "Request form on the homepage", title: "There is no quick way to send a request", why: "A visitor who is ready to ask after hours has no simple way to reach you from the homepage." },
-  { key: "meta", cat: "Search", sev: 3, fail: (s) => !s.title || !s.description, name: "Search-result title and description", title: "Search results may not describe you well", why: "Without a clear title and description, search engines pick their own text, and it may not sell what you do." },
+  { key: "ask", cat: "Contact", sev: 6, fail: (s) => !s.topAsk, name: "Clear next step near the top", title: "Nothing near the top asks visitors to reach out", why: "If the first screen has no clear call or quote button, ready buyers have to hunt for it, and many leave instead." },
+  { key: "reviews", cat: "Trust", sev: 5, fail: (s) => !s.reviews, name: "Reviews on the homepage", title: "No reviews or testimonials on your homepage", why: "People trust other customers more than the business itself. Without proof on the page, a first-time visitor has less reason to pick you." },
+  { key: "lazy", cat: "Speed", sev: 4, fail: (s) => s.images >= 6 && !s.lazy, name: "Photos load only when needed", title: "Every photo loads at once", why: "On a phone connection that can make the page slow to appear, and slow pages lose visitors before they see your work." },
+  { key: "schema", cat: "Search", sev: 3, fail: (s) => !s.schema, name: "Business details for Google", title: "Google is not told your business details", why: "Without the standard business markup, search results may leave out your hours, service area and what you make." },
+  { key: "og", cat: "Trust", sev: 2, fail: (s) => !s.ogImage, name: "Picture when your link is shared", title: "Shared links to your site show no picture", why: "When someone texts or posts your link it can show as a bare address, which gets fewer taps." },
+  { key: "meta", cat: "Search", sev: 3, fail: (s) => !s.title || !s.description || s.title < 25 || /^(home|homepage|welcome|untitled)\b/i.test(s.titleText || ""), name: "Search-result title and description", title: "Search results may not describe you well", why: "Without a clear title and description, search engines pick their own text, and it may not sell what you do." },
   { key: "h1", cat: "Search", sev: 2, fail: (s) => !s.h1, name: "Main headline", title: "No clear headline says what you do", why: "Visitors and search engines may take longer to understand what you make." },
   { key: "alt", cat: "Search", sev: 3, fail: (s) => s.images >= 3 && s.noAlt / s.images > 0.5, name: "Image descriptions", title: "Search engines cannot read your photos", why: "Without descriptions, your product photos are unlikely to help people find you." },
   { key: "words", cat: "Search", sev: 2, fail: (s) => s.words > 1800, name: "Skimmable page", title: "The homepage is a lot to read", why: "Most visitors skim, so the next step can get lost in long text." },
 ];
-export const CATEGORIES = ["Phone", "Security", "Freshness", "Contact", "Search"];
+export const CATEGORIES = ["Phone", "Contact", "Trust", "Speed", "Freshness", "Search", "Security"];
 
 export function checks(s, thisYear) {
   return RULES.map((r) => {
@@ -216,9 +239,10 @@ export function report(html, finalUrl, thisYear, frame = false) {
   const s = signals(html, finalUrl);
   const list = checks(s, thisYear);
   const all = findings(s, thisYear);
-  const top = all.slice(0, 5).map(({ key, title, why, cat }) => ({ key, title, why, cat }));
+  const top = all.slice(0, 8).map(({ key, title, why, cat }) => ({ key, title, why, cat }));
   const weight = all.reduce((n, x) => n + x.severity, 0);
-  const label = weight >= 20 ? "Looks dated, with several fixes worth making" : weight >= 8 ? "Some clear fixes worth making" : "Mostly in good shape";
+  /* Oren 2026-12-08: never tell a prospect they are fine; name what the gaps cost */
+  const label = weight >= 20 ? "Losing customers in several places" : weight >= 8 ? "Clear gaps that cost you customers" : "A few gaps worth fixing";
   const good = [];
   if (s.viewport) good.push("It is set up for phones");
   if (s.https) good.push("It loads securely over https");

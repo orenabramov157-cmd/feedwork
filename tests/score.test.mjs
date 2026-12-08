@@ -56,7 +56,7 @@ test("an old site scores worse than a current one, in plain words", () => {
   const o = report(OLD, target("acme.com"), 2026);
   const n = report(NEW, target("northbound.com"), 2026);
   assert.ok(o.count > n.count);
-  assert.match(o.label, /dated/);
+  assert.match(o.label, /Losing customers/);
   const titles = o.findings.map((f) => f.title).join("|");
   assert.match(titles, /phone/);
   assert.match(titles, /older builder/);
@@ -127,13 +127,13 @@ test("POST /api/score returns the report and saves one lead", async () => {
   assert.equal(res.status, 200);
   assert.equal(out.ok, true);
   assert.equal(out.host, "acmetrailers.example.com");
-  assert.ok(out.findings.length >= 3 && out.findings.length <= 5);
+  assert.ok(out.findings.length >= 3 && out.findings.length <= 8);
   const keys = [...e.LEADS.m.keys()].filter((k) => k.startsWith("lead:"));
   assert.equal(keys.length, 1);
   const lead = JSON.parse(e.LEADS.m.get(keys[0]));
   assert.equal(lead.kind, "score");
   assert.equal(lead.email, "pat@acmetrailers.example.com");
-  assert.match(lead.scoreSummary, /dated/);
+  assert.match(lead.scoreSummary, /Losing customers/);
   const tg = fetched.filter((u) => u.includes("telegram"));
   assert.equal(tg.length, 1);
 });

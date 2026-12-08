@@ -47,6 +47,7 @@
     f.setAttribute('loading', 'eager');
     f.setAttribute('referrerpolicy', 'no-referrer');
     f.setAttribute('tabindex', '-1');
+    f.style.pointerEvents = 'none';   /* the preview is a picture to scroll past, not a page to drag */
     f.setAttribute('aria-hidden', 'true');
     f.style.width = layoutW + 'px';
     f.style.height = Math.round(1100 / scale) + 'px';
@@ -57,10 +58,10 @@
 
   function segs(list) {
     var bar = el('div', 'sg');
-    list.slice().sort(function (a, b) { return (b.ok ? 1 : 0) - (a.ok ? 1 : 0); }).forEach(function (c, i) {
-      var s = el('i', c.ok ? 'on' : '');
+    list.slice().sort(function (a, b) { return (a.ok ? 1 : 0) - (b.ok ? 1 : 0); }).forEach(function (c, i) {
+      var s = el('i', c.ok ? 'ok' : 'bad');
       s.style.setProperty('--d', i);
-      s.title = c.name + ': ' + (c.ok ? 'passed' : 'missed');
+      s.title = c.name + ': ' + (c.ok ? 'ok' : 'problem');
       bar.appendChild(s);
     });
     return bar;
@@ -150,36 +151,34 @@
     var right = el('div');
     var row = el('div', 'r1');
     var big = el('div', 'card big');
-    big.appendChild(el('span', 'k', 'Checks passed'));
-    var num = el('div', 'num');
-    num.appendChild(el('b', '', String(r.passed)));
-    num.appendChild(el('span', '', 'of ' + r.total));
+    var probs = r.total - r.passed;
+    big.appendChild(el('span', 'k', probs ? 'Problems found' : 'Quick scan'));
+    var num = el('div', 'num bad');
+    num.appendChild(el('b', '', String(probs)));
+    num.appendChild(el('span', '', probs === 1 ? 'problem that can cost you customers' : 'problems that can cost you customers'));
     num.setAttribute('role', 'img');
-    num.setAttribute('aria-label', r.passed + ' of ' + r.total + ' checks passed');
-    big.appendChild(num);
-    var all = [];
-    r.categories.forEach(function (c) { all = all.concat(c.checks); });
-    big.appendChild(segs(all));
-    var lg = el('div', 'lg'), l1 = el('span'), l2 = el('span');
-    l1.appendChild(el('i', 'on')); l1.appendChild(document.createTextNode('Passed'));
-    l2.appendChild(el('i')); l2.appendChild(document.createTextNode('Missed'));
-    lg.appendChild(l1); lg.appendChild(l2); big.appendChild(lg);
+    num.setAttribute('aria-label', probs + ' problems found');
+    if (probs) big.appendChild(num);
+    else big.appendChild(el('p', 'vd0', 'No basic problems showed up in this quick scan. It only checks the surface.'));
+    if (probs) big.appendChild(el('p', 'vd', r.label + '.'));
     row.appendChild(big);
     var area = el('div', 'card');
-    area.appendChild(el('span', 'k', 'By area'));
-    r.categories.forEach(function (c) {
+    area.appendChild(el('span', 'k', 'Where it hurts'));
+    r.categories.filter(function (c) { return c.total - c.passed > 0; }).sort(function (a, b) { return (b.total - b.passed) - (a.total - a.passed); }).forEach(function (c) {
+      var bad = c.total - c.passed;
       var line = el('div', 'crow');
       line.appendChild(el('b', '', c.name));
-      line.appendChild(segs(c.checks));
-      line.appendChild(el('em', '', c.passed + ' of ' + c.total));
+      line.appendChild(segs(c.checks.filter(function (k) { return !k.ok; })));
+      line.appendChild(el('em', bad ? (bad >= 2 ? 'hot' : 'warn') : 'quiet', bad ? bad + (bad === 1 ? ' problem' : ' problems') : 'no issue found'));
       area.appendChild(line);
     });
+    area.appendChild(el('p', 'fn', 'This is a quick scan of the basics. A full review usually finds more.'));
     row.appendChild(area);
     right.appendChild(row);
 
     if (r.findings.length) {
       var tiles = el('div', 'ptiles');
-      r.findings.slice(0, 4).forEach(function (f) {
+      r.findings.slice(0, 6).forEach(function (f) {
         var t = el('div', 'pt');
         t.appendChild(picture(r, f));
         var tx = el('div', 'tx');
@@ -192,7 +191,7 @@
     } else {
       var fine = el('div', 'card');
       fine.style.marginTop = '20px';
-      fine.appendChild(el('b', 'q', 'Your homepage holds up well on a phone.'));
+      fine.appendChild(el('b', 'q', 'This quick scan only checks the basics. A full review of your site usually finds more.'));
       right.appendChild(fine);
     }
 
