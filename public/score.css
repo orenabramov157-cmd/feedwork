@@ -84,7 +84,7 @@
 .prev{background:var(--tb);border-radius:26px;padding:clamp(18px,2vw,28px);display:grid;grid-template-columns:.8fr 1fr;gap:20px;align-items:center}
 .prev .crop{--s:.44}
 .prev .card{padding:18px;border-radius:20px}.prev .num{font-size:clamp(64px,6.4vw,104px);margin-top:10px}.prev .big .sg{margin-top:14px}.prev .big .sg i{height:14px;border-radius:4px}
-.prev .crow{grid-template-columns:78px 1fr 46px;gap:8px;padding:7px 0;font-size:13px}.prev .crow .sg i{width:20px;height:10px}.prev .crow em{font-size:12px}
+.prev .crow{grid-template-columns:78px 1fr auto;gap:8px;padding:7px 0;font-size:13px}.prev .crow .sg i{width:20px;height:10px}.prev .crow em{font-size:12px}
 .prev .stk{display:grid;gap:14px}
 .tagS{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;background:var(--ink);color:#fff;padding:6px 10px;border-radius:999px;margin-bottom:12px}
 
