@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=6">
-<link rel="stylesheet" href="/score.css?v=6">
+<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/score.css?v=7">
 <script src="/fw.js" defer></script>
 <script src="/nav.js?v=1" defer></script>
 <script src="/journey.js?v=2" defer></script>
@@ -33,7 +33,7 @@
 </head>
 <body>
 <header class="nav pad">
-  <div class="nvl"><a class="mark" href="/"><svg class="mark-sq" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="10" y="8" width="34" height="34" rx="4" fill="#0c2a4d" transform="rotate(-8 27 25)"/><rect x="20" y="16" width="34" height="34" rx="4" fill="#e3f0fc" stroke="#0c2a4d" stroke-width="2" transform="rotate(8 37 33)"/></svg><b>Feedwork</b></a><button class="nvb" id="nvb" type="button" aria-expanded="false" aria-controls="nvp" aria-label="Open menu"><i></i><i></i><i></i><span>Menu</span></button></div>
+  <div class="nvl"><button class="nvb" id="nvb" type="button" aria-expanded="false" aria-controls="nvp" aria-label="Open menu"><i></i><i></i><i></i></button><a class="mark" href="/"><svg class="mark-sq" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="10" y="8" width="34" height="34" rx="4" fill="#0c2a4d" transform="rotate(-8 27 25)"/><rect x="20" y="16" width="34" height="34" rx="4" fill="#e3f0fc" stroke="#0c2a4d" stroke-width="2" transform="rotate(8 37 33)"/></svg><b>Feedwork</b></a></div>
   <nav class="links" aria-label="Main navigation"><a href="/websites">Websites</a><a href="/ads">Ad creative</a><a href="/guides">Guides</a><a href="/score" aria-current="page">Free score</a></nav>
   <div class="side"><a class="go" href="/start">Start a project</a></div>
 <div class="nvp" id="nvp" hidden>
@@ -57,8 +57,9 @@
         <div class="sc-progress" id="scoreProgress" hidden><i></i></div>
         <p class="fine" id="scoreNote" role="status" aria-live="polite">Free. We may email you once about your score.</p>
         <p class="fine"><a href="/privacy">How we use your details</a></p>
-        <div class="wwc"><span class="k">What we check</span>
-          <ul><li><b>3</b>Phone</li><li><b>4</b>Contact</li><li><b>5</b>Trust</li><li><b>5</b>Search</li><li><b>4</b>Freshness</li><li><b>2</b>Security</li><li><b>1</b>Speed</li></ul></div>
+        <div class="wwf"><span class="k">What we find most often</span>
+          <ul><li><span>No tap-to-call number</span><u><i style="width:43%"></i></u><b>43%</b></li><li><span>No request form</span><u><i style="width:42%"></i></u><b>42%</b></li><li><span>No search title or description</span><u><i style="width:37%"></i></u><b>37%</b></li></ul>
+          <p>Share of the 3,103 maker websites we checked. <a href="/research/maker-websites">See the research</a></p></div>
       </form>
       <noscript><p class="fine">This page needs JavaScript. You can also <a href="mailto:consult@feedworkstudio.com">email us your address</a> and we will look at it by hand.</p></noscript>
     </div>
