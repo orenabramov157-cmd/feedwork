@@ -88,6 +88,10 @@ div.tr:hover{background:transparent}div.tr:hover .tb{background:var(--tb)}
 
 /* December 8: one-font headings, second line blue; four stat tiles */
 .cap .b2,.h2 .b2{display:block;color:var(--blue)}
-.st4{grid-template-columns:repeat(4,1fr)}.st4 .sn{font-size:clamp(40px,4.6vw,76px);white-space:nowrap}
+.st4{grid-template-columns:repeat(4,minmax(0,1fr))}.st4>div{padding-left:14px;padding-right:14px}.st4 .sn{font-size:clamp(34px,3.5vw,54px);white-space:nowrap}
 @media(max-width:1000px){.st4{grid-template-columns:1fr 1fr}}
 @media(max-width:820px){.cols .cv{display:none}.cols .cl{font-size:10px}.cols{gap:3px}.st4{grid-template-columns:1fr 1fr}.st4 .sn{font-size:clamp(30px,9vw,44px)}.st4 p{font-size:14px}}
+
+/* stat tiles: centered */
+.st3>div{text-align:center}.st3 .sn{justify-content:center}.st3 p{margin-left:auto;margin-right:auto}
+.box .by{text-align:center}
