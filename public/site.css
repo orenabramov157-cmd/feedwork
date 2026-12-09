@@ -193,9 +193,9 @@ body .box .st3{gap:0}
 body .box .st3>div{background:none;border-radius:0;padding:6px clamp(10px,1.6vw,24px)}
 body .box .st3>div+div{border-left:1.5px solid rgba(12,42,77,.16)}
 /* a tinted block that only holds a sentence becomes a quote line, not a rectangle */
-body .box:not(:has(.st3,form,.t-hd,.tiles,.trades,.top2,.st4)){background:none;border-radius:0;padding:4px 0 4px clamp(16px,2vw,26px);border-left:4px solid var(--blue);margin-left:0;margin-right:auto}
+body .box:not(:has(.st3,form,.t-hd,.tiles,.trades,.top2,.st4,.pg)){background:none;border-radius:0;padding:4px 0 4px clamp(16px,2vw,26px);border-left:4px solid var(--blue);margin-left:0;margin-right:auto}
 /* white cards that only hold a heading and a sentence */
-body .fcard:not(:has(.vs2,.gaps,.rank,.cols,table,img,.seg,.sn,.fnum,.sb,.lg,.meter,.bars,svg,canvas,form)){background:none;border-radius:0;padding:20px 0 0;border-top:2px solid var(--ink)}
+body .fcard:not(:has(.vs2,.gaps,.rank,.cols,table,img,.seg,.sb,.lg,.meter,.bars,svg,canvas,form)){background:none!important;border-radius:0;padding:20px 0 0;border-top:2px solid var(--ink)}
 @media(max-width:820px){
   body .c3>*,body .c3>:nth-child(2),body .c3>:nth-child(3){padding:18px 0 22px}
   body .box .st3>div{padding:14px 0}
@@ -204,3 +204,14 @@ body .fcard:not(:has(.vs2,.gaps,.rank,.cols,table,img,.seg,.sn,.fnum,.sb,.lg,.me
   body .box .st4>div:nth-child(even){border-left:1.5px solid rgba(12,42,77,.16)}
   body .box .st4>div{padding:14px 8px}
 }
+
+/* second pass: no box inside a box, no box around plain words */
+body .box:not(.wide){background:none;border-radius:0;padding-left:0;padding-right:0;margin-left:auto;margin-right:auto}
+body .box:not(.wide):has(.st3){padding-top:0;padding-bottom:0}
+body .box:not(.wide):not(:has(.st3,form,.t-hd,.tiles,.trades,.top2,.st4,.pg)){padding-left:clamp(16px,2vw,26px)}
+body .box .st3>div+div{border-left-color:var(--line)}
+body .legal .j-lead,body .fcard .tag,body .fd .tag,body .pt:not(:has(.pic)){background:none;border-radius:0;border:0;padding-left:0;padding-right:0}
+body .ba{background:none;padding:0;border-radius:0}
+body .prev{background:none;padding:0;border-radius:0}
+body .prev .card,body .rgrid .card:not(:has(form)),body .stk .card{background:none;border-radius:0;padding:18px 0;border-top:2px solid var(--ink)}
+body .fcard:has(>.sn):not(:has(.vs2,.seg,.rank,table)){background:none;border-radius:0;padding:20px 0 0;border-top:2px solid var(--ink)}
