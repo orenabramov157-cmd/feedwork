@@ -1,6 +1,6 @@
-/* Site promo: a shop job ticket for the free homepage (5 ads come with the full site).
-   The visitor fills in the ticket and stamps it. Shows once after 25 seconds or half a page
-   of scrolling, never on form pages, stays away 14 days after a close and for good after a
+/* Site promo: a free homepage, with 5 ads when the full site goes ahead. Shows a sample shop
+   (Oak & Iron, invented) so the visitor sees what they get. Shows once after 25 seconds or half a
+   page of scrolling, never on form pages, stays away 14 days after a close and for good after a
    sign-up. Sends to /api/lead like the project form. */
 (function () {
   var KEY = 'fw-promo', SKIP = /^\/(start|members|call|score|privacy|terms|samples|review)/;
@@ -9,8 +9,9 @@
     var seen = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (seen && (seen.done || Date.now() - seen.at < 14 * 864e5)) return;
   } catch (e) {}
-  var EMAIL = /^[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/, shown = false, wrap, box, last, trade = '';
-  var TRADES = ['Wood', 'Metal', 'Clay', 'Stoves', 'Signs', 'Other'];
+  var EMAIL = /^[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/, shown = false, wrap, box, last;
+  var CSS = ".fq-ov{position:fixed;inset:0;z-index:90;background:rgba(8,24,46,.62);display:grid;place-items:center;padding:20px}.fq-pp{position:relative;font-family:Switzer,system-ui,sans-serif;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45);width:min(600px,100%);background:#f7f4ed;border-radius:24px;overflow:hidden}.fq-pp .fq-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;background:#fff;border-radius:50%;font-size:21px;line-height:1;color:var(--ink);z-index:9;box-shadow:0 2px 10px rgba(0,0,0,.2)}.fq-pp input{display:block;width:100%;box-sizing:border-box;font:500 16px Switzer;color:var(--ink);padding:14px 15px;margin:0 0 9px;background:#fff;border:1.5px solid #c9d2de;border-radius:12px}.fq-pp .fq-bt{display:block;width:100%;border:0;border-radius:12px;background:var(--ink);color:#fff;font:700 17px Switzer;padding:15px}.fq-pp .fq-no{display:block;text-align:center;margin-top:10px;font-size:13px;color:var(--ink2);text-decoration:underline}.fq-bdy{padding:22px 28px 24px}.fq-pp h2{font-size:30px;font-weight:700;letter-spacing:-.035em;line-height:1.05;margin:0 0 6px}.fq-pp h2 span{color:var(--blue)}.fq-pp p{font-size:15px;font-weight:500;color:var(--ink2);margin:0 0 14px}.fq-st{position:relative;height:300px;background:linear-gradient(165deg,#e9eef5 0%,#dfe7f1 100%);overflow:hidden}.fq-lb{position:absolute;background:var(--ink);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:5px 11px;z-index:8}.fq-wd{--w1:#b9793f;--w2:#8f5626;display:block;border-radius:14% / 9%;background:repeating-linear-gradient(92deg,rgba(60,30,8,.0) 0 5px,rgba(60,30,8,.13) 5px 6px,rgba(255,220,170,.10) 9px 10px),linear-gradient(100deg,var(--w1),var(--w2));box-shadow:0 5px 9px rgba(40,20,5,.35),inset 0 1px 0 rgba(255,255,255,.35);position:relative}.fq-wd:after{content:\"\";position:absolute;left:50%;top:7%;width:11%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:rgba(30,15,4,.55);box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}.fq-wd.wl{--w1:#6d4526;--w2:#472a14}.fq-wd.mp{--w1:#e0b77c;--w2:#c9965a}.fq-ct{background:radial-gradient(120% 90% at 30% 20%,#f3ece2,#d9cfc1)}.fq-mh{position:absolute;left:5%;top:30px;width:53%;background:#fff;border-radius:9px;overflow:hidden;box-shadow:0 18px 40px rgba(12,42,77,.28),0 0 0 1px rgba(12,42,77,.18);transform:rotate(-3deg);font-family:Georgia,serif;color:#2a2118;z-index:2}.fq-mh .fq-br{height:17px;background:#e9ebef;display:flex;align-items:center;gap:4px;padding:0 7px}.fq-mh .fq-br i{width:5px;height:5px;border-radius:50%;background:#ff5f57}.fq-mh .fq-br i+i{background:#febc2e}.fq-mh .fq-br i+i+i{background:#28c840}.fq-mh .fq-br span{margin-left:8px;background:#fff;border-radius:4px;font:500 6.5px/1 -apple-system,sans-serif;color:#667;padding:3px 26px 3px 6px}.fq-mh .fq-nv{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;font:600 6px/1 -apple-system,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #eee6da}.fq-mh .fq-nv b{font:700 9px/1 Georgia,serif;letter-spacing:.06em}.fq-mh .fq-nv span{display:flex;gap:8px;color:#6b5b48}.fq-mh .fq-hr{display:grid;grid-template-columns:1.05fr 1fr;min-height:96px}.fq-mh .fq-hr div{padding:13px 8px 10px 10px}.fq-mh .fq-hr h5{font:700 15px/1.02 Georgia,serif;margin:0 0 5px;letter-spacing:-.01em}.fq-mh .fq-hr p{font:400 6.5px/1.35 -apple-system,sans-serif;color:#6b5b48;margin:0 0 7px}.fq-mh .fq-hr a{display:inline-block;background:#2a2118;color:#fff;font:700 6.5px/1 -apple-system,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:2px}.fq-mh .fq-hr .fq-ph{position:relative}.fq-mh .fq-hr .fq-wd{position:absolute;left:24%;top:12%;width:44%;height:74%;transform:rotate(14deg)}.fq-mh .fq-gd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 10px 10px}.fq-mh .fq-gd div{font:600 6px/1.3 -apple-system,sans-serif}.fq-mh .fq-gd .fq-ph{height:38px;border-radius:3px;margin-bottom:4px;position:relative}.fq-mh .fq-gd .fq-wd{position:absolute;left:32%;top:12%;width:36%;height:76%}.fq-mh .fq-gd small{display:block;color:#8a7a66;font-weight:500;font-size:5.5px}.fq-ad{position:absolute;border-radius:7px;overflow:hidden;box-shadow:0 12px 26px rgba(12,42,77,.3),0 0 0 1px rgba(12,42,77,.14);font-family:-apple-system,Helvetica,sans-serif;color:#2a2118;z-index:3}.fq-ad .fq-wd{position:absolute}.fq-ad b{position:absolute;font-weight:800;line-height:1;letter-spacing:-.02em}.fq-ad u{position:absolute;text-decoration:none;font-weight:700;font-size:6px;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 6px}.fq-ad em{position:absolute;font-style:normal;font:700 6px/1 Georgia,serif;letter-spacing:.08em}.fq-a1{right:23%;top:22px;width:19%;aspect-ratio:1;transform:rotate(5deg)}.fq-a1 .fq-wd{left:30%;top:34%;width:40%;height:58%;transform:rotate(-12deg)}.fq-a1 b{left:8%;top:9%;font-size:10px}.fq-a1 u{right:7%;bottom:7%;background:#2a2118;color:#fff}.fq-a2{right:4%;top:32px;width:16%;aspect-ratio:9/16;background:#23382b;color:#f3ece2;transform:rotate(8deg)}.fq-a2 b{left:10%;right:8%;top:8%;font-size:11px;color:#f3ece2}.fq-a2 .fq-wd{left:22%;bottom:16%;width:56%;height:44%;transform:rotate(8deg)}.fq-a2 u{left:50%;bottom:5%;transform:translateX(-50%);background:#f3ece2;color:#23382b;white-space:nowrap}.fq-a2 em{left:10%;top:42%;color:#c9b99f;font-size:5px}.fq-a3{right:21%;top:142px;width:26%;aspect-ratio:16/9;background:#fff;transform:rotate(-4deg);display:grid;grid-template-columns:1fr 1fr}.fq-a3 .fq-ph{position:relative}.fq-a3 .fq-wd{left:26%;top:12%;width:48%;height:76%;transform:rotate(-8deg)}.fq-a3 b{position:static;display:block;font-size:9.5px;padding:12% 6% 0 8%}.fq-a3 small{display:block;font-size:5.5px;color:#6b5b48;padding:4px 6% 0 8%;line-height:1.3}.fq-a3 u{right:6%;bottom:9%;background:#b9793f;color:#fff}.fq-a4{left:47%;top:178px;width:17%;aspect-ratio:1;background:#2a2118;color:#fff;transform:rotate(-8deg);z-index:4}.fq-a4 b{left:9%;right:6%;top:30%;font-size:9px;color:#fff}.fq-a4 em{left:9%;top:12%;color:#ffcf5a;font:400 9px/1 sans-serif;letter-spacing:1px}.fq-a4 .fq-wd{right:-8%;bottom:-10%;width:46%;height:62%;transform:rotate(20deg)}.fq-a4 small{position:absolute;left:9%;bottom:9%;font-size:5.5px;opacity:.8}.fq-a5{right:3%;top:186px;width:20%;aspect-ratio:4/3;transform:rotate(-2deg)}.fq-a5 .fq-wd{right:10%;top:14%;width:34%;height:72%;transform:rotate(10deg)}.fq-a5 b{left:8%;top:14%;font-size:9px;width:46%}.fq-a5 em{left:8%;bottom:10%}.fq-a5 u{left:8%;top:56%;background:#fff;color:#2a2118}@media(max-width:820px){.fq-ov{padding:16px}.fq-pp{border-radius:22px}.fq-st{height:228px}.fq-mh{top:20px;left:4%;width:56%}.fq-mh .fq-hr{min-height:74px}.fq-mh .fq-hr h5{font-size:11px}.fq-mh .fq-gd{display:none}.fq-a1{top:14px;width:20%}.fq-a2{top:22px;width:17%}.fq-a3{top:112px;width:29%}.fq-a4{top:138px;left:44%;width:18%}.fq-a5{top:146px;width:22%}.fq-ad b{transform:scale(.82);transform-origin:left top}.fq-bdy{padding:16px 18px 18px}.fq-pp h2{font-size:25px}.fq-pp p{font-size:14px;margin-bottom:10px}.fq-pp input{padding:12px 14px}.fq-lb{font-size:11px}}.fq-st{height:330px}.fq-ad .fq-ahd{position:absolute;left:0;right:0;top:0;height:15px;background:#fff;display:flex;align-items:center;gap:3px;padding:0 4px;font:700 5px/1 -apple-system,sans-serif;color:#222;z-index:3}.fq-ad .fq-ahd:before{content:\"\";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#b9793f,#472a14);flex:none}.fq-ad .fq-ahd small{font-weight:500;color:#8a8f98;font-size:4.5px;display:block;margin-top:1px}.fq-ad .fq-ahd span{margin-left:auto;letter-spacing:1px;color:#555}.fq-ad .fq-aft{position:absolute;left:0;right:0;bottom:0;height:16px;background:#fff;display:flex;align-items:center;gap:5px;padding:0 5px;font:400 8px/1 sans-serif;color:#222;z-index:3}.fq-ad .fq-aft span{margin-left:auto;font:700 5px/1 -apple-system,sans-serif;background:#1877f2;color:#fff;border-radius:3px;padding:3px 5px}.fq-ad .fq-pg{position:absolute;left:5%;right:5%;top:4px;height:2px;border-radius:2px;background:rgba(255,255,255,.4);z-index:3}.fq-ad .fq-pg:before{content:\"\";display:block;width:55%;height:100%;background:#fff;border-radius:2px}.fq-a1{aspect-ratio:1/1.3;top:16px}.fq-a1 .fq-ain{position:absolute;inset:15px 0 16px 0}.fq-a1 .fq-ain b{top:10%}.fq-a1 .fq-wd{top:38%;height:54%}.fq-a1 u{bottom:8%}.fq-a2 b{top:13%}.fq-a2 em{top:9%;left:10%}.fq-a3{aspect-ratio:16/11.5;top:150px;display:block}.fq-a3 .fq-ain{position:absolute;inset:15px 0 16px 0;display:grid;grid-template-columns:1fr 1fr;background:#fff}.fq-a3 u{display:none}.fq-a4{top:196px}.fq-a5{top:206px}@media(max-width:820px){.fq-st{height:250px}.fq-a3{top:118px}.fq-a4{top:150px}.fq-a5{top:158px}.fq-ad .fq-ahd,.fq-ad .fq-aft{transform:none}}.fq-ov{animation:fq-f .25s ease-out}@keyframes fq-f{from{opacity:0}}.fq-pp{max-height:calc(100dvh - 32px);overflow-y:auto}.fq-pp .fq-x{cursor:pointer}.fq-pp .fq-bt{cursor:pointer}.fq-pp .fq-bt:disabled{opacity:.6}.fq-pp .fq-no{background:none;border:0;width:100%;cursor:pointer;font-family:inherit}.fq-pp .fq-er{color:#dc2526;font-size:13px;font-weight:600;margin:0 0 8px;min-height:0}.fq-pp .fq-er:empty{display:none}.fq-pp .fq-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.fq-pp .fq-fp{font-size:12px;text-align:center;margin:8px 0 0}.fq-pp .fq-fp a{color:inherit}.fq-pp input:focus-visible,.fq-pp button:focus-visible{outline:3px solid #1b7fe0;outline-offset:2px}@media(prefers-reduced-motion:reduce){.fq-ov{animation:none}}";
+  var STAGE = "<div class=\"fq-st\"><div class=\"fq-mh\"><div class=\"fq-br\"><i></i><i></i><i></i><span>oakandiron.com</span></div><div class=\"fq-nv\"><b>OAK &amp; IRON</b><span><i style=\"font-style:normal\">Boards</i><i style=\"font-style:normal\">Care</i><i style=\"font-style:normal\">Our shop</i></span></div><div class=\"fq-hr\"><div><h5>Cutting boards made to be used.</h5><p>Cut, sanded and oiled by hand in our shop. Built to last twenty years.</p><a>Shop boards</a></div><div class=\"fq-ph fq-ct\"><i class=\"fq-wd\"></i></div></div><div class=\"fq-gd\"><div><div class=\"fq-ph fq-ct\"><i class=\"fq-wd\"></i></div>Walnut end grain<small>$140</small></div><div><div class=\"fq-ph fq-ct\"><i class=\"fq-wd fq-mp\"></i></div>Maple serving<small>$95</small></div><div><div class=\"fq-ph fq-ct\"><i class=\"fq-wd fq-wl\"></i></div>Dark walnut<small>$160</small></div></div></div><div class=\"fq-ad fq-a1\"><div class=\"fq-ahd\"><div>oakandiron<small>Sponsored</small></div><span>\u2022\u2022\u2022</span></div><div class=\"fq-ain fq-ct\"><b>Made to<br>be used.</b><i class=\"fq-wd\"></i><u>Shop now</u></div><div class=\"fq-aft\">\u2661 \u2709 <span>Shop now</span></div></div><div class=\"fq-ad fq-a2\"><i class=\"fq-pg\"></i><b>Built by hand.</b><em>OAK &amp; IRON</em><i class=\"fq-wd fq-mp\"></i><u>See the boards</u></div><div class=\"fq-ad fq-a3\"><div class=\"fq-ahd\"><div>Oak &amp; Iron<small>Sponsored</small></div><span>\u2022\u2022\u2022</span></div><div class=\"fq-ain\"><div class=\"fq-ph fq-ct\"><i class=\"fq-wd\"></i></div><div><b>One board. Twenty years.</b><small>Walnut end grain, oiled and ready.</small></div></div><div class=\"fq-aft\" style=\"background:#f0f2f5;font:600 5px -apple-system\">oakandiron.com<span>Shop now</span></div></div><div class=\"fq-ad fq-a4\"><em>\u2605\u2605\u2605\u2605\u2605</em><b>The last board you will buy.</b><small>Oak &amp; Iron</small><i class=\"fq-wd fq-wl\"></i></div><div class=\"fq-ad fq-a5 fq-ct\"><b>New: maple serving board</b><i class=\"fq-wd fq-mp\"></i><u>Order yours</u></div><span class=\"fq-lb\" style=\"left:5%;bottom:14px\">1 homepage</span><span class=\"fq-lb\" style=\"right:4%;bottom:14px\">5 ads</span></div>";
   function remember(done) { try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), done: !!done })); } catch (e) {} }
   function track(ev, p) { if (window.posthog) window.posthog.capture(ev, p || {}); }
   function gone() { if (!wrap) return; wrap.remove(); wrap = null; document.removeEventListener('keydown', keys); if (last && last.focus) last.focus(); }
@@ -22,95 +23,51 @@
     if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
     else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
   }
-  var MONO = '"IBM Plex Mono",ui-monospace,Menlo,monospace', DISP = '"Big Shoulders Display","Arial Narrow",Impact,sans-serif';
-  var CSS = '.fwt-w{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px;background:rgba(12,42,77,.62);animation:fwt-f .25s ease-out}' +
-    '@keyframes fwt-f{from{opacity:0}to{opacity:1}}@keyframes fwt-in{from{opacity:0;transform:translateY(40px) rotate(4deg)}to{opacity:1;transform:rotate(-1.2deg)}}' +
-    '@keyframes fwt-st{0%{opacity:0;transform:rotate(-9deg) scale(2.6)}60%{opacity:1;transform:rotate(-9deg) scale(.92)}100%{opacity:1;transform:rotate(-9deg) scale(1)}}' +
-    '@keyframes fwt-sh{0%,100%{transform:rotate(-1.2deg)}30%{transform:rotate(-1.2deg) translate(2px,3px)}60%{transform:rotate(-1.2deg) translate(-1px,-1px)}}' +
-    '.fwt{position:relative;display:grid;grid-template-columns:86px 1fr;width:100%;box-sizing:border-box;max-height:calc(100dvh - 36px);background:#fbf8f0;color:#0c2a4d;font:500 14px/1.45 ' + MONO + ';' +
-    '-webkit-mask:radial-gradient(circle 11px at 86px 0,#0000 98%,#000) top,radial-gradient(circle 11px at 86px 100%,#0000 98%,#000) bottom;-webkit-mask-size:100% 51%;-webkit-mask-repeat:no-repeat;mask:radial-gradient(circle 11px at 86px 0,#0000 98%,#000) top,radial-gradient(circle 11px at 86px 100%,#0000 98%,#000) bottom;mask-size:100% 51%;mask-repeat:no-repeat}' +
-    '.fwt-s{width:min(560px,100%);filter:drop-shadow(9px 9px 0 #0c2a4d);transform:rotate(-1.2deg);animation:fwt-in .45s cubic-bezier(.2,.9,.25,1.1)}.fwt-s.hit{animation:fwt-sh .3s}' +
-    '@media (prefers-reduced-motion:reduce){.fwt-s,.fwt-w,.fwt .stamp{animation:none!important}}' +
-    '.fwt-stub{background:#1a82e1;color:#fff;border-right:2px dashed #fbf8f0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0}' +
-    '.fwt-stub b{writing-mode:vertical-rl;transform:rotate(180deg);font:800 44px/1 ' + DISP + ';letter-spacing:.04em;text-transform:uppercase}' +
-    '.fwt-stub span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;letter-spacing:.18em;text-transform:uppercase}' +
-    '.fwt-m{padding:20px 22px 18px;overflow:auto;min-width:0}' +
-    '.fwt-hd{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-bottom:2px solid #0c2a4d;padding:0 44px 8px 0;margin-bottom:12px}' +
-    '.fwt h2{font:800 46px/.92 ' + DISP + ';text-transform:uppercase;letter-spacing:.01em;margin:0 0 8px;color:#0c2a4d}.fwt h2 u{text-decoration:none;background:linear-gradient(#ffe27a,#ffe27a) 0 78%/100% 34% no-repeat}' +
-    '.fwt .lead{margin:0 0 14px;color:#33455c;font-size:13px}' +
-    '.fwt .row{display:grid;grid-template-columns:74px 1fr;align-items:end;gap:8px;margin-bottom:10px}.fwt .row label,.fwt .lab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding-bottom:7px;color:#33455c}' +
-    '.fwt .row input{width:100%;box-sizing:border-box;border:0;border-bottom:2px solid #0c2a4d;border-radius:0;background:transparent;font:500 16px/1.2 ' + MONO + ';color:#0c2a4d;padding:6px 2px;outline:0}.fwt .row input::placeholder{color:#9aa7b8}.fwt .row input:focus{border-bottom-color:#1a82e1;background:#e3f0fc}' +
-    '.fwt .tr{display:flex;flex-wrap:wrap;gap:6px 12px;margin:2px 0 14px;max-width:calc(100% - 120px)}.fwt .tr button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:#0c2a4d;font:500 14px ' + MONO + ';cursor:pointer;padding:4px 0}' +
-    '.fwt .tr button i{width:16px;height:16px;border:2px solid #0c2a4d;display:grid;place-items:center;font:700 14px/1 ' + MONO + ';font-style:normal;color:#1a82e1}.fwt .tr button[aria-pressed=true] i:before{content:"X"}.fwt .tr button:hover i,.fwt .tr button:focus-visible i{background:#e3f0fc}.fwt .tr button:focus-visible{outline:2px solid #1a82e1;outline-offset:2px}' +
-    '.fwt .go{width:100%;border:2px solid #0c2a4d;border-radius:0;background:#0c2a4d;color:#fff;font:800 24px/1 ' + DISP + ';letter-spacing:.06em;text-transform:uppercase;padding:14px;cursor:pointer;box-shadow:5px 5px 0 #1a82e1;transition:transform .08s,box-shadow .08s}.fwt .go:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 #1a82e1}.fwt .go:active{transform:translate(5px,5px);box-shadow:0 0 0 #1a82e1}.fwt .go:disabled{opacity:.6;cursor:default}' +
-    '.fwt .x{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border:2px solid #0c2a4d;border-radius:0;background:#fbf8f0;font:700 18px/1 ' + MONO + ';color:#0c2a4d;cursor:pointer}.fwt .x:hover{background:#0c2a4d;color:#fff}' +
-    '.fwt .ft{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px;font-size:11px;color:#51627a}.fwt .ft a{color:inherit}.fwt .no{background:none;border:0;color:#51627a;text-decoration:underline;font:inherit;cursor:pointer;padding:0}' +
-    '.fwt .err{color:#b3350f;font-size:12px;min-height:1.3em;margin:0 0 6px}.fwt .hp{position:absolute;left:-9999px}' +
-    '.fwt .price{position:absolute;right:24px;bottom:168px;border:3px solid #b3350f;color:#b3350f;font:800 20px/1 ' + DISP + ';letter-spacing:.08em;padding:5px 9px;transform:rotate(7deg);opacity:.85;text-transform:uppercase;pointer-events:none}' +
-    '.fwt .done{position:relative;padding:6px 0 4px;min-height:210px}.fwt .done p{margin:0 0 8px;font-size:14px;outline:0}.fwt-s.hit .fwt-stub span{display:none}.fwt .stamp{display:inline-block;border:5px double #1f9d6b;color:#1f9d6b;font:800 40px/1 ' + DISP + ';letter-spacing:.06em;text-transform:uppercase;padding:10px 16px;margin:10px 0 18px;transform:rotate(-9deg);animation:fwt-st .45s cubic-bezier(.3,1.4,.5,1) both}' +
-    '@media (max-width:520px){.fwt-s{filter:drop-shadow(6px 6px 0 #0c2a4d)}.fwt{grid-template-columns:1fr;-webkit-mask:none;mask:none}.fwt-stub{flex-direction:row;padding:8px 60px 8px 16px;border-right:0;border-bottom:2px dashed #fbf8f0}.fwt-stub b,.fwt-stub span{writing-mode:horizontal-tb;transform:none}.fwt-stub b{font-size:26px}.fwt-m{padding:14px 16px 14px}.fwt-hd{padding-right:0}.fwt h2{font-size:36px}.fwt .price{right:14px;bottom:176px;font-size:16px}.fwt-stub span:last-child{display:none}.fwt .tr{max-width:calc(100% - 96px)}.fwt .x{top:6px;right:8px;background:#fbf8f0}.fwt .row{grid-template-columns:64px 1fr}}';
   function esc(s) { return s.replace(/[<>&"]/g, ''); }
   function build() {
-    var m = box.querySelector('.fwt-m');
-    m.innerHTML = '<div class="fwt-hd"><span>Job ticket</span><span>No. 0001</span></div><span class="price" aria-hidden="true">No charge</span>' +
-      '<h2 id="fwt-h">One new homepage.<br><u>On the house.</u></h2>' +
-      '<p class="lead">We build it from your own photos and send it over. Go ahead with the full site and 5 ads from your product photos come with it.</p>' +
-      '<form novalidate><div class="row"><label for="fwt-w">Shop</label><input id="fwt-w" type="text" autocomplete="organization" placeholder="name or website" maxlength="160"></div>' +
-      '<div class="row"><label for="fwt-e">Send to</label><input id="fwt-e" type="email" inputmode="email" autocomplete="email" placeholder="you@yourshop.com" maxlength="160"></div>' +
-      '<div class="lab" id="fwt-l">We make</div><div class="tr" role="group" aria-labelledby="fwt-l">' +
-      TRADES.map(function (t) { return '<button type="button" aria-pressed="false" data-t="' + t + '"><i aria-hidden="true"></i>' + t + '</button>'; }).join('') + '</div>' +
-      '<input class="hp" name="fax" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-      '<p class="err" role="status" aria-live="polite"></p><button class="go" type="submit">Stamp my ticket</button></form>' +
-      '<div class="ft"><button class="no" type="button">No thanks</button><span>No obligation. <a href="/privacy">Privacy</a></span></div>';
-    m.querySelector('.no').onclick = close;
-    var picks = m.querySelectorAll('.tr button');
-    [].forEach.call(picks, function (b) {
-      b.onclick = function () {
-        [].forEach.call(picks, function (o) { o.setAttribute('aria-pressed', o === b && trade !== b.getAttribute('data-t') ? 'true' : 'false'); });
-        trade = b.getAttribute('aria-pressed') === 'true' ? b.getAttribute('data-t') : '';
-        track('promo_trade', { trade: trade });
-      };
-    });
-    var form = m.querySelector('form'), err = m.querySelector('.err'), go = m.querySelector('.go'), sending = false;
+    var m = box.querySelector('.fq-bdy');
+    m.innerHTML = '<h2 id="fq-h">A new homepage and 5 ads. <span>Free.</span></h2>' +
+      '<p>We make all six from your own photos. The ads come when you go ahead with the full site.</p>' +
+      '<form novalidate><input id="fq-w" type="text" autocomplete="organization" placeholder="yourshop.com" aria-label="Your shop name or website" maxlength="160">' +
+      '<input id="fq-e" type="email" inputmode="email" autocomplete="email" placeholder="you@yourshop.com" aria-label="Your email" maxlength="160">' +
+      '<input class="fq-hp" name="fax" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<p class="fq-er" role="status" aria-live="polite"></p><button class="fq-bt" type="submit">Send me the whole set</button></form>' +
+      '<button class="fq-no" type="button">No thanks</button><p class="fq-fp">No obligation. <a href="/privacy">Privacy</a></p>';
+    m.querySelector('.fq-no').onclick = close;
+    var form = m.querySelector('form'), err = m.querySelector('.fq-er'), go = m.querySelector('.fq-bt'), sending = false;
     form.addEventListener('submit', function (e) {
       e.preventDefault(); if (sending) return;
-      var site = m.querySelector('#fwt-w').value.trim(), email = m.querySelector('#fwt-e').value.trim();
-      if (!site) { err.textContent = 'Write your shop name or website.'; m.querySelector('#fwt-w').focus(); return; }
-      if (!EMAIL.test(email)) { err.textContent = 'That email does not look right.'; m.querySelector('#fwt-e').focus(); return; }
-      sending = true; go.disabled = true; go.textContent = 'Stamping…'; err.textContent = '';
-      var body = { company: site, website: /\.[a-z]{2,}/i.test(site) ? site : '', email: email, product: trade, need: 'Free homepage + 5 ads (site popup)', fax: form.fax.value,
-        notes: 'From the site job ticket popup.' + (trade ? ' Makes: ' + trade + '.' : ''), page: location.pathname, prospectToken: window.fwToken || '',
+      var site = m.querySelector('#fq-w').value.trim(), email = m.querySelector('#fq-e').value.trim();
+      if (!site) { err.textContent = 'Write your shop name or website.'; m.querySelector('#fq-w').focus(); return; }
+      if (!EMAIL.test(email)) { err.textContent = 'That email does not look right.'; m.querySelector('#fq-e').focus(); return; }
+      sending = true; go.disabled = true; go.textContent = 'Sending…'; err.textContent = '';
+      var body = { company: site, website: /\.[a-z]{2,}/i.test(site) ? site : '', email: email, product: '', need: 'Free homepage + 5 ads (site popup)', fax: form.fax.value,
+        notes: 'From the site popup.', page: location.pathname, prospectToken: window.fwToken || '',
         submissionId: 'promo-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8) };
       fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok || !j || j.ok !== true) throw new Error((j && j.error) || 'Could not send. Email consult@feedworkstudio.com.'); }); })
         .then(function () {
-          remember(true); track('promo_sent', { trade: trade });
-          m.innerHTML = '<div class="fwt-hd"><span>Job ticket</span><span>No. 0001</span></div><div class="done"><div class="stamp">On the bench</div>' +
-            '<p tabindex="-1" id="fwt-ok"><b>' + esc(site) + '</b>, your homepage is on our bench.</p><p>We will write to ' + esc(email) + ' about it. Questions: <a href="mailto:consult@feedworkstudio.com" style="color:inherit">consult@feedworkstudio.com</a></p>' +
-            '<button class="go" type="button" style="margin-top:10px">Back to the site</button></div>';
-          box.parentNode.classList.add('hit');
-          m.querySelector('.go').onclick = gone; m.querySelector('#fwt-ok').focus();
+          remember(true); track('promo_sent');
+          m.innerHTML = '<h2 tabindex="-1" id="fq-ok">Got it. <span>We are on it.</span></h2><p><b>' + esc(site) + '</b>, your homepage is next on our bench. We will write to ' + esc(email) +
+            '. Questions: <a href="mailto:consult@feedworkstudio.com" style="color:inherit">consult@feedworkstudio.com</a></p><button class="fq-bt" type="button">Back to the site</button>';
+          m.querySelector('.fq-bt').onclick = gone; m.querySelector('#fq-ok').focus();
         })
-        .catch(function (x) { sending = false; go.disabled = false; go.textContent = 'Stamp my ticket'; err.textContent = x.message; });
+        .catch(function (x) { sending = false; go.disabled = false; go.textContent = 'Send me the whole set'; err.textContent = x.message; });
     });
   }
   function show() {
     if (shown) return; shown = true;
     window.removeEventListener('scroll', onScroll);
     last = document.activeElement;
-    var font = document.createElement('link'); font.rel = 'stylesheet';
-    font.href = 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Mono:wght@500;700&display=swap';
-    document.head.appendChild(font);
     var css = document.createElement('style'); css.textContent = CSS; document.head.appendChild(css);
-    wrap = document.createElement('div'); wrap.className = 'fwt-w';
-    wrap.innerHTML = '<div class="fwt-s"><div class="fwt" role="dialog" aria-modal="true" aria-labelledby="fwt-h"><button class="x" type="button" aria-label="Close">X</button>' +
-      '<div class="fwt-stub" aria-hidden="true"><span>Feedwork Studio</span><b>Free</b><span>Admit one shop</span></div><div class="fwt-m"></div></div></div>';
-    document.body.appendChild(wrap); box = wrap.querySelector('.fwt');
-    box.querySelector('.x').onclick = close;
+    wrap = document.createElement('div'); wrap.className = 'fq-ov';
+    wrap.innerHTML = '<div class="fq-pp" role="dialog" aria-modal="true" aria-labelledby="fq-h"><button class="fq-x" type="button" aria-label="Close">×</button>' +
+      '<div aria-hidden="true">' + STAGE + '</div><div class="fq-bdy"></div></div>';
+    document.body.appendChild(wrap); box = wrap.querySelector('.fq-pp');
+    box.querySelector('.fq-x').onclick = close;
     wrap.addEventListener('mousedown', function (e) { if (e.target === wrap) close(); });
     document.addEventListener('keydown', keys);
-    build(); box.querySelector('#fwt-w').focus({ preventScroll: true });
-    track('promo_shown');
+    build(); track('promo_shown');
   }
   function onScroll() { var h = document.documentElement; if ((h.scrollTop + innerHeight) / h.scrollHeight > 0.5) show(); }
   window.addEventListener('scroll', onScroll, { passive: true });
