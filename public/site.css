@@ -185,7 +185,7 @@ body .fds{gap:0}
 body .fd{background:none;border-radius:0;padding:clamp(20px,2.4vw,34px) 0;border-top:1.5px solid var(--line)}
 body .fd:last-child{border-bottom:1.5px solid var(--line)}
 body .fd:nth-child(n){background:none}
-body .fd .chk{background:none;border-radius:0;padding:0;margin-top:12px}
+body .fd .chk,body .fd:nth-child(even) .chk{background:none;border-radius:0;padding:0;margin-top:12px}
 body .rules{gap:0 clamp(24px,3.4vw,56px)}
 body .rules>div{background:none;border-radius:0;padding:18px 0;border-top:1.5px solid var(--line)}
 /* numbers inside a tinted block: no second box around each one */
