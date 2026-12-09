@@ -174,3 +174,33 @@ textarea.in{min-height:128px;resize:vertical;line-height:1.45}
   .end{text-align:center}.end .r2{justify-content:center}.end p{margin-left:auto;margin-right:auto}
   .ft{justify-content:center;text-align:center}.ft .fb{justify-content:center}.ft span+span{justify-content:center}
 }
+
+/* Fewer boxes. Plain text sits on the page with a thin line above it.
+   Boxes stay only where they hold a chart, a form, a picture or a link card. */
+body .c3{gap:0 clamp(24px,3.4vw,56px)}
+body .c3>*,body .c3>:nth-child(2),body .c3>:nth-child(3){background:none;color:var(--ink);border-radius:0;padding:22px 0 0;min-height:0;border-top:2px solid var(--ink)}
+body .c3 p,body .c3>:nth-child(3) p{margin-top:10px;padding-top:0;color:var(--ink2)}
+body .c3 a,body .c3>:nth-child(3) a{color:var(--ink)!important}
+body .fds{gap:0}
+body .fd{background:none;border-radius:0;padding:clamp(20px,2.4vw,34px) 0;border-top:1.5px solid var(--line)}
+body .fd:last-child{border-bottom:1.5px solid var(--line)}
+body .fd:nth-child(n){background:none}
+body .fd .chk{background:none;border-radius:0;padding:0;margin-top:12px}
+body .rules{gap:0 clamp(24px,3.4vw,56px)}
+body .rules>div{background:none;border-radius:0;padding:18px 0;border-top:1.5px solid var(--line)}
+/* numbers inside a tinted block: no second box around each one */
+body .box .st3{gap:0}
+body .box .st3>div{background:none;border-radius:0;padding:6px clamp(10px,1.6vw,24px)}
+body .box .st3>div+div{border-left:1.5px solid rgba(12,42,77,.16)}
+/* a tinted block that only holds a sentence becomes a quote line, not a rectangle */
+body .box:not(:has(.st3,form,.t-hd,.tiles,.trades,.top2,.st4)){background:none;border-radius:0;padding:4px 0 4px clamp(16px,2vw,26px);border-left:4px solid var(--blue);margin-left:0;margin-right:auto}
+/* white cards that only hold a heading and a sentence */
+body .fcard:not(:has(.vs2,.gaps,.rank,.cols,table,img,.seg,.sn,.fnum,.sb,.lg,.meter,.bars,svg,canvas,form)){background:none;border-radius:0;padding:20px 0 0;border-top:2px solid var(--ink)}
+@media(max-width:820px){
+  body .c3>*,body .c3>:nth-child(2),body .c3>:nth-child(3){padding:18px 0 22px}
+  body .box .st3>div{padding:14px 0}
+  body .box .st3>div+div{border-left:0;border-top:1.5px solid rgba(12,42,77,.16)}
+  body .box .st4>div:nth-child(2){border-top:0}
+  body .box .st4>div:nth-child(even){border-left:1.5px solid rgba(12,42,77,.16)}
+  body .box .st4>div{padding:14px 8px}
+}
