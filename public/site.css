@@ -166,3 +166,11 @@ textarea.in{min-height:128px;resize:vertical;line-height:1.45}
   .dots{flex-wrap:wrap;gap:5px}.dots i{width:12px;height:12px}
   div.ch2.cs2.ph{grid-template-columns:1fr 1fr;gap:10px}div.ch2.cs2.ph .fcard .k{font-size:11px;letter-spacing:.08em}
 }
+
+/* phones: headings and intro lines centered, to match the homepage */
+@media(max-width:820px){
+  .hero,.top,.rhead{text-align:center}.rhead{justify-content:center}.rhead>div{width:100%}
+  .h2,.sub,.lead,.cap{text-align:center}.sub,.lead{margin-left:auto;margin-right:auto}
+  .end{text-align:center}.end .r2{justify-content:center}.end p{margin-left:auto;margin-right:auto}
+  .ft{justify-content:center;text-align:center}.ft .fb{justify-content:center}.ft span+span{justify-content:center}
+}

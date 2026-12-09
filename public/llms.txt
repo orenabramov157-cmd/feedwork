@@ -9,7 +9,7 @@
 - [Ad creative](https://feedworkstudio.com/ads): the client sends product photos and gets finished ads back in every size. Files only. We do not run ad accounts.
 - SEO: we check a site against what search engines need, fix what is missing, and run the same checks again after.
 - AI search visibility (AIO, GEO): we ask the main AI assistants the questions a shop's buyers ask, record who they name, and make the site and listings easy for assistants to read and cite.
-- [Free website score](https://feedworkstudio.com/score): a free tool that checks any website on 13 points (phone, security, freshness, contact, search) in about ten seconds.
+- [Free website score](https://feedworkstudio.com/score): a free tool that checks any website on 24 points (phone, security, freshness, contact, search) in about ten seconds.
 
 ## Price and how to hire us
 - Website redesigns start at $1,200, paid once. One fixed price in writing before work begins. Details: https://feedworkstudio.com/pricing.md
