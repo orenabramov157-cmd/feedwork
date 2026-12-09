@@ -311,3 +311,20 @@ test("the score alert says first whether a cold-email recipient ran it or a site
   assert.match(alerts[0], /They gave: email pat@acmetrailers\.example\.com/);
   assert.doesNotMatch(alerts[0], /Funnel ref/);
 });
+
+test("the score runs 24 checks, including the six visitor checks added December 8", async () => {
+  const { signals, checks } = await import("../src/score.js");
+  const u = new URL("https://shop.example.org/");
+  const keysOk = (h) => Object.fromEntries(checks(signals(h, u), 2026).map((c) => [c.key, c.ok]));
+  const bad = keysOk(`<body><h1>Stoves</h1><p>Website coming soon</p><img src="http://cdn.example.org/a.jpg"></body>`);
+  const good = keysOk(`<body><a href="mailto:a@b.co">Email</a><a href="https://www.instagram.com/shop">Instagram</a><a href="/privacy">Privacy</a><p>Lamar, SC 29069</p></body>`);
+  assert.equal(checks(signals("<body></body>", u), 2026).length, 24);
+  for (const k of ["reach", "place", "social", "privacy", "unfinished", "mixed"]) {
+    assert.equal(bad[k], false, `${k} should fail on the bare page`);
+    assert.equal(good[k], true, `${k} should pass on the complete page`);
+  }
+  /* an ordinary product line is not an unfinished site */
+  assert.equal(keysOk(`<body><p>New models coming soon to our showroom.</p></body>`).unfinished, true);
+  /* plain http everywhere is the https check's job, not this one */
+  assert.equal(checks(signals(`<img src="http://a.org/x.jpg">`, new URL("http://shop.example.org/")), 2026).find((c) => c.key === "mixed").ok, true);
+});

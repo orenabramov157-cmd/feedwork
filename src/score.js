@@ -166,6 +166,13 @@ function topAsk(html) {
   return /href=["'](?:tel:|mailto:)/i.test(early) || /<a\b[^>]*href=["'][^"']*(?:contact|quote|estimate|book|schedule)/i.test(early);
 }
 
+function visibleText(html) {
+  return html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ");
+}
+const UNFINISHED = /(site is under construction|website is under construction|page is under construction|(?:web)?site coming soon|lorem ipsum dolor|this is a sample page|just another wordpress site)/i;
+const STATES = "AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY";
+const PLACE = new RegExp(`\\b(?:${STATES})\\s+\\d{5}\\b|service area|serving (?:the )?[a-z]+`, "i");
+
 export function signals(html, finalUrl) {
   const lower = html.toLowerCase();
   const builders = Object.keys(OLD_BUILDERS).filter((k) => has(lower, OLD_BUILDERS[k]));
@@ -196,6 +203,12 @@ export function signals(html, finalUrl) {
     titleText: (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "").replace(/\s+/g, " ").trim(),
     reviews: /testimonial|reviews?\b|\u2605|&#9733;|5[- ]star|google rating|what (?:our )?(?:customers|clients) say/i.test(html),
     topAsk: topAsk(html),
+    reach: /href=["']mailto:/i.test(html) || /href=["'][^"']*contact/i.test(html),
+    social: /href=["'][^"']*(?:facebook\.com|instagram\.com|youtube\.com|pinterest\.com|tiktok\.com|linkedin\.com)/i.test(html),
+    privacy: /href=["'][^"']*privacy/i.test(html),
+    mixed: finalUrl.protocol === "https:" && /\b(?:src|srcset)=["']http:\/\//i.test(html),
+    unfinished: UNFINISHED.test(visibleText(html)),
+    place: PLACE.test(visibleText(html)) || /maps\.google|google\.com\/maps/i.test(html),
   };
 }
 
@@ -219,6 +232,12 @@ const RULES = [
   { key: "meta", cat: "Search", sev: 3, fail: (s) => !s.title || !s.description || s.title < 25 || /^(home|homepage|welcome|untitled)\b/i.test(s.titleText || ""), name: "Search-result title and description", title: "Search results may not describe you well", why: "Without a clear title and description, search engines pick their own text, and it may not sell what you do." },
   { key: "h1", cat: "Search", sev: 2, fail: (s) => !s.h1, name: "Main headline", title: "No clear headline says what you do", why: "Visitors and search engines may take longer to understand what you make." },
   { key: "alt", cat: "Search", sev: 3, fail: (s) => s.images >= 3 && s.noAlt / s.images > 0.5, name: "Image descriptions", title: "Search engines cannot read your photos", why: "Without descriptions, your product photos are unlikely to help people find you." },
+  { key: "reach", cat: "Contact", sev: 4, fail: (s) => !s.reach, name: "Email or contact page", title: "There is no email link or contact page", why: "Some buyers would rather write than call. With no email link or contact page, they have nowhere to send a question." },
+  { key: "place", cat: "Contact", sev: 3, fail: (s) => !s.place, name: "Where you are or who you serve", title: "The homepage does not say where you are", why: "Buyers want to know if you are near them or ship to them. Without a location or service area, some move on." },
+  { key: "social", cat: "Trust", sev: 2, fail: (s) => !s.social, name: "Links to your social pages", title: "No links to your social pages", why: "Many buyers check recent posts to see that a shop is active. Without links, they have to go looking." },
+  { key: "privacy", cat: "Trust", sev: 2, fail: (s) => !s.privacy, name: "Privacy policy", title: "No privacy policy link on the homepage", why: "A visitor about to send their details looks for one. Its absence can make a careful buyer hesitate." },
+  { key: "unfinished", cat: "Trust", sev: 7, fail: (s) => s.unfinished, name: "A finished page", title: "Part of the site still looks unfinished", why: "Words like under construction or sample text tell a visitor the site is not cared for, and they may wonder about the business too." },
+  { key: "mixed", cat: "Security", sev: 5, fail: (s) => s.mixed, name: "Everything loads securely", title: "Some parts of the page load without https", why: "Browsers can block those parts or show a warning, so photos or tools may be missing for some visitors." },
   { key: "words", cat: "Search", sev: 2, fail: (s) => s.words > 1800, name: "Skimmable page", title: "The homepage is a lot to read", why: "Most visitors skim, so the next step can get lost in long text." },
 ];
 export const CATEGORIES = ["Phone", "Contact", "Trust", "Speed", "Freshness", "Search", "Security"];

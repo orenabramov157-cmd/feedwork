@@ -19,7 +19,7 @@ Last updated: December 3, 2026
 
 ### Free website score
 - Price: free.
-- 13 checks on any website in about ten seconds: https://feedworkstudio.com/score
+- 24 checks on any website in about ten seconds: https://feedworkstudio.com/score
 
 ### How to start
 1. Send your current site and photos of your work: https://feedworkstudio.com/start
@@ -349,7 +349,7 @@ It depends on the site. You get a turnaround in writing with the quote, before a
 
 ### Can I check my current site first?
 
-Yes. The free score runs 13 checks on any website in about ten seconds. It is at feedworkstudio.com/score .
+Yes. The free score runs 24 checks on any website in about ten seconds. It is at feedworkstudio.com/score .
 
 ## Where these facts come from.
 
@@ -361,7 +361,7 @@ Feedwork: 986 maker websites checked
 
 Written by Feedwork Studio, one of the two options on this page.
 
-See how your own site scores. 13 checks · free · ten seconds
+See how your own site scores. 24 checks · free · ten seconds
 
 ---
 
@@ -492,7 +492,7 @@ It depends on the site. You get a turnaround in writing with the quote, before a
 
 ### Can I check my current site first?
 
-Yes. The free score runs 13 checks on any website in about ten seconds. It is at feedworkstudio.com/score .
+Yes. The free score runs 24 checks on any website in about ten seconds. It is at feedworkstudio.com/score .
 
 ## Where these facts come from.
 
@@ -504,7 +504,7 @@ Feedwork: 986 maker websites checked
 
 Written by Feedwork Studio, one of the two options on this page.
 
-See how your own site scores. 13 checks · free · ten seconds
+See how your own site scores. 24 checks · free · ten seconds
 
 ---
 
@@ -633,7 +633,7 @@ It depends on the site. You get a turnaround in writing with the quote, before a
 
 ### Can I check my current site first?
 
-Yes. The free score runs 13 checks on any website in about ten seconds. It is at feedworkstudio.com/score .
+Yes. The free score runs 24 checks on any website in about ten seconds. It is at feedworkstudio.com/score .
 
 ## Where these facts come from.
 
@@ -645,7 +645,7 @@ Feedwork: 986 maker websites checked
 
 Written by Feedwork Studio, one of the two options on this page.
 
-See how your own site scores. 13 checks · free · ten seconds
+See how your own site scores. 24 checks · free · ten seconds
 
 ---
 
@@ -653,7 +653,7 @@ Source: https://feedworkstudio.com/research/maker-websites
 
 # We checked 986 maker websites. here is what we found.
 
-Cabinet makers, knife makers, potters, sawmill builders and 14 other trades. Every homepage ran through the same 13 checks as our free score.
+Cabinet makers, knife makers, potters, sawmill builders and 14 other trades. Every homepage ran through 13 of the checks in our free score.
 
 Average score 10.8 of 13
 Most sites are close. Almost all have at least one gap a customer can run into.
@@ -823,7 +823,7 @@ This is a sample, not every business in each trade. A homepage check is not a fu
 
 Read next: Why your website is not getting leads , the five gaps above and how to check your own site for each.
 
-See how your own site scores. 13 checks · free · ten seconds
+See how your own site scores. 24 checks · free · ten seconds
 
 ---
 
@@ -917,7 +917,7 @@ No. They remove reasons a ready buyer gives up. Leads also depend on how many pe
 
 Search engines re-read pages on their own schedule, usually within days to a few weeks. Showing up higher is a separate question and nobody can promise it.
 
-Check all five on your site, and eight more. 13 checks · free · ten seconds
+Check all five on your site, and nineteen more. 24 checks · free · ten seconds
 
 ---
 
@@ -1098,7 +1098,7 @@ FTC: Rule on Unfair or Deceptive Fees
 Google: local business structured data
 Google: product structured data
 
-See how your own site scores. 13 checks · free · ten seconds
+See how your own site scores. 24 checks · free · ten seconds
 
 ---
 
@@ -1238,7 +1238,7 @@ NKBA 2026 outlook, mid-year update
 KCMA Trend of Business, September 2026
 Woodshop News on the 2014 CMA survey
 
-See how your own site scores. 13 checks · free · ten seconds
+See how your own site scores. 24 checks · free · ten seconds
 
 ---
 
@@ -1386,7 +1386,7 @@ We did not choose by taste. We read best-of lists from web design publications a
 
 From those we kept the ones that are US shops building custom wood products, and whose homepage loaded on December 1, 2026. Businesses that had closed, moved to another name, or turned out to be remodelers, galleries or shops outside the US were left out. That left 18.
 
-Each homepage then ran through the same 13 checks as our free score . The checks do not judge design. They look for things a buyer or a search engine needs.
+Each homepage then ran through 13 of the checks in our free score . The checks do not judge design. They look for things a buyer or a search engine needs.
 
 ## Fair questions.
 
@@ -1426,7 +1426,7 @@ CyberOptik, cabinet makers
 CyberOptik, carpenters
 Design Your Way
 
-See how your own site scores. 13 checks · free · ten seconds
+See how your own site scores. 24 checks · free · ten seconds
 
 ---
 
@@ -1572,7 +1572,7 @@ Federal Switchblade Act, 15 U.S.C. 1242
 Knife Rights v. Blanche, Fifth Circuit
 AKTI state knife laws
 
-See how your own site scores. 13 checks · free · ten seconds
+See how your own site scores. 24 checks · free · ten seconds
 
 ## Name note
 Feedwork Studio (feedworkstudio.com) is a US website and ad studio. It has no connection to Feedwork ApS, a leadership consultancy in Copenhagen, Denmark.

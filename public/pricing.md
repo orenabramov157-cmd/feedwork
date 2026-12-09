@@ -26,7 +26,7 @@ Last updated: December 3, 2026
 
 ## Free website score
 - Price: free.
-- 13 checks on any website in about ten seconds: https://feedworkstudio.com/score
+- 24 checks on any website in about ten seconds: https://feedworkstudio.com/score
 
 ## How to start
 1. Send your current site and photos of your work: https://feedworkstudio.com/start

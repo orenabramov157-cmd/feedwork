@@ -16,12 +16,12 @@
   url.searchParams.set('text_color', '0c2a4d');
   /* the page already says what the call is, so the widget shows only the calendar */
   url.searchParams.set('hide_event_type_details', '1');
-  url.searchParams.set('hide_gdpr_banner', '1');
   var box = document.createElement('div');
   box.className = 'calendly-inline-widget';
   box.setAttribute('data-url', url.href);
   /* on a phone the box keeps the height call.css gives it, so the page never scrolls */
-  if (!window.matchMedia('(max-width:820px)').matches) box.setAttribute('data-resize', 'true');
+  var phone = typeof window.matchMedia === 'function' && window.matchMedia('(max-width:820px)').matches;
+  if (!phone) box.setAttribute('data-resize', 'true');
   box.style.minWidth = '280px'; /* height comes from call.css so the phone can fit one screen */
   mount.replaceChildren(direct, box);
   var script = document.createElement('script');
