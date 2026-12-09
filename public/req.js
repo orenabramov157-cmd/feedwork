@@ -21,8 +21,9 @@
   if (style && !selected) selected = 'Website';
   if (selected) form.querySelectorAll('[name="need"]').forEach(function (radio) { radio.checked = radio.value === selected; });
   function updateStyle() {
-    var context = document.getElementById('style-context');
-    var need = form.querySelector('[name="need"]:checked').value;
+    var context = document.getElementById('style-context'), picked = form.querySelector('[name="need"]:checked');
+    if (!context || !picked) return;
+    var need = picked.value;
     var active = style && (need === 'Website' || need === 'Creative and website');
     context.hidden = !active;
     context.textContent = active ? 'Website direction: ' + style[0].toUpperCase() + style.slice(1) + '. You can change this later.' : '';
