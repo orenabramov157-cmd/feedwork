@@ -199,7 +199,7 @@ The same rules on every job.
 
 ## How we get our numbers.
 
-We publish research on maker websites. On December 1, 2026 we read the public homepages of 986 websites across 18 maker trades in the United States and ran each through 13 automated checks.
+We publish research on maker websites. On December 8, 2026 we read the public homepages of 10,535 websites belonging to US businesses that make their own products, and ran each through 24 automated checks: 252,840 checks in all.
 
 We say what the numbers are and what they are not. They are a sample, they cover homepages only, and no business is named. When we use someone else's figure, we link to their page and say who was asked.
 
@@ -296,15 +296,15 @@ You have been meaning to fix the website for two years.
 You would rather be in the shop.
 Your site gets visits and no calls.
 
-### What 986 maker websites were missing
+### What 10,535 maker websites were missing
 
-No phone number you can tap 42%
-No request form on the homepage 40%
+No phone number you can tap 44%
+No request form on the homepage 42%
 Photos a search engine cannot read 31%
 
-Our own check of 986 US maker websites, December 1, 2026. Bars are drawn on a scale of 0 to 100%.
+Our own check of 10,535 US maker websites, December 8, 2026. Bars are drawn on a scale of 0 to 100%.
 
-We checked 986 maker websites on December 1, 2026. The common gaps were small and close to the sale. 42% had no phone number you can tap. 40% had no way to send a request from the homepage. 31% had photos a search engine cannot read.
+We checked 10,535 maker websites on December 8, 2026. The common gaps were small and close to the sale. 44% had no phone number you can tap. 44% had no way to send a request from the homepage. 31% had photos a search engine cannot read.
 A do-it-yourself builder does not fix those for you. Someone has to know to do it. Read the full study .
 
 ## How to switch, in three steps.
@@ -357,7 +357,7 @@ Wix prices read on December 3, 2026. The website numbers are from our own count.
 
 Wix: plans and pricing
 Feedwork: what a rebuild includes
-Feedwork: 986 maker websites checked
+Feedwork: 10,535 maker websites checked
 
 Written by Feedwork Studio, one of the two options on this page.
 
@@ -439,15 +439,15 @@ You build to order and need calls and quote requests, not a shopping cart.
 You have no time to build or write.
 Your site gets visits and no calls.
 
-### What 986 maker websites were missing
+### What 10,535 maker websites were missing
 
-No phone number you can tap 42%
-No request form on the homepage 40%
+No phone number you can tap 44%
+No request form on the homepage 42%
 Photos a search engine cannot read 31%
 
-Our own check of 986 US maker websites, December 1, 2026. Bars are drawn on a scale of 0 to 100%.
+Our own check of 10,535 US maker websites, December 8, 2026. Bars are drawn on a scale of 0 to 100%.
 
-We checked 986 maker websites on December 1, 2026. The common gaps were small and close to the sale. 42% had no phone number you can tap. 40% had no way to send a request from the homepage. 31% had photos a search engine cannot read.
+We checked 10,535 maker websites on December 8, 2026. The common gaps were small and close to the sale. 44% had no phone number you can tap. 44% had no way to send a request from the homepage. 31% had photos a search engine cannot read.
 A template does not fix those for you. Someone has to know to do it. Read the full study .
 
 ## How to switch, in three steps.
@@ -500,7 +500,7 @@ Squarespace prices read on December 3, 2026. The website numbers are from our ow
 
 Squarespace: pricing
 Feedwork: what a rebuild includes
-Feedwork: 986 maker websites checked
+Feedwork: 10,535 maker websites checked
 
 Written by Feedwork Studio, one of the two options on this page.
 
@@ -588,7 +588,7 @@ You run a small shop and you answer the phone yourself.
 You need one page, done properly.
 You want a price that does not need a meeting to approve.
 
-We checked 986 maker websites on December 1, 2026. The common gaps were small and close to the sale. 42% had no phone number you can tap. 40% had no way to send a request from the homepage. 31% had photos a search engine cannot read.
+We checked 10,535 maker websites on December 8, 2026. The common gaps were small and close to the sale. 44% had no phone number you can tap. 44% had no way to send a request from the homepage. 31% had photos a search engine cannot read.
 None of those need a big build. They need someone to do them. Read the full study .
 
 ## How it works, in three steps.
@@ -641,7 +641,7 @@ Cost ranges read on December 2, 2026. The website numbers are from our own count
 
 WP Engine: how much a small business website costs in 2026
 Feedwork: what a rebuild includes
-Feedwork: 986 maker websites checked
+Feedwork: 10,535 maker websites checked
 
 Written by Feedwork Studio, one of the two options on this page.
 
@@ -651,179 +651,233 @@ See how your own site scores. 24 checks · free · ten seconds
 
 Source: https://feedworkstudio.com/research/maker-websites
 
-# We checked 986 maker websites. here is what we found.
+Feedwork research · December 2026
 
-Cabinet makers, knife makers, potters, sawmill builders and 14 other trades. Every homepage ran through 13 of the checks in our free score.
+# We checked 10,535 maker websites. 97% have a gap a buyer can hit.
 
-Average score 10.8 of 13
-Most sites are close. Almost all have at least one gap a customer can run into.
+Cabinet shops, knife makers, potters, sawmills, trailer builders and more than 20 other kinds of makers across the United States. Every homepage ran through the same 24 checks as our free score.
 
-Passed every check 11%
-109 of 986 sites. About one in nine.
+Homepages read10,535
+Out of 11,544 we tried. The rest blocked us or did not load.
 
-No tap-to-call number 42%
-418 of 986 sites. The most common gap we found.
+Checks run252,840
+24 on every homepage.
 
-Published December 1, 2026 · Feedwork Studio · How we got these numbers
+Have at least one gap97%
+10,244 of 10,535 sites.
+
+Passed everything1 in 36
+Only 291 sites passed all 24.
+
+Published December 8, 2026 · Feedwork Studio · How we got these numbers
 
 ## The short version.
 
-Most websites belonging to people who make things are in decent shape. 95% fit a phone screen and 95% are secure. The problems that used to sink small business sites are mostly gone.
+Almost every maker website we read has something a buyer can trip over. 97% missed at least one check, 76% missed three or more, and 47% missed five or more. The typical site misses 4.
 
-What is left is smaller and closer to the sale. On 42% of homepages you cannot tap the phone number. On 40% there is no form to send a request. On 31% the product photos carry no description a search engine can read.
+The big problems are not broken pages. They sit right next to the sale. 60% have no privacy policy link. 44% have no phone number you can tap. 42% have no way to send a request. 22% have neither a tappable number nor a form.
 
-Only 109 of the 986 sites, 11%, passed all 13 checks. The typical site misses two.
-
-## How the scores spread out.
-
-Number of sites at each score, from 4 to 13 checks passed.
-
-4 4
-8 5
-10 6
-16 7
-44 8
-84 9
-207 10
-250 11
-254 12
-109 13
-
-37% of sites passed 12 or 13 checks. 8% passed 8 or fewer. The lowest score we saw was 4.
+Only 291 of the 10,535 sites, about 1 in 36, passed all 24 checks.
 
 ## The most common gaps, in order.
 
-Share of the 986 homepages that failed each check.
+Share of the 10,535 homepages that failed each check. The top ten of 24.
 
-42% 418 of 986
-Had no phone number you can tap to call On a phone, a number that is plain text takes extra steps, and some people give up before they call.
+60%6,368 of 10,535
+Had no privacy policy link on the homepageA visitor about to send their details looks for one. Without it, a careful buyer can hesitate.
 
-40% 397 of 986
-Had no way to send a request from the homepage A visitor who is ready to ask after hours has no simple way to reach the shop.
+44%4,597 of 10,535
+Had no phone number you can tap to callOn a phone, a number that is plain text takes extra steps, and some people give up before they call.
 
-31% 308 of 986
-Had photos search engines cannot read More than half the photos had no description, so they are unlikely to help anyone find the business.
+42%4,397 of 10,535
+Had no way to send a request from the homepageA visitor who is ready to ask after hours has no simple way to reach the shop.
 
-27% 269 of 986
-Were missing a search title or description Search engines pick their own text instead, and it may not sell what the shop makes.
+40%4,184 of 10,535
+Showed no picture when the link is sharedWhen someone texts or posts the link, it shows up as a bare address that gets fewer taps.
 
-26% 255 of 986
-Had no clear headline saying what they make Visitors and search engines take longer to understand what the business does.
+37%3,881 of 10,535
+Were missing a search title or descriptionSearch engines write their own text instead, and it may not sell what the shop makes.
 
-5% 54 of 986
-Were marked Not secure by browsers That warning can make a visitor hesitate before calling or sending their details.
+33%3,527 of 10,535
+Did not say where they are or who they serveBuyers want to know if a shop is near them or ships to them.
 
-5% 48 of 986
-Were not built for phones at all The page needs pinching and zooming, and can lose people before they see the work.
+31%3,263 of 10,535
+Had photos search engines cannot readTo a search engine those photos are blank, so the work on the page cannot be found by it.
 
-## The five that matter most.
+29%3,025 of 10,535
+Had no links to their social pagesMany buyers check recent posts to see that a shop is active.
+
+24%2,490 of 10,535
+Gave Google no business detailsSearch results may leave out hours, service area and what the shop makes.
+
+23%2,418 of 10,535
+Had no clear headline saying what they makeVisitors and search engines take longer to understand what the business does.
+
+## The five that cost the most.
 
 What each gap looks like, and which trades had it most and least.
 
-42%
+60%
+
+### No privacy policy in sight
+6,368 of the 10,535 homepages had no link to a privacy policy. It is the most common gap we found, and the cheapest one to close. A buyer about to type in their name and number looks for it.
+Best: greenhouse makers
+, where 36% missed it. Worst: millwork shops
+, at 79%.
+
+44%
 
 ### A phone number you cannot tap
+4,597 homepages had no number a phone can dial with one tap. For a shop that takes orders by phone, this is the shortest path to a customer.
+Best: fire pit builders
+, where 20% missed it. Worst: pottery makers
+, at 72%.
 
-418 of the 986 homepages had no number a phone can dial with one tap. Either there was no number on the homepage, or it was plain text. For a shop that takes orders by phone, this is the shortest path to a customer, and it was the gap we saw most.
-Best: outdoor kitchen builders , where 19% missed it. Worst: pottery makers , at 71%.
-
-40%
+42%
 
 ### No way to send a request
+4,397 homepages had no form at all. A buyer looking at cabinets or a custom knife at ten at night cannot call, and without a form the only option is to come back later.
+Best: BBQ pit builders
+, where 23% missed it. Worst: sawmill makers
+, at 58%.
 
-397 homepages had no form at all. A buyer looking at a custom knife or a set of cabinets at ten at night cannot call, and without a form the only option is to come back later. Many do not.
-Best: BBQ pit builders , where 21% missed it. Worst: ornamental ironwork shops , at 60%.
+33%
+
+### No idea where the shop is
+3,527 homepages never said where the shop is or who it serves. A buyer two states away cannot tell if you ship to them.
+Best: fire pit builders
+, where 15% missed it. Worst: knife makers
+, at 53%.
 
 31%
 
 ### Photos that search engines cannot read
+3,263 sites had descriptions missing on more than half their photos. Makers sell with photos, and to a search engine those photos are blank.
+Best: fire pit builders
+, where 19% missed it. Worst: cabinet door makers
+, at 40%.
 
-Makers sell with photos, and 308 sites had descriptions missing on more than half of theirs. To a search engine those photos are blank. The work is on the page and still cannot be found by it.
-Best: cabinet makers , where 22% missed it. Worst: log furniture makers , at 47%.
+## How the scores spread out.
 
-27%
+Number of sites at each score, from 5 to 24 checks passed.
 
-### No search title or description
+15
+46
+107
+258
+409
+6510
+14811
+12612
+13513
+19514
+35515
+53716
+82517
+1,04418
+1,43219
+1,50920
+1,52721
+1,38522
+88123
+29124
 
-269 homepages were missing the title or the short description that shows under the link in search results. When they are missing, the search engine writes its own, often from whatever text comes first on the page.
-Best: outdoor kitchen builders , where 12% missed it. Worst: pottery makers , at 45%.
-
-26%
-
-### No headline saying what they make
-
-255 homepages had no main headline. A visitor lands on a photo and a logo and has to work out what the business makes. Search engines and AI assistants read that headline first, too.
-Best: cabinet makers , where 12% missed it. Worst: pottery makers , at 47%.
+11% of sites passed 23 or 24 checks. 16% passed 16 or fewer. The last bar is the 291 sites that passed everything.
 
 ## Every trade, ranked.
 
-Average checks passed out of 13. Pick a trade to see its own numbers.
+Average checks passed out of 24, for the 18 trades in our first list (1,650 sites). Pick a trade to see its page.
 
-Outdoor kitchen builders 11.4 Fire pit builders 11.2 Hunting blind makers 11.1 BBQ pit builders 11.0 Trailer makers 11.0 Wood stove makers 11.0 Butcher block makers 11.0 Sauna makers 10.9 Cabinet makers 10.9 Knife makers 10.9 Cabinet door makers 10.8 Smoker makers 10.7 Log furniture makers 10.5 Millwork shops 10.4 Sawmill makers 10.4 Greenhouse makers 10.3 Ornamental ironwork shops 10.2 Pottery makers 10.1
-Bars start at 9.5 so the differences are visible. Every trade averaged between 10.1 and 11.4.
+Fire pit builders20.9
+Outdoor kitchen builders20.5
+Butcher block makers20.0
+Greenhouse makers19.9
+Wood stove makers19.9
+Sauna makers19.8
+Trailer makers19.6
+Cabinet makers19.5
+BBQ pit builders19.4
+Knife makers19.1
+Hunting blind makers19.1
+Smoker makers19.0
+Log furniture makers18.9
+Cabinet door makers18.7
+Millwork shops18.5
+Pottery makers18.4
+Sawmill makers18.2
+Ornamental ironwork shops18.0
 
-Outdoor kitchen builders came out on top at 11.4, and pottery makers at the bottom at 10.1. The gap between first and last is about one check. Wood stove makers had the most sites with a perfect score, 13 of 56. Millwork shops had the fewest, 1 of 53.
+Bars start at 17 so the differences show.
 
-## All 13 checks, one table.
+Fire pit builders came out on top at 20.9, and ornamental ironwork shops at the bottom at 18.0. Butcher block makers had the most sites with a perfect score, 5 of 92. Pottery makers had none.
 
-How many of the 986 homepages passed each one, hardest first.
+## All 24 checks, one table.
 
-Check | Area | Passed | Share |
-Tap-to-call number | Phone | 568 | 58% |
-Request form on the homepage | Contact | 589 | 60% |
-Image descriptions | Search | 678 | 69% |
-Search title and description | Search | 717 | 73% |
-Main headline | Search | 731 | 74% |
-Current footer year | Freshness | 844 | 86% |
-Skimmable page | Search | 879 | 89% |
-Modern site builder | Freshness | 893 | 91% |
-Modern image formats | Freshness | 908 | 92% |
-Secure connection (https) | Security | 932 | 95% |
-Built for phones | Phone | 938 | 95% |
-Modern layout | Freshness | 961 | 97% |
-No plug-in content | Phone | 983 | 99.7% |
+How many of the 10,535 homepages passed each one, hardest first.
+
+Check | Area | Passed | Share | 
+Privacy policy | Trust | 4,167 | 40% | 
+Tap-to-call number | Phone | 5,938 | 56% | 
+Request form on the homepage | Contact | 6,138 | 58% | 
+Picture when your link is shared | Trust | 6,351 | 60% | 
+Search-result title and description | Search | 6,654 | 63% | 
+Where you are or who you serve | Contact | 7,008 | 67% | 
+Image descriptions | Search | 7,272 | 69% | 
+Links to your social pages | Trust | 7,510 | 71% | 
+Business details for Google | Search | 8,045 | 76% | 
+Main headline | Search | 8,117 | 77% | 
+Photos load only when needed | Speed | 8,500 | 81% | 
+Current footer year | Freshness | 8,562 | 81% | 
+Reviews on the homepage | Trust | 8,785 | 83% | 
+Email or contact page | Contact | 9,224 | 88% | 
+Skimmable page | Search | 9,534 | 90% | 
+Modern build | Freshness | 9,613 | 91% | 
+Clear next step near the top | Contact | 9,810 | 93% | 
+Modern image formats | Freshness | 9,818 | 93% | 
+Built for phones | Phone | 9,994 | 95% | 
+Everything loads securely | Security | 10,238 | 97% | 
+Secure connection (https) | Security | 10,293 | 98% | 
+Modern layout | Freshness | 10,304 | 98% | 
+A finished page | Trust | 10,465 | 99% | 
+Content that plays everywhere | Phone | 10,500 | 100% | 
 
 ## A few things we did not expect.
 
-One footer still says 1995 Of the 631 sites that show a copyright year, 142 (23%) show 2023 or earlier.
+1,661 footers still show 2023 or earlierThat is 24% of the 6,907 sites that show a copyright year.
 
-3 sites still use Flash Browsers stopped playing it years ago, so visitors see an empty space where it used to be.
+70 sites still look unfinishedComing soon, under construction or leftover sample text, on a live homepage.
 
-93 run on an older site builder That is 9% of the sites we checked. Another 25 are still laid out the way sites were in the early 2000s.
+922 run on an older site builderThat is 9% of the sites we read. 35 still use Flash, which browsers stopped playing years ago.
 
 ## Fair questions.
 
 ### What is a good score for a small business website?
+In our check of 10,535 maker websites the average was 19.3 out of 24, and 3% passed all 24. A score of 23 or 24 puts a site in the top 11%. A score of 16 or lower puts it in the bottom 16%.
 
-In our scan of 986 maker websites the average was 10.8 out of 13, and 11% passed all 13. A score of 12 or 13 puts a site in the top 37%. A score of 8 or lower puts it in the bottom 8%.
+### What is the most common website problem for small makers?
+No privacy policy link on the homepage: 60% of the 10,535 sites we checked had none. Next came no tap-to-call number (44%) and no way to send a request (42%).
 
-### What is the most common problem on maker websites?
+### How many maker websites have no phone number or form?
+2,266 of 10,535, or 22%, had neither a phone number you can tap nor a request form on the homepage. 525 of those had no email link or contact page either.
 
-A phone number that cannot be tapped to call. 42% of the homepages we checked had no tap-to-call number. The second most common was no request form on the homepage, at 40%.
+### Which trades have the best websites?
+Among the 18 trades in our first list, fire pit builders came out on top at 20.9 of 24, and ornamental ironwork shops at the bottom at 18.0.
 
-### Which trade has the best websites?
-
-Outdoor kitchen builders had the highest average at 11.4 of 13. Pottery makers had the lowest at 10.1. The spread is small: every trade averaged between 10.1 and 11.4.
-
-### Do most maker websites work on a phone?
-
-Yes. 95% of the homepages we checked are built to fit a phone screen. The phone problem that remains is smaller and more common: on 42% of them you cannot tap the number to call.
-
-### Can I quote these numbers?
-
-Yes. Please link to this page as the source. The numbers come from a sample of 986 homepages checked on December 1, 2026, and should be described that way.
+### Can I check my own site the same way?
+Yes. The free score at feedworkstudio.com/score runs the same 24 checks in about ten seconds.
 
 ## How we got these numbers.
 
-On December 1, 2026 we collected 1,080 websites belonging to businesses in 18 maker trades in the United States, 60 per trade. We could read 986 of them. The other 94 blocked automated visits or did not load, and are left out.
+We gathered 11,544 websites belonging to US businesses that make their own products, from Google Maps searches by trade and from public trade and maker directories. On December 8, 2026 we read the public homepage of each one. 10,535 loaded and are counted here. The other 1,009 blocked automated visits, asked bots to stay away, or did not load, and are left out.
 
-For each site we read the public homepage only and ran 13 automated checks: three for phones, one for security, four for how current the build is, one for contact, and four for search.
+Each homepage ran through the same 24 automated checks as our free score: phone, contact, trust, speed, freshness, search and security. We read one page per site and followed each site's rules for automated visitors.
 
-This is a sample, not every business in each trade. A homepage check is not a full review, and a site can pass every check and still be hard to buy from. No business is named here.
+This is a large sample, not every maker in the country. A homepage check is not a full review, and a site can pass every check and still be hard to buy from. No business is named here. The trade ranking uses the 18 trades from our first list, where each site's trade came from our own search.
 
-Read next: Why your website is not getting leads , the five gaps above and how to check your own site for each.
+Read next: Why your website is not getting leads
+, the most common gaps and how to check your own site for each.
 
-See how your own site scores. 24 checks · free · ten seconds
+See how your own site scores.24 checks · free · ten seconds
 
 ---
 
@@ -831,23 +885,23 @@ Source: https://feedworkstudio.com/guides/website-not-getting-leads
 
 # Why your website is not getting leads.
 
-Five reasons a maker's site gets looked at and the phone stays quiet. Each one comes with a number from 986 real maker websites we checked.
+Five reasons a maker's site gets looked at and the phone stays quiet. Each one comes with a number from 10,535 real maker websites we checked.
 
 The short answer
-Most maker websites are not broken. They make a ready buyer do extra work. On 42% you cannot tap the phone number, on 40% there is no form to send a request, and on 26% the page never says in words what the shop makes.
+Most maker websites are not broken. They make a ready buyer do extra work. On 44% you cannot tap the phone number, on 44% there is no form to send a request, and on 23% the page never says in words what the shop makes.
 
-Published December 1, 2026 · Feedwork Studio · Numbers from our check of 986 maker websites
+Published December 1, 2026 · Feedwork Studio · Numbers from our check of 10,535 maker websites
 
 ## The five reasons, most common first.
 
 What each one looks like, and how to check your own site in under a minute.
 
-42%
+44%
 Reason 1
 
 ### Callers cannot tap your number
 
-418 of the 986 maker homepages we checked had no phone number a phone can dial with one tap. The number was either missing from the homepage or typed as plain text.
+4,597 of the 10,535 maker homepages we checked had no phone number a phone can dial with one tap. The number was either missing from the homepage or typed as plain text.
 Someone on a phone has to remember the number, leave the page and type it in. Some will. Some will not.
 Check yours: Open your site on your own phone and tap the number. If the dialer does not open, this is you.
 
@@ -856,7 +910,7 @@ Reason 2
 
 ### There is no way to ask after hours
 
-397 homepages had no request form. For anything made to order, the first step is a question: can you make this, how long, how much.
+4,397 homepages had no request form. For anything made to order, the first step is a question: can you make this, how long, how much.
 People look at custom work in the evening. If the only option is a phone call, the question waits until tomorrow, and tomorrow they are looking at someone else.
 Check yours: Look at your homepage and count the ways to reach you that work at ten at night. An email address counts. A form is easier.
 
@@ -865,7 +919,7 @@ Reason 3
 
 ### The page never says what you make
 
-255 homepages had no main headline. The visitor gets a logo and a photo and has to work the rest out.
+2,418 homepages had no main headline. The visitor gets a logo and a photo and has to work the rest out.
 You know what you make. A stranger arriving from a search has about three seconds of patience. Search engines and AI assistants read that headline first as well.
 Check yours: Show your homepage to someone outside the trade for three seconds, then close it. Ask what you sell. If they hesitate, the page is not saying it.
 
@@ -874,7 +928,7 @@ Reason 4
 
 ### Search engines cannot see your work
 
-308 sites had no description on more than half of their photos, and 269 were missing the title or description that shows in search results.
+3,263 sites had no description on more than half of their photos, and 3,881 were missing the title or description that shows in search results.
 Your photos are your best sales tool, and to a search engine a photo without a description is an empty box. If the page cannot be found, nobody arrives to become a lead.
 Check yours: Search for what you make plus your town or state. If you are not on the first two pages, the site is not being read the way you think.
 
@@ -883,7 +937,7 @@ Reason 5
 
 ### The site looks like nobody is home
 
-Of the 631 sites that show a copyright year in the footer, 142 still show 2023 or earlier. One still says 1995.
+Of the 6,907 sites that show a copyright year in the footer, 1,661 still show 2023 or earlier.
 An old date makes a careful buyer wonder whether the shop is still taking orders. They rarely ask. They move on.
 Check yours: Scroll to the bottom of your homepage and read the year.
 
@@ -893,7 +947,7 @@ These are the things we can count from outside. They are not the whole story.
 
 If very few people visit the site, none of the five matter yet. The first job is being found. If plenty visit and nobody writes, the five above are where we would look first.
 
-A site can also pass every check and still be hard to buy from. Only 109 of the 986 we checked, 11%, passed all 13, and passing a check is not the same as being easy to order from.
+A site can also pass every check and still be hard to buy from. Only 291 of the 10,535 we checked, 3%, passed all 24, and passing a check is not the same as being easy to order from.
 
 ## Fair questions.
 
@@ -903,11 +957,11 @@ Start with whether people are arriving at all. If almost nobody visits, the prob
 
 ### Does my phone number really need to be clickable?
 
-On a phone, yes. In our check of 986 maker websites, 42% had no tap-to-call number, which made it the most common gap we found. A plain-text number still works, it just asks the visitor to do more.
+On a phone, yes. In our check of 10,535 maker websites, 44% had no tap-to-call number, which made it the most common gap we found. A plain-text number still works, it just asks the visitor to do more.
 
 ### Do I need a contact form if my phone number is on the site?
 
-It helps. A form catches the people who look outside working hours or who would rather write than call. 40% of the maker homepages we checked had none.
+It helps. A form catches the people who look outside working hours or who would rather write than call. 42% of the maker homepages we checked had none.
 
 ### Will fixing these things guarantee more leads?
 
@@ -1252,7 +1306,7 @@ The short answer
 A site can be beautiful and still make a buyer work. These 18 are among the best-looking woodworking sites in the country, and 8 of them have no phone number you can tap. Only 2 passed every check.
 
 Average score 11.2 of 13
-Across all 986 maker sites we scanned, the average is 10.8.
+Across all 10,535 maker sites we scanned, the average on the same 13 checks is 10.7.
 
 Passed everything 2 of 18
 Authentic Custom Cabinetry and Brooklyn Millwork.
@@ -1370,7 +1424,7 @@ Photos without descriptions 4 of 18
 Older image format 2 of 18
 Old footer year 2 of 18
 
-The pattern is the same as in our scan of 986 maker sites. The misses are not about looks. They are a phone number, a form, a headline and the words search engines read.
+The pattern is the same as in our scan of 10,535 maker sites. The misses are not about looks. They are a phone number, a form, a headline and the words search engines read.
 
 ## What they all get right.
 
@@ -1400,7 +1454,7 @@ Authentic Custom Cabinetry and Brooklyn Millwork passed all 13 of our checks. Th
 
 ### Do the best-looking woodworking websites score higher?
 
-A little. These 18 sites were all picked by web design publications as good examples, and they averaged 11.2 of 13. The average across the 986 maker websites we scanned is 10.8. So a praised design is worth about half a check.
+A little. These 18 sites were all picked by web design publications as good examples, and they averaged 11.2 of 13. The average across the 10,535 maker websites we scanned, on the same 13 checks, is 10.7. So a praised design is worth about half a check.
 
 ### How were these websites chosen?
 

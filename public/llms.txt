@@ -23,8 +23,8 @@
 - An owner with no time to write copy or load photos. We write it, the owner approves.
 
 ## Research
-- [We checked 986 maker websites](https://feedworkstudio.com/research/maker-websites): results of 13 homepage checks on 986 US maker websites across 18 trades, December 1, 2026. 42% had no tap-to-call number, 40% had no request form on the homepage, 11% passed every check. Average 10.8 of 13.
-- [Why your website is not getting leads](https://feedworkstudio.com/guides/website-not-getting-leads): the five most common reasons a maker website gets visits but no calls, each with a number from the 986-site check and a one-minute way to test your own site.
+- [We checked 10,535 maker websites](https://feedworkstudio.com/research/maker-websites): results of 24 homepage checks on 10,535 US maker websites, 252,840 checks in all, December 8, 2026. 97% had at least one gap, 60% had no privacy policy link, 44% had no tap-to-call number, 42% had no request form on the homepage, and 291 passed every check.
+- [Why your website is not getting leads](https://feedworkstudio.com/guides/website-not-getting-leads): the five most common reasons a maker website gets visits but no calls, each with a number from the 10,535-site check and a one-minute way to test your own site.
 - [How to sell custom knives](https://feedworkstudio.com/guides/how-to-sell-custom-knives): seven places US makers sell handmade knives (own website, Instagram and Facebook, Etsy, eBay, BladeForums, dealers, shows), what each costs and its rules, with every fee linked to its source and checked December 1, 2026.
 - [How to get more cabinet jobs](https://feedworkstudio.com/guides/how-to-get-more-cabinet-jobs): who hires cabinet shops, what homeowners look for, and what each lead source costs in 2026, with figures from Houzz, BrightLocal, NKBA and KCMA and our scan of 58 cabinet maker websites.
 - [Should you put prices on your website?](https://feedworkstudio.com/guides/prices-on-your-website): only 20% of 984 US maker homepages show a dollar price (trailer makers 37%, cabinet makers 10%, ironwork shops 4%), with outside survey data on what buyers want, the case against, and three ways to show a price without a price list.
@@ -46,7 +46,7 @@
 - [Feedwork vs hiring a web agency for a small shop](https://feedworkstudio.com/compare/feedwork-vs-web-agency): a web agency ($5,000 to $15,000 and up, per WP Engine's 2026 guide) against a Feedwork rebuild (one page, one fixed price), with when an agency is the right call.
 
 ## By trade
-Each page reports what we found scanning about 55 real websites in that trade on December 1, 2026 (986 sites in total).
+Each page reports what we found scanning about 55 real websites in that trade on December 1, 2026, in our first study of 986 sites.
 - [Websites for BBQ pit builders](https://feedworkstudio.com/for/bbq-pit-builders): 53 sites checked · average 11.0 of 13
 - [Websites for Butcher block makers](https://feedworkstudio.com/for/butcher-block-makers): 54 sites checked · average 11.0 of 13
 - [Websites for Cabinet door makers](https://feedworkstudio.com/for/cabinet-door-makers): 54 sites checked · average 10.8 of 13
