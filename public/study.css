@@ -69,7 +69,7 @@
 .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:clamp(28px,4vw,56px)}
 .rules>div{background:#fff;border-radius:22px;padding:clamp(18px,2vw,28px);display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
 .rules i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--tg);color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
-.rules i.no{background:#fbe6df;color:var(--bad)}
+.rules i.no{background:#fde2e2;color:var(--bad)}
 .rules b{display:block;font-size:clamp(19px,1.7vw,24px);font-weight:700;letter-spacing:-.02em;line-height:1.15}.rules p{font-size:16px;font-weight:600;color:var(--ink2);margin-top:6px}
 .sb{display:grid;gap:0}
 .sbr{display:grid;grid-template-columns:44px minmax(180px,1.1fr) auto 1.2fr;gap:clamp(12px,2vw,28px);align-items:center;padding:16px 4px;border-top:1px solid var(--line)}
@@ -79,7 +79,7 @@
 .sbr .nm small{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin-top:3px}
 .sbr .sc{display:flex;align-items:center;gap:12px}.sbr .sc strong{font-weight:800;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:1.4ch;text-align:right}
 .pips{display:grid;grid-template-columns:repeat(13,10px);gap:3px}.pips i{height:22px;border-radius:3px;background:var(--green)}.pips i.x{background:#e9d3cb}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;background:#fbe6df;color:var(--bad)}.chips span.ok{background:var(--tg);color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;background:#fde2e2;color:var(--bad)}.chips span.ok{background:var(--tg);color:var(--green)}
 .tbl.t3 td{vertical-align:top;line-height:1.35}.tbl.t3 td:nth-child(1){width:22%}.tbl.t3 td:nth-child(2){width:34%;color:var(--ink)}.tbl.t3 td:nth-child(3){color:var(--ink2)}
 .tbl a,.method a,.axis a,.fd .range a{text-decoration:underline;text-underline-offset:3px}
 div.tr:hover{background:transparent}div.tr:hover .tb{background:var(--tb)}

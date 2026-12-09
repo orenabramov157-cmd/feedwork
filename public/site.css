@@ -3,7 +3,7 @@
    then one soft rounded box that holds the main thing. Navy is for words only; large fills are
    the pale tints, with solid blue kept for the main button, one card and the closing band. */
 *{box-sizing:border-box;margin:0}
-:root{--page:#f7f4ed;--ink:#0c2a4d;--ink2:#51627a;--blue:#1a82e1;--green:#1f9d6b;--tb:#e3f0fc;--tg:#e2f4eb;--line:rgba(12,42,77,.16);--bad:#b3350f}
+:root{--page:#f7f4ed;--ink:#0c2a4d;--ink2:#51627a;--blue:#1a82e1;--green:#1f9d6b;--tb:#e3f0fc;--tg:#e2f4eb;--line:rgba(12,42,77,.16);--bad:#d0021b}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--page);color:var(--ink);font-family:'Switzer',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.45;overflow-x:hidden}
 a{color:inherit;text-decoration:none}

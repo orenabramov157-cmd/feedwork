@@ -51,7 +51,7 @@
 .ptiles.one{grid-template-columns:1fr;margin-top:0}
 .pt{background:#fff;border-radius:26px;overflow:hidden;display:flex}
 .pic{flex:none;width:42%;min-height:170px;background:var(--tb);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.pt .pic{background:#fbe6df}.pt:nth-child(even) .pic{background:#fdf0d5}
+.pt .pic{background:#fde2e2}.pt:nth-child(even) .pic{background:#fdf0d5}
 .pt .tx{padding:20px 22px;align-self:center}
 .pt b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
 .pt p{font-size:15px;font-weight:600;color:var(--ink2);margin-top:7px;line-height:1.4}
