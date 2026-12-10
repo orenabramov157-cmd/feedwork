@@ -12,7 +12,7 @@
 - [Free website score](https://feedworkstudio.com/score): a free tool that checks any website on 24 points (phone, security, freshness, contact, search) in about ten seconds.
 
 ## Price and how to hire us
-- Website redesigns start at $1,200, paid once. One fixed price in writing before work begins. Details: https://feedworkstudio.com/pricing.md
+- Website redesigns start at $1,500. Half is paid up front and half once the site is live. One fixed price in writing before work begins. Details: https://feedworkstudio.com/pricing.md
 - Included in every website: phone first, SEO setup, the client's own domain and hosting, two revision rounds.
 - To start: fill in https://feedworkstudio.com/start (about two minutes), book a call at https://feedworkstudio.com/call, email consult@feedworkstudio.com or call +1 972-742-2543.
 - To check a site first, free: https://feedworkstudio.com/score?site=example.com (replace example.com with the website to check).
