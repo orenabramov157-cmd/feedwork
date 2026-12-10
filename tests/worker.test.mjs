@@ -183,3 +183,28 @@ test("the receptionist writes back once per address per day, only when switched 
   await worker.fetch(lead({ company: "Phone Only Co", phone: "555-0100" }), on);
   assert.equal(sent.filter((s) => s.body.subject && /We got your request/.test(s.body.subject)).length, 0);
 });
+
+test("a finished phone call reaches Telegram once, only when signed by the voice service", async () => {
+  const { createHmac } = await import("node:crypto");
+  const body = JSON.stringify({ event: "call_analyzed", call: { call_id: "c1", call_type: "phone_call", from_number: "+15550100", start_timestamp: 0, end_timestamp: 180000, disconnection_reason: "user_hangup",
+    call_analysis: { call_summary: "Pat Sample from Sample Smokers wants a redesign.", user_sentiment: "Positive", custom_analysis_data: { caller_name: "Pat Sample", business: "Sample Smokers", need: "redesign", wants_call: true, best_time: "Tuesday morning" } } } });
+  const post = (b, key = "k", ts = Date.now()) => new Request("https://feedworkstudio.com/api/call", { method: "POST", body: b, headers: { "x-retell-signature": `v=${ts},d=${createHmac("sha256", key).update(b + ts).digest("hex")}` } });
+  const e = env({ RETELL_KEY: "k" });
+  sent = []; telegramOk = true;
+  assert.equal((await worker.fetch(post(body, "wrong"), e)).status, 401);
+  assert.equal((await worker.fetch(post(body, "k", Date.now() - 600000), e)).status, 401);
+  assert.equal((await worker.fetch(post(body), env())).status, 401);
+  assert.equal(sent.length, 0);
+  telegramOk = false;
+  assert.equal((await worker.fetch(post(body), e)).status, 502);
+  telegramOk = true; sent = [];
+  assert.equal((await worker.fetch(post(body), e)).status, 204);
+  assert.equal((await worker.fetch(post(body), e)).status, 204);
+  assert.equal(sent.length, 1);
+  const text = sent[0].body.text;
+  for (const part of ["Phone call, 3 min", "+15550100", "Pat Sample", "Sample Smokers", "Tuesday morning", "You confirm the time"]) assert.ok(text.includes(part), part);
+  assert.ok(!text.includes("—"));
+  const other = JSON.stringify({ event: "call_started", call: { call_id: "c2" } });
+  assert.equal((await worker.fetch(post(other), e)).status, 204);
+  assert.equal(sent.length, 1);
+});

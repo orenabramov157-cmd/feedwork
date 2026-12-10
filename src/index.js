@@ -602,6 +602,60 @@ ${rows || "<article><p>Nothing yet.</p></article>"}
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
 }
 
+// Phone receptionist: the voice service posts here when a call has been summed up, and the summary goes to Telegram.
+// Signed with the voice service's key: "v=<ms>,d=<hex hmac-sha256 of body + ms>". Off until RETELL_KEY is set.
+async function signedByVoice(env, raw, header, now = Date.now()) {
+  const m = /^v=(\d+),d=([0-9a-f]{64})$/i.exec(header || "");
+  if (!env.RETELL_KEY || !m || Math.abs(now - Number(m[1])) > 300000) return false;
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode(env.RETELL_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+  const sig = new Uint8Array(m[2].match(/../g).map((h) => parseInt(h, 16)));
+  return crypto.subtle.verify("HMAC", key, sig, enc.encode(raw + m[1]));
+}
+
+export function callText(call) {
+  const a = call.call_analysis || {};
+  const x = a.custom_analysis_data || {};
+  const mins = Math.max(1, Math.round(((call.end_timestamp || 0) - (call.start_timestamp || 0)) / 60000));
+  const yes = (v) => v === true || v === "true";
+  const rows = [
+    `${yes(x.urgent) ? "URGENT " : ""}Phone call, ${mins} min${call.call_type === "web_call" ? " (test call)" : ""}`,
+    call.from_number ? `From: ${line(call.from_number, 20)}` : "",
+    x.caller_name ? `Name: ${line(x.caller_name, 80)}` : "",
+    x.business ? `Business: ${line(x.business, 120)}` : "",
+    x.website ? `Site: ${line(x.website, 120)}` : "",
+    x.need ? `Wants: ${line(x.need, 300)}` : "",
+    yes(x.wants_call) ? `Asked for a call: ${x.best_time ? line(x.best_time, 120) : "no time given"}. You confirm the time.` : "",
+    a.call_summary ? `\n${line(a.call_summary, 900)}` : "",
+    a.user_sentiment && a.user_sentiment !== "Unknown" ? `Mood: ${a.user_sentiment}` : "",
+    call.disconnection_reason ? `Ended: ${line(String(call.disconnection_reason).replace(/_/g, " "), 60)}` : "",
+    call.recording_url ? `Listen: ${call.recording_url}` : "",
+  ];
+  return rows.filter(Boolean).join("\n");
+}
+
+async function postCall(request, env) {
+  const raw = await request.text();
+  if (raw.length > 2_000_000) return new Response(null, { status: 413 });
+  if (!(await signedByVoice(env, raw, request.headers.get("x-retell-signature")))) return new Response(null, { status: 401 });
+  let body;
+  try { body = JSON.parse(raw); } catch { return new Response(null, { status: 400 }); }
+  const call = body && body.call;
+  if (body.event !== "call_analyzed" || !call || !call.call_id) return new Response(null, { status: 204 });
+  const seen = `call:${String(call.call_id).slice(0, 80)}`;
+  if (await env.LEADS.get(seen)) return new Response(null, { status: 204 });
+  if (!env.TG_TOKEN || !env.TG_CHAT) return new Response(null, { status: 503 });
+  const res = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ chat_id: env.TG_CHAT, text: callText(call), disable_web_page_preview: true }),
+  });
+  // Not marked as seen unless it reached the phone, so the voice service tries again.
+  if (!res.ok) return new Response(null, { status: 502 });
+  await env.LEADS.put(seen, new Date().toISOString(), { expirationTtl: 30 * 86400 });
+  return new Response(null, { status: 204 });
+}
+
 function secured(response) {
   const out = new Response(response.body, response);
   for (const [k, v] of Object.entries(SECURITY)) if (!out.headers.has(k)) out.headers.set(k, v);
@@ -619,6 +673,16 @@ export default {
       } catch (err) {
         console.error("lead failed", err && err.message);
         return secured(json({ ok: false, error: "Your request could not be sent." }, 500));
+      }
+    }
+
+    if (url.pathname === "/api/call") {
+      if (request.method !== "POST") return secured(json({ ok: false, error: "Use POST." }, 405));
+      try {
+        return secured(await postCall(request, env));
+      } catch (err) {
+        console.error("call failed", err && err.message);
+        return secured(new Response(null, { status: 500 }));
       }
     }
 
