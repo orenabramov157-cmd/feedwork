@@ -136,6 +136,53 @@ async function mail(env, lead) {
   }
 }
 
+/* The receptionist's written answer: one plain email to the person who just wrote in, so a
+   request at 2 a.m. gets a real next step. Off unless AUTO_REPLY is "on". One per address per
+   day, so the form cannot be used to mail a stranger over and over. It says it is automated,
+   gives the one public price line and nothing else about money, and promises no result. */
+export function autoReplyText() {
+  return [
+    "Hi,",
+    "",
+    "This is Feedwork Studio's automated assistant. Your request came through and the studio has it.",
+    "",
+    "The fastest next step is a 15 minute call. Pick any open time here:",
+    "https://feedworkstudio.com/call",
+    "",
+    "If you would rather not book, reply to this email with your current website address and what you would like changed, and the studio will answer you directly.",
+    "",
+    "One thing people ask first: website redesigns start at $1,500, half up front and half once the site is live, with a fixed written quote after the call.",
+    "",
+    "Feedwork Studio",
+    "consult@feedworkstudio.com",
+  ].join("\n");
+}
+
+async function autoReply(env, lead) {
+  if (env.AUTO_REPLY !== "on" || !env.RESEND_API_KEY || !lead.email) return "off";
+  const seen = `ar:${lead.email.toLowerCase()}`;
+  if (await env.LEADS.get(seen)) return "already";
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
+      body: JSON.stringify({
+        from: env.REPLY_FROM || "Feedwork Studio <consult@feedworkstudio.com>",
+        to: [lead.email],
+        reply_to: env.LEAD_TO || "consult@feedworkstudio.com",
+        subject: "We got your request, Feedwork Studio",
+        text: autoReplyText(),
+        headers: { "Auto-Submitted": "auto-replied" },
+      }),
+    });
+    if (!res.ok) return `failed ${res.status}`;
+    await env.LEADS.put(seen, lead.at, { expirationTtl: 86400 });
+    return "sent";
+  } catch (err) {
+    return `failed ${err && err.message ? err.message : "fetch error"}`;
+  }
+}
+
 /* plain text, no parse_mode, so nothing a visitor types can break the message */
 /* Score and idea alerts say first who this was (Oren, 2026-12-05: "I need to distinguish ... from someone actually
    clicking the link off our emails"). A token means the business got one of our cold emails and pressed the button
@@ -265,9 +312,9 @@ async function postLead(request, env) {
   /* the lead is saved; from here on a failure is recorded on its own key and never
      turns into an error for the visitor */
   try {
-    const [telegrammed, mailed] = await Promise.all([telegram(env, lead), mail(env, lead)]);
-    if (telegrammed !== "sent" || (mailed !== "sent" && mailed !== "not configured")) {
-      await env.LEADS.put(`delivery:${key}`, JSON.stringify({ telegrammed, mailed }));
+    const [telegrammed, mailed, replied] = await Promise.all([telegram(env, lead), mail(env, lead), autoReply(env, lead)]);
+    if (telegrammed !== "sent" || (mailed !== "sent" && mailed !== "not configured") || replied.startsWith("failed")) {
+      await env.LEADS.put(`delivery:${key}`, JSON.stringify({ telegrammed, mailed, replied }));
     }
   } catch (err) {
     console.error("lead delivery bookkeeping failed", err && err.message);

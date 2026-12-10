@@ -156,3 +156,30 @@ test("the inbox answers when a phone capitalizes the address", async () => {
     assert.equal(res.status, 401);
   }
 });
+
+test("the receptionist writes back once per address per day, only when switched on, in the approved words", async () => {
+  const { autoReplyText } = await import("../src/index.js");
+  const text = autoReplyText();
+  assert.match(text, /automated assistant/);
+  assert.match(text, /website redesigns start at \$1,500/);
+  assert.equal((text.match(/\$\d/g) || []).length, 1);
+  assert.doesNotMatch(text, /\u2014|rank|guarantee|sales/i);
+
+  const off = env({ RESEND_API_KEY: "k" });
+  sent = [];
+  await worker.fetch(lead(good), off);
+  assert.equal(sent.filter((s) => s.body.to && s.body.to[0] === good.email).length, 0);
+
+  const on = env({ RESEND_API_KEY: "k", AUTO_REPLY: "on", LEAD_TO: "consult@feedworkstudio.com" });
+  sent = [];
+  await worker.fetch(lead(good), on);
+  await worker.fetch(lead({ ...good, notes: "again" }, { "cf-connecting-ip": "203.0.113.8" }), on);
+  const replies = sent.filter((s) => s.body.to && s.body.to[0] === good.email);
+  assert.equal(replies.length, 1);
+  assert.equal(replies[0].body.reply_to, "consult@feedworkstudio.com");
+  assert.equal(replies[0].body.text, text);
+
+  sent = [];
+  await worker.fetch(lead({ company: "Phone Only Co", phone: "555-0100" }), on);
+  assert.equal(sent.filter((s) => s.body.subject && /We got your request/.test(s.body.subject)).length, 0);
+});
