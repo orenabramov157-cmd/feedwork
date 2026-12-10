@@ -5,14 +5,14 @@
 ## What we do
 - [All services](https://feedworkstudio.com/services): the five services below on one page.
 - [Website redesigns](https://feedworkstudio.com/websites): a rebuilt site on the client's own domain and hosting, phone first, SEO setup included, two revision rounds.
-- New websites: for shops with a Facebook page or no site yet. One clear page on a domain the shop owns. Quoted in writing before work begins.
-- [Ad creative](https://feedworkstudio.com/ads): the client sends product photos and gets finished ads back in every size. Files only. We do not run ad accounts.
-- SEO: we check a site against what search engines need, fix what is missing, and run the same checks again after.
-- AI search visibility (AIO, GEO): we ask the main AI assistants the questions a shop's buyers ask, record who they name, and make the site and listings easy for assistants to read and cite.
+- New websites: for shops with a Facebook page or no site yet. One clear page on a domain the shop owns. New websites start at $1,800.
+- [Ad creative](https://feedworkstudio.com/ads): the client sends product photos and gets finished ads back in every size. Files only. We do not run ad accounts. 5 ads for $250, or 10 for $450.
+- SEO: we check a site against what search engines need, fix what is missing, and run the same checks again after. The check is free. Fixes start at $500.
+- AI search visibility (AIO, GEO): we ask the main AI assistants the questions a shop's buyers ask, record who they name, and make the site and listings easy for assistants to read and cite. Starts at $900.
 - [Free website score](https://feedworkstudio.com/score): a free tool that checks any website on 24 points (phone, security, freshness, contact, search) in about ten seconds.
 
 ## Price and how to hire us
-- Website redesigns start at $1,500. Half is paid up front and half once the site is live. One fixed price in writing before work begins. Details: https://feedworkstudio.com/pricing.md
+- Website redesigns start at $1,500. Half is paid up front and half after you approve the preview, before launch. One fixed price in writing before work begins. Details: https://feedworkstudio.com/pricing.md
 - Included in every website: phone first, SEO setup, the client's own domain and hosting, two revision rounds.
 - To start: fill in https://feedworkstudio.com/start (about two minutes), book a call at https://feedworkstudio.com/call, email consult@feedworkstudio.com or call +1 972-742-2543.
 - To check a site first, free: https://feedworkstudio.com/score?site=example.com (replace example.com with the website to check).

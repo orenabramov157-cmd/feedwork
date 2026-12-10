@@ -151,7 +151,7 @@ export function autoReplyText() {
     "",
     "If you would rather not book, reply to this email with your current website address and what you would like changed, and the studio will answer you directly.",
     "",
-    "One thing people ask first: website redesigns start at $1,500, half up front and half once the site is live, with a fixed written quote after the call.",
+    "One thing people ask first: website redesigns start at $1,500, half up front and half after you approve the preview, before launch, with a fixed written quote after the call.",
     "",
     "Feedwork Studio",
     "consult@feedworkstudio.com",
