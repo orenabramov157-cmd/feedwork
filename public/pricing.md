@@ -31,6 +31,6 @@ Last updated: December 9, 2026
 ## How to start
 1. Send your current site and photos of your work: https://feedworkstudio.com/start
 2. Or book a call: https://feedworkstudio.com/call
-3. Or email consult@feedworkstudio.com, or call +1 972-742-2543.
+3. Or email consult@feedworkstudio.com, or call +1 424-738-9011.
 
 Scope, price and timeline are agreed in writing before work begins.

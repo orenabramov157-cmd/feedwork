@@ -61,7 +61,7 @@
       })
       .catch(function () {
         sending = false; go.disabled = false; go.textContent = buttonText;
-        say('Your request could not be sent. Your details are still here; please try again, email consult@feedworkstudio.com, or call +1 972-742-2543.', true);
+        say('Your request could not be sent. Your details are still here; please try again, email consult@feedworkstudio.com, or call +1 424-738-9011.', true);
       });
   });
   form.addEventListener('input', function (event) {
