@@ -71,7 +71,9 @@
     function field(text, name, type, auto, ph) { var l = el('label', '', text), i = document.createElement('input'); i.name = name; i.type = type; i.autocomplete = auto; i.placeholder = ph; i.maxLength = 160; i.required = true; l.appendChild(i); f.appendChild(l); return i; }
     var company = field('Business name', 'company', 'text', 'organization', 'Your business');
     var email = field('Email', 'email', 'email', 'email', 'you@' + site);
-    var hp = document.createElement('input'); hp.name = 'fax'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.className = 'ab-hp'; hp.setAttribute('aria-hidden', 'true'); f.appendChild(hp);
+    /* spam trap. It is read-only and has a name no browser autofill recognises, so a visitor's saved
+       details can never land in it; a bot that writes to every field still trips it. */
+    var hp = document.createElement('input'); hp.name = 'confirm_zz'; hp.type = 'text'; hp.readOnly = true; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.className = 'ab-hp'; hp.setAttribute('aria-hidden', 'true'); hp.setAttribute('data-1p-ignore', ''); hp.setAttribute('data-lpignore', 'true'); f.appendChild(hp);
     var b = el('button', 'ab-run', 'Run audit'); b.type = 'submit'; f.appendChild(b);
     var fine = el('p', 'ab-fine', 'Free. We may email you once about your score.'); fine.setAttribute('role', 'status'); f.appendChild(fine);
     run.appendChild(f); company.focus({ preventScroll: true });
