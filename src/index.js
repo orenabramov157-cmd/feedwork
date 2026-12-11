@@ -398,7 +398,10 @@ async function postScore(request, env) {
   if (ip) await env.LEADS.put(rateKey, String(current + 1), { expirationTtl: SCORE_RATE.windowSeconds });
   await env.LEADS.put(dayKey, String(used + 1), { expirationTtl: 2 * 86400 });
 
-  const fetched = await fetchHome(url);
+  /* A Worker cannot fetch its own domain, so our own homepage is read from the static assets:
+     the same file a visitor is served. */
+  const own = ORIGINS.some((o) => new URL(o).hostname === url.hostname) && env.ASSETS;
+  const fetched = await fetchHome(url, own ? (href, init) => env.ASSETS.fetch(new Request(href, { headers: init.headers })) : fetch);
   /* a page that loaded but cannot be judged (a bot check, an empty script-built frame) is
      never scored: a hand review beats a wrong score */
   const why = fetched.ok ? unreadable(fetched.html) : fetched.why;

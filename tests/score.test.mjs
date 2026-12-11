@@ -328,3 +328,15 @@ test("the score runs 24 checks, including the six visitor checks added December 
   /* plain http everywhere is the https check's job, not this one */
   assert.equal(checks(signals(`<img src="http://a.org/x.jpg">`, new URL("http://shop.example.org/")), 2026).find((c) => c.key === "mixed").ok, true);
 });
+
+test("POST /api/score reads our own homepage from the static assets, not over the network", async () => {
+  pages = {};
+  fetched = [];
+  const e = env({ ASSETS: { fetch: async (req) => new Response(NEW, { headers: { "content-type": "text/html" } }) } });
+  const res = await worker.fetch(score(ask({ url: "feedworkstudio.com", company: "Feedwork Studio", email: "pat@example.com" })), e);
+  const out = await res.json();
+  assert.equal(res.status, 200);
+  assert.equal(out.ok, true);
+  assert.equal(out.host, "feedworkstudio.com");
+  assert.equal(fetched.filter((u) => u.includes("feedworkstudio.com")).length, 0);
+});
