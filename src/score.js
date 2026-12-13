@@ -275,5 +275,7 @@ export function report(html, finalUrl, thisYear, frame = false) {
   const facts = { kb: Math.round(html.length / 1024), images: s.images, words: s.words, year: s.year || null };
   /* what the page needs to draw the phone: the address the visitor gave, normalized, and how to size it */
   const view = { url: finalUrl.href, frame: Boolean(frame), mobile: s.viewport, secure: s.https };
-  return { host: finalUrl.hostname, label, count: all.length, findings: top, good: good.slice(0, 3), passed: list.filter((c) => c.ok).length, total: list.length, categories, facts, view };
+  /* every gap, worst first, for the page that follows "Fix these for me" */
+  const gaps = all.map(({ title, why, cat }) => ({ title, why, cat }));
+  return { host: finalUrl.hostname, label, count: all.length, findings: top, gaps, good: good.slice(0, 3), passed: list.filter((c) => c.ok).length, total: list.length, categories, facts, view };
 }

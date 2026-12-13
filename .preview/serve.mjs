@@ -8,6 +8,7 @@ const PUB = new URL("../public/", import.meta.url).pathname;
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".json": "application/json", ".txt": "text/plain", ".woff2": "font/woff2" };
 const handler = async (req, res) => {
   const u = new URL(req.url, "http://x");
+  if ((u.pathname === "/api/score/idea" || u.pathname === "/api/lead") && req.method === "POST") { res.writeHead(200, { "content-type": "application/json" }); return res.end('{"ok":true}'); }
   if (u.pathname === "/api/score" && req.method === "POST") {
     let raw = ""; for await (const c of req) raw += c;
     const send = (code, o) => { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(o)); };
@@ -16,7 +17,7 @@ const handler = async (req, res) => {
       if (!url) return send(422, { ok: false, error: "Enter the address of your website, like yourbrand.com." });
       const f = await fetchHome(url), why = f.ok ? unreadable(f.html) : f.why;
       if (why) return send(422, { ok: false, error: `We could not open ${url.hostname} just now. If the address has a typo, fix it and try again.` });
-      return send(200, { ok: true, ...report(f.html, f.finalUrl, new Date().getUTCFullYear(), f.frame) });
+      return send(200, { ok: true, ref: new Date().toISOString() + ":00000000", ...report(f.html, f.finalUrl, new Date().getUTCFullYear(), f.frame) });
     } catch { return send(400, { ok: false, error: "Bad request." }); }
   }
   let p = normalize(u.pathname).replace(/^(\.\.[/\\])+/, ""); if (p.endsWith("/")) p += "index.html";

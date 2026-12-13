@@ -12,7 +12,7 @@
     file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/>',
     Phone: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
     Contact: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
-    Trust: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    Trust: '<path fill="currentColor" stroke="none" d="M4.10 2.85L5.19 5.50L8.05 5.72L5.86 7.57L6.54 10.36L4.10 8.85L1.66 10.36L2.34 7.57L0.15 5.72L3.01 5.50ZM12.00 2.85L13.09 5.50L15.95 5.72L13.76 7.57L14.44 10.36L12.00 8.85L9.56 10.36L10.24 7.57L8.05 5.72L10.91 5.50ZM19.90 2.85L20.99 5.50L23.85 5.72L21.66 7.57L22.34 10.36L19.90 8.85L17.46 10.36L18.14 7.57L15.95 5.72L18.81 5.50ZM8.05 13.25L9.14 15.90L12.00 16.12L9.81 17.97L10.49 20.76L8.05 19.25L5.61 20.76L6.29 17.97L4.10 16.12L6.96 15.90ZM15.95 13.25L17.04 15.90L19.90 16.12L17.71 17.97L18.39 20.76L15.95 19.25L13.51 20.76L14.19 17.97L12.00 16.12L14.86 15.90Z"/>',
     Speed: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
     Freshness: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
     Search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
@@ -34,7 +34,22 @@
   label.appendChild(input);
   var go = el('button', 'ab-go'); go.type = 'submit'; go.setAttribute('aria-label', 'Run the audit'); go.appendChild(svg('up'));
   prompt.appendChild(label); prompt.appendChild(go); box.appendChild(prompt);
-  var run = el('div', 'ab-r'); run.hidden = true; run.setAttribute('aria-live', 'polite'); box.appendChild(run);
+  var run = el('div', 'ab-r'); run.hidden = true; run.setAttribute('aria-live', 'polite');
+  /* the run sits in a wrapper whose height glides to the run's real height, so each new line eases
+     the page down instead of bumping it */
+  var grow = el('div', 'ab-grow'); grow.appendChild(run); box.appendChild(grow);
+  if ('ResizeObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    /* a soft spring, not a timed fade: speed never jumps, so lines that land one after another read as one glide */
+    var gh = 0, gv = 0, gt = 0, gl = 0, graf = 0;
+    var gstep = function (now) {
+      var dt = Math.min(0.034, (now - gl) / 1000 || 0.016); gl = now;
+      gv += ((gt - gh) * 70 - gv * 16.8) * dt; gh += gv * dt;
+      if (Math.abs(gt - gh) < 0.4 && Math.abs(gv) < 4) { gh = gt; gv = 0; graf = 0; grow.style.height = gt + 'px'; return; }
+      grow.style.height = gh + 'px'; graf = requestAnimationFrame(gstep);
+    };
+    grow.style.height = '0px';
+    new ResizeObserver(function () { gt = run.hidden ? 0 : run.offsetHeight; if (!graf && Math.abs(gt - gh) > 0.5) { gl = performance.now(); grow.style.height = gh + 'px'; graf = requestAnimationFrame(gstep); } }).observe(run);
+  }
   form.replaceWith(box);
 
   /* the placeholder types example addresses until the visitor starts */
@@ -121,7 +136,7 @@
     await W(700); shut(G2, 'Finished ' + d.total + ' checks', secs(t1));
     if (!demo) { busy(false); running = false; go.disabled = true; }
     await W(300);
-    var a = el('div', 'ab-ans'), h = el('h3'); h.appendChild(el('b', '', d.passed + ' of ' + d.total)); h.appendChild(document.createTextNode(' checks passed.')); a.appendChild(h);
+    var a = el('div', 'ab-ans'), h = el('h3'), miss = d.total - d.passed; h.appendChild(el('b', '', miss ? miss + (miss === 1 ? ' gap' : ' gaps') : d.passed + ' of ' + d.total)); h.appendChild(document.createTextNode(miss ? ' found in ' + d.total + ' checks.' : ' checks passed.')); a.appendChild(h);
     var all = el('div', 'ab-all'); all.setAttribute('role', 'img'); all.setAttribute('aria-label', d.passed + ' passed, ' + (d.total - d.passed) + ' missed');
     for (i = 0; i < order.length; i++) all.appendChild(el('i')); a.appendChild(all); run.appendChild(a);
     for (i = 0; i < order.length; i++) { all.children[i].className = order[i] ? 'y' : 'n'; await W(28); }
@@ -133,11 +148,18 @@
     see.addEventListener('click', function () { G2.g.classList.remove('shut'); G2.hd.setAttribute('aria-expanded', 'true'); G2.hd.focus(); });
     end.appendChild(see);
     if (demo) { var mine = el('button', '', 'Run it on my site'); mine.type = 'button'; mine.appendChild(svg('chev')); mine.addEventListener('click', function () { input.focus(); }); end.appendChild(mine); var tag = el('span', 'ab-tag', 'Example run'); end.appendChild(tag); }
-    else { var fix = el('a', '', 'Fix these for me'); fix.href = '/start'; fix.appendChild(svg('chev')); end.appendChild(fix); }
+    else if (top.length) { var fix = el('button', '', 'Fix these for me'); fix.type = 'button'; fix.appendChild(svg('chev')); fix.addEventListener('click', function () {
+      /* hand the audit to the next page, so nobody retypes their site, name or email */
+      try { sessionStorage.setItem('fwAudit', JSON.stringify({ ref: d.ref || '', host: d.host, passed: d.passed, total: d.total, findings: d.gaps || d.findings, categories: d.categories, company: last.company || '', email: last.email || '' })); } catch (e) {}
+      location.href = '/start?from=audit';
+    }); end.appendChild(fix); }
+    else { var call = el('a', '', 'Book a call'); call.href = '/call'; call.appendChild(svg('chev')); end.appendChild(call); }
     a.appendChild(end);
   }
 
+  var last = {};
   function start(body) {
+    last = body;
     stopDemo(); running = true; busy(true); run.replaceChildren();
     var call = fetch('/api/score', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (d) { return d; }, function () { return { ok: false }; }); }, function () { return { ok: false, error: 'Could not reach the checker. Check your connection and try again.' }; });
@@ -147,13 +169,13 @@
   /* The example. A made-up shop with made-up results, labelled as an example, so a visitor can
      watch a run before typing anything. It never calls the server. */
   function cat(name, list) { var checks = list.map(function (x) { return { name: x[0], ok: x[1] }; }); return { name: name, total: checks.length, passed: checks.filter(function (x) { return x.ok; }).length, checks: checks }; }
-  var SAMPLE = { ok: true, host: 'yourcabinetshop.com', total: 24, passed: 20, facts: { kb: 38, words: 412, images: 14 },
+  var SAMPLE = { ok: true, host: 'yourcabinetshop.com', total: 24, passed: 19, facts: { kb: 38, words: 412, images: 14 },
     categories: [
       cat('Phone', [['Built for phones', 1], ['Tap-to-call number', 0], ['Content that plays everywhere', 1]]),
       cat('Contact', [['Request form on the homepage', 0], ['Clear next step near the top', 1], ['Email or contact page', 1], ['Where you are or who you serve', 1]]),
       cat('Trust', [['Reviews on the homepage', 0], ['Picture when your link is shared', 1], ['Links to your social pages', 1], ['Privacy policy', 1], ['A finished page', 1]]),
       cat('Speed', [['Photos load only when needed', 1]]),
-      cat('Freshness', [['Modern build', 1], ['Modern layout', 1], ['Current footer year', 1], ['Modern image formats', 1]]),
+      cat('Freshness', [['Modern build', 1], ['Modern layout', 1], ['Current footer year', 1], ['Modern image formats', 0]]),
       cat('Search', [['Business details for Google', 1], ['Search-result title and description', 0], ['Main headline', 1], ['Image descriptions', 1], ['Skimmable page', 1]]),
       cat('Security', [['Secure connection (https)', 1], ['Everything loads securely', 1]])],
     findings: [
