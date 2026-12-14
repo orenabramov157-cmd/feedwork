@@ -79,7 +79,7 @@
 .ph-b{margin-top:auto;display:flex;gap:70px}.ph-b span{width:62px;height:62px;border-radius:50%;background:#e5484d}.ph-b .yes{background:#1f9d6b}
 .ph-in.ring .yes{animation:phring 1.1s ease-in-out infinite}@keyframes phring{0%,100%{box-shadow:0 0 0 0 rgba(31,157,107,.45)}60%{box-shadow:0 0 0 16px rgba(31,157,107,0)}}
 .ph-on{opacity:0;transform:translateY(14px)}.ph.on .ph-in{opacity:0;transform:translateY(-14px)}.ph.on .ph-on{opacity:1;transform:none}
-.ph-h{margin:26px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.ph-h{margin:26px 0 8px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
 .ph-w{margin:0;font-size:21px;font-weight:700;line-height:1.35;letter-spacing:-.015em;color:var(--ink);min-height:6.8em}
 .ph-c{margin:auto 0 0;font-size:14px;font-weight:600;color:var(--ink2);opacity:0;transition:opacity .5s}.ph.done .ph-c{opacity:1}
 .ph-x{margin:14px 0 0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
