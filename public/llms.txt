@@ -1,18 +1,19 @@
 # Feedwork Studio
 
-> Feedwork Studio builds websites with SEO built in, and makes ad creative, for businesses that make their own products: cabinet makers, knife makers, potters, sawmill builders and similar trades. Based in the US, works with makers nationwide.
+> Feedwork Studio builds websites, makes ad creative, runs an automated phone receptionist and does AI search work, for businesses that make their own products: cabinet makers, knife makers, potters, sawmill builders and similar trades. Based in Los Angeles, works with makers across the US.
 
 ## What we do
-- [All services](https://feedworkstudio.com/services): the five services below on one page.
-- [Website redesigns](https://feedworkstudio.com/websites): a rebuilt site on the client's own domain and hosting, phone first, SEO setup included, two revision rounds.
-- New websites: for shops with a Facebook page or no site yet. One clear page on a domain the shop owns. New websites start at $1,800.
+- [All services](https://feedworkstudio.com/services): the four services below on one page, with prices.
+- [Websites](https://feedworkstudio.com/websites): a rebuilt site on the client's own domain and hosting, phone first, search setup included, two revision rounds. Redesigns start at $1,500. New websites for shops with no site yet start at $1,800.
 - [Ad creative](https://feedworkstudio.com/ads): the client sends product photos and gets finished ads back in every size. Files only. We do not run ad accounts. 5 ads for $250, or 10 for $450.
-- SEO: we check a site against what search engines need, fix what is missing, and run the same checks again after. The check is free. Fixes start at $500.
-- AI search visibility (AIO, GEO): we ask the main AI assistants the questions a shop's buyers ask, record who they name, and make the site and listings easy for assistants to read and cite. Starts at $900.
+- [Receptionist](https://feedworkstudio.com/receptionist): an automated phone receptionist that answers every call in the shop's name, day and night, says it is automated, rings the owner first when a job is urgent, and books visits. $449 every 4 weeks, 500 minutes included, extra minutes 35 cents each, no setup fee, no contract. Demo line: +1 424-738-9011.
+- [AI search](https://feedworkstudio.com/ai-search): we ask the main AI assistants the questions a shop's buyers ask, record who they name, and make the site and listings easy for assistants to read and cite. Starts at $900. No promise that an assistant will name a business.
+- Search fixes: we check a site against what search engines need, fix what is missing, and run the same checks again after. The check is free. Fixes start at $500.
 - [Free website score](https://feedworkstudio.com/score): a free tool that checks any website on 24 points (phone, security, freshness, contact, search) in about ten seconds.
 
 ## Price and how to hire us
 - Website redesigns start at $1,500. Half is paid up front and half after you approve the preview, before launch. One fixed price in writing before work begins. Details: https://feedworkstudio.com/pricing.md
+- Receptionist: $449 every 4 weeks, no contract, cancel anytime. AI search starts at $900. Ad creative is 5 ads for $250 or 10 for $450.
 - Included in every website: phone first, SEO setup, the client's own domain and hosting, two revision rounds.
 - To start: fill in https://feedworkstudio.com/start (about two minutes), book a call at https://feedworkstudio.com/call, email consult@feedworkstudio.com or call +1 424-738-9011.
 - To check a site first, free: https://feedworkstudio.com/score?site=example.com (replace example.com with the website to check).
@@ -23,6 +24,7 @@
 - An owner with no time to write copy or load photos. We write it, the owner approves.
 
 ## Research
+- [We opened over a million small business websites](https://feedworkstudio.com/research/small-business-websites): 1,031,817 US small business websites opened, 952,508 homepages read, 24 checks on each, December 8 to 11, 2026. 98% had at least one gap, 59% had no privacy policy link, 49% had no tap-to-call number, 45% had no request form on the homepage, and 17,692 passed all 24.
 - [We checked 10,535 maker websites](https://feedworkstudio.com/research/maker-websites): results of 24 homepage checks on 10,535 US maker websites, 252,840 checks in all, December 8, 2026. 97% had at least one gap, 60% had no privacy policy link, 44% had no tap-to-call number, 42% had no request form on the homepage, and 291 passed every check.
 - [Why your website is not getting leads](https://feedworkstudio.com/guides/website-not-getting-leads): the five most common reasons a maker website gets visits but no calls, each with a number from the 10,535-site check and a one-minute way to test your own site.
 - [How to sell custom knives](https://feedworkstudio.com/guides/how-to-sell-custom-knives): seven places US makers sell handmade knives (own website, Instagram and Facebook, Etsy, eBay, BladeForums, dealers, shows), what each costs and its rules, with every fee linked to its source and checked December 1, 2026.
@@ -46,25 +48,25 @@
 - [Feedwork vs hiring a web agency for a small shop](https://feedworkstudio.com/compare/feedwork-vs-web-agency): a web agency ($5,000 to $15,000 and up, per WP Engine's 2026 guide) against a Feedwork rebuild (one page, one fixed price), with when an agency is the right call.
 
 ## By trade
-Each page reports what we found scanning about 55 real websites in that trade on December 1, 2026, in our first study of 986 sites.
-- [Websites for BBQ pit builders](https://feedworkstudio.com/for/bbq-pit-builders): 53 sites checked · average 11.0 of 13
-- [Websites for Butcher block makers](https://feedworkstudio.com/for/butcher-block-makers): 54 sites checked · average 11.0 of 13
-- [Websites for Cabinet door makers](https://feedworkstudio.com/for/cabinet-door-makers): 54 sites checked · average 10.8 of 13
-- [Websites for Cabinet makers](https://feedworkstudio.com/for/cabinet-makers): 58 sites checked · average 10.9 of 13
-- [Websites for Fire pit builders](https://feedworkstudio.com/for/fire-pit-builders): 56 sites checked · average 11.2 of 13
-- [Websites for Greenhouse makers](https://feedworkstudio.com/for/greenhouse-makers): 56 sites checked · average 10.3 of 13
-- [Websites for Hunting blind makers](https://feedworkstudio.com/for/hunting-blind-makers): 56 sites checked · average 11.1 of 13
-- [Websites for Ornamental ironwork shops](https://feedworkstudio.com/for/ironwork-shops): 52 sites checked · average 10.2 of 13
-- [Websites for Knife makers](https://feedworkstudio.com/for/knife-makers): 54 sites checked · average 10.9 of 13
-- [Websites for Log furniture makers](https://feedworkstudio.com/for/log-furniture-makers): 55 sites checked · average 10.5 of 13
-- [Websites for Millwork shops](https://feedworkstudio.com/for/millwork-shops): 53 sites checked · average 10.4 of 13
-- [Websites for Outdoor kitchen builders](https://feedworkstudio.com/for/outdoor-kitchen-builders): 59 sites checked · average 11.4 of 13
-- [Websites for Pottery makers](https://feedworkstudio.com/for/pottery-makers): 51 sites checked · average 10.1 of 13
-- [Websites for Sauna makers](https://feedworkstudio.com/for/sauna-makers): 60 sites checked · average 10.9 of 13
-- [Websites for Sawmill makers](https://feedworkstudio.com/for/sawmill-makers): 55 sites checked · average 10.4 of 13
-- [Websites for Smoker makers](https://feedworkstudio.com/for/smoker-makers): 53 sites checked · average 10.7 of 13
-- [Websites for Trailer makers](https://feedworkstudio.com/for/trailer-makers): 51 sites checked · average 11.0 of 13
-- [Websites for Wood stove makers](https://feedworkstudio.com/for/wood-stove-makers): 56 sites checked · average 11.0 of 13
+Each page reports what we found checking real websites in that trade, on 24 checks.
+- [Websites for BBQ pit builders](https://feedworkstudio.com/for/bbq-pit-builders): 88 sites checked · average 19.4 of 24
+- [Websites for Butcher block makers](https://feedworkstudio.com/for/butcher-block-makers): 92 sites checked · average 20.0 of 24
+- [Websites for Cabinet door makers](https://feedworkstudio.com/for/cabinet-door-makers): 92 sites checked · average 18.7 of 24
+- [Websites for Cabinet makers](https://feedworkstudio.com/for/cabinet-makers): 95 sites checked · average 19.5 of 24
+- [Websites for Fire pit builders](https://feedworkstudio.com/for/fire-pit-builders): 93 sites checked · average 20.9 of 24
+- [Websites for Greenhouse makers](https://feedworkstudio.com/for/greenhouse-makers): 92 sites checked · average 19.9 of 24
+- [Websites for Hunting blind makers](https://feedworkstudio.com/for/hunting-blind-makers): 94 sites checked · average 19.1 of 24
+- [Websites for Knife makers](https://feedworkstudio.com/for/knife-makers): 93 sites checked · average 19.1 of 24
+- [Websites for Log furniture makers](https://feedworkstudio.com/for/log-furniture-makers): 92 sites checked · average 18.9 of 24
+- [Websites for Millwork shops](https://feedworkstudio.com/for/millwork-shops): 91 sites checked · average 18.5 of 24
+- [Websites for Ornamental ironwork shops](https://feedworkstudio.com/for/ironwork-shops): 93 sites checked · average 18.0 of 24
+- [Websites for Outdoor kitchen builders](https://feedworkstudio.com/for/outdoor-kitchen-builders): 96 sites checked · average 20.5 of 24
+- [Websites for Pottery makers](https://feedworkstudio.com/for/pottery-makers): 86 sites checked · average 18.4 of 24
+- [Websites for Sauna makers](https://feedworkstudio.com/for/sauna-makers): 94 sites checked · average 19.8 of 24
+- [Websites for Sawmill makers](https://feedworkstudio.com/for/sawmill-makers): 88 sites checked · average 18.2 of 24
+- [Websites for Smoker makers](https://feedworkstudio.com/for/smoker-makers): 91 sites checked · average 19.0 of 24
+- [Websites for Trailer makers](https://feedworkstudio.com/for/trailer-makers): 87 sites checked · average 19.6 of 24
+- [Websites for Wood stove makers](https://feedworkstudio.com/for/wood-stove-makers): 93 sites checked · average 19.9 of 24
 
 ## Client work
 - [Pinnacle Corn Stoves website rebuild](https://feedworkstudio.com/work/pinnacle-corn-stoves): before and after of the site we rebuilt for Pinnacle Corn Stoves, a corn and pellet stove maker in Lamar, South Carolina. Same domain, 18 pages, built for phones. Live at pinnaclecornstoves.com.

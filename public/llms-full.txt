@@ -1,51 +1,80 @@
 # Feedwork Studio: full text of the main pages
 
-Feedwork Studio builds websites with SEO built in, and makes ad creative, for US businesses that make their own products. Start at https://feedworkstudio.com/start, email consult@feedworkstudio.com or call +1 424-738-9011.
+Feedwork Studio builds websites, makes ad creative, runs an automated phone receptionist and does AI search work, for US businesses that make their own products. Start at https://feedworkstudio.com/start, email consult@feedworkstudio.com or call +1 424-738-9011.
 
-Generated December 3, 2026 from the live pages. Short index: https://feedworkstudio.com/llms.txt
+Pricing, services, About and the small business study updated December 14, 2026 from the live pages. Other sections generated December 3, 2026. Short index: https://feedworkstudio.com/llms.txt
 
 ## Pricing: Feedwork Studio
 
-Last updated: December 9, 2026
+Last updated: December 14, 2026
 
-### Website rebuilds
-- Price: website redesigns start at $1,500. Half is paid up front and half after you approve the preview, before launch.
-- You get one fixed price in writing before work begins.
-- Included: built for phones first, SEO setup, your own domain, hosting you own and pay for directly, two revision rounds.
-- Platform: We build custom sites, not WordPress. If your site is on WordPress now, we rebuild it from what you have.
-- Who it is for: US businesses that make their own products. Cabinet makers, knife makers, ironwork shops, smoker builders, sawmill makers and similar trades.
+Four services. Scope, price and timeline are agreed in writing before work begins.
+
+### Websites
+- Redesigns start at $1,500. New websites for shops with no site yet start at $1,800.
+- Half is paid up front and half after you approve the preview, before launch.
+- Included: built for phones first, search setup, your own domain, hosting you own and pay for directly, two revision rounds.
+- Platform: we build custom sites, not WordPress. If your site is on WordPress now, we rebuild it from what you have.
+- Details: https://feedworkstudio.com/websites
 
 ### Ad creative
-- You send product photos. You get finished ads back in every size, as files.
+- You send product photos. You get finished ads back in every size, as files. We do not run ad accounts.
 - Price: 5 finished ads for $250, or 10 for $450.
+- Details: https://feedworkstudio.com/ads
 
-### New websites
-- For shops with a Facebook page or no site yet. One clear page on a domain the shop owns.
-- Price: new websites start at $1,800.
+### Receptionist
+- An automated phone receptionist. It answers every call in your shop's name, day and night, says it is automated, rings you first when a job is urgent, and books visits.
+- Price: $449 every 4 weeks. 500 minutes of calls included. Extra minutes are 35 cents each.
+- No setup fee. No contract. Cancel anytime with one message.
+- Hear it: call +1 424-738-9011. Details: https://feedworkstudio.com/receptionist
 
-### SEO
-- We check a site against what search engines need, fix what is missing, and run the same checks again after.
-- Price: the check is free. Fixing everything it finds starts at $500.
-
-### AI search visibility
-- We ask the main AI assistants the questions a shop's buyers ask, record who they name, and make the site and listings easy for assistants to read and cite.
+### AI search
+- We ask the main AI assistants the questions your buyers ask, record who they name, and make your site and listings easy for assistants to read and cite.
 - Price: starts at $900.
+- No one can promise that an assistant will name a business.
+- Details: https://feedworkstudio.com/ai-search
+
+### Search fixes
+- The check is free. Fixing what it finds starts at $500.
 
 ### Free website score
 - Price: free.
 - 24 checks on any website in about ten seconds: https://feedworkstudio.com/score
 
+### Who it is for
+US businesses that make their own products. Cabinet makers, knife makers, ironwork shops, smoker builders, sawmill makers and similar trades.
+
 ### How to start
-1. Send your current site and photos of your work: https://feedworkstudio.com/start
+1. Tell us what you need: https://feedworkstudio.com/start
 2. Or book a call: https://feedworkstudio.com/call
 3. Or email consult@feedworkstudio.com, or call +1 424-738-9011.
 
-Scope, price and timeline are agreed in writing before work begins.
+# Services: four of them, every price in writing first.
 
+- Websites: your current site rebuilt on your own domain, or a first site if you have none. Redesigns from $1,500, new sites from $1,800. https://feedworkstudio.com/websites
+- Ad creative: you send product photos and get finished ads back as files. 5 ads for $250, 10 for $450. We do not run ad accounts. https://feedworkstudio.com/ads
+- Receptionist: an automated receptionist that answers every call in your shop's name, day and night. $449 every 4 weeks, no contract. https://feedworkstudio.com/receptionist
+- AI search: we ask the main AI assistants the questions your buyers ask, record who they name, and make your site and listings easy for them to read and cite. From $900. https://feedworkstudio.com/ai-search
+- Search fixes: the check is free and fixes start at $500. https://feedworkstudio.com/score
 
----
+# Receptionist: your sign says 24 hours. Who picks up at 2 a.m.?
 
-Source: https://feedworkstudio.com/websites
+An automated phone receptionist for shops that say they are open at all hours. It is automated and it says so on every call, and it tells the caller the call may be recorded.
+
+- It answers any hour, in the shop's name.
+- It takes the caller's name, address and what is happening.
+- If a job is urgent it rings the owner first, and the caller stays on the line.
+- It books visits and sends the shop a summary after each call.
+- Price: $449 every 4 weeks. 500 minutes of calls included, about 100 calls. Extra minutes are 35 cents each.
+- No setup fee. No contract. Cancel anytime with one message.
+- Our own line is answered by the same receptionist. Call +1 424-738-9011 to hear it.
+
+# AI search: when buyers ask AI who to hire, where does your shop land?
+
+- We ask the main AI assistants the questions your buyers ask and record who they name.
+- We make your site and listings easy for assistants to read and cite.
+- Price: starts at $900.
+- No one can promise that an assistant will name a business, and we do not.
 
 # A site from 2004. and the page it becomes.
 
@@ -182,48 +211,45 @@ Source: https://feedworkstudio.com/about
 
 # A small studio for people who make things.
 
-Feedwork Studio builds websites and makes ad creative for businesses that make their own products. Cabinet shops, knife makers, potters, sawmill builders and trades like them.
+Websites, ads, a receptionist that answers your phone, and AI search. For cabinet shops, knife makers, potters, stove builders and trades like them.
 
-In one paragraph
-Good makers are often hard to find online. The work is excellent and the website does not show it. We rebuild the site so the work is easy to see and the shop is easy to reach, and we turn product photos into finished ads. That is the whole job.
+Good makers are often hard to find. The work is excellent and nothing online shows it. We fix the four places a buyer looks: your site, your ads, your phone and AI answers.
 
-## What we do.
-
-Websites A rebuilt site on your own domain and hosting, made for phones first, with search setup included. See a before and after .
-
-Ad creative You send product photos. You get finished ads back in the sizes you need. Files only. See samples .
-
-A free score A tool that checks any website on 24 points in about ten seconds. Try it .
+Websites from $1,500. Five ads for $250. Receptionist, $449 every 4 weeks. AI search from $900. See all prices.
 
 ## How we work.
 
-The same rules on every job.
+Scope, price and timeline in writing first.
 
-✓ Scope, price and timeline in writing first You see all three before any work starts.
+### Always
 
-✓ You own it We build on your domain, on hosting you own and pay for directly.
+You own it. We build on your domain, on hosting you own and pay for directly.
 
-✓ Two revision rounds included On every website build.
+Two revision rounds on every website.
 
-✓ Samples are labelled as samples The brands shown on this site are sample brands we made to show the work. We say so wherever they appear.
+Samples are labelled as samples, and the receptionist says it is automated on every call.
 
-✕ No promises about rankings or sales Nobody controls those. We will not pretend to.
+### Never
 
-✕ No access to your ad account We deliver files. You or whoever runs your ads uploads them.
+No promises about rankings or sales. Nobody controls those.
+
+No promise that an AI assistant will name your shop.
+
+No access to your ad account. We deliver files. You or whoever runs your ads uploads them.
 
 ## How we get our numbers.
 
-We publish research on maker websites. On December 8, 2026 we read the public homepages of 10,535 websites belonging to US businesses that make their own products, and ran each through 24 automated checks: 252,840 checks in all.
+In December 2026 we opened 1,031,817 US small business websites. We could read the public homepage of 952,508 of them, and ran each through 24 automated checks.
 
-We say what the numbers are and what they are not. They are a sample, they cover homepages only, and no business is named. When we use someone else's figure, we link to their page and say who was asked.
+We say what the numbers are and what they are not. They cover homepages only, and no business is named. When we use someone else's figure, we link to their page and say who was asked.
 
-Read the research or see all guides .
+Read the research or see all guides.
 
 ## The facts.
 
 Name Feedwork Studio
 
-What we do Websites, search setup and ad creative
+What we do Websites, ad creative, an automated receptionist and AI search
 
 Who for Businesses that make their own products
 
@@ -232,10 +258,6 @@ Where Los Angeles, working with makers across the United States
 Email consult@feedworkstudio.com
 
 Phone +1 424-738-9011
-
----
-
-Source: https://feedworkstudio.com/compare/wix-alternative
 
 # Wix alternative for shops that make things.
 
@@ -666,6 +688,169 @@ See how your own site scores. 24 checks · free · ten seconds
 Source: https://feedworkstudio.com/research/maker-websites
 
 Feedwork research · December 2026
+
+# We opened over a million small business websites.
+
+98% of the ones we could read have a gap a customer can hit. Every homepage ran through the same 24 checks as our free score.
+
+1,031,817
+
+952,508 homepages we could read, out of 1,031,817 that opened.
+
+22,860,192 checks run. 24 on every homepage.
+
+1 in 54 passed everything. 17,692 sites.
+
+## The short version.
+
+Almost every small business website we read has something a customer can trip over. 98% missed at least one check, 81% missed three or more, and 55% missed five or more. The average site passes 18.6 of 24.
+
+The big problems are not broken pages. They sit right next to the sale. 49% have no phone number you can tap. 45% have no way to send a request. 59% have no privacy policy link.
+
+## The most common gaps, in order.
+
+Share of the 952,508 homepages that failed each check. The top ten of 24.
+
+59%
+
+### Had no privacy policy link on the homepage
+
+A visitor about to send their details looks for one. Without it, a careful customer can hesitate.
+561,284 of 952,508
+
+49%
+
+### Had no phone number you can tap to call
+
+On a phone, a number that is plain text takes extra steps, and some people give up before they call.
+464,531 of 952,508
+
+47%
+
+### Showed no picture when the link is shared
+
+When someone texts or posts the link, it shows up as a bare address that gets fewer taps.
+450,601 of 952,508
+
+45%
+
+### Had no way to send a request from the homepage
+
+A visitor who is ready to ask after hours has no simple way to reach the business.
+430,014 of 952,508
+
+41%
+
+### Had no links to their social pages
+
+Many customers check recent posts to see that a business is active.
+386,507 of 952,508
+
+40%
+
+### Were missing a search title or description
+
+Search engines write their own text instead, and it may not sell what the business does.
+381,654 of 952,508
+
+36%
+
+### Did not say where they are or who they serve
+
+Customers want to know if a business is near them or serves their area.
+346,959 of 952,508
+
+31%
+
+### Gave Google no business details
+
+Search results may leave out hours, service area and what the business offers.
+294,249 of 952,508
+
+31%
+
+### Had photos search engines cannot read
+
+To a search engine those photos are blank, so the work on the page cannot be found by it.
+291,816 of 952,508
+
+23%
+
+### Had no clear headline saying what the business does
+
+Visitors and search engines take longer to understand what the business does.
+222,296 of 952,508
+
+## How the scores spread out.
+
+Number of sites at each score, from 5 to 24 checks passed.
+
+- 5 checks passed: 27 sites
+- 6 checks passed: 236 sites
+- 7 checks passed: 1,174 sites
+- 8 checks passed: 3,029 sites
+- 9 checks passed: 4,364 sites
+- 10 checks passed: 7,033 sites
+- 11 checks passed: 11,819 sites
+- 12 checks passed: 17,963 sites
+- 13 checks passed: 27,948 sites
+- 14 checks passed: 33,214 sites
+- 15 checks passed: 48,424 sites
+- 16 checks passed: 68,390 sites
+- 17 checks passed: 85,403 sites
+- 18 checks passed: 100,468 sites
+- 19 checks passed: 115,375 sites
+- 20 checks passed: 121,429 sites
+- 21 checks passed: 122,373 sites
+- 22 checks passed: 103,436 sites
+- 23 checks passed: 62,711 sites
+- 24 checks passed: 17,692 sites
+
+8% of sites passed 23 or 24 checks. 23% passed 16 or fewer. The last bar is the 17,692 sites that passed everything.
+
+## All 24 checks, one table.
+
+How many of the 952,508 homepages passed each one, hardest first.
+
+- Check | Area | Passed | Share
+- Privacy policy | Trust | 391,224 | 41%
+- Tap-to-call number | Phone | 487,977 | 51%
+- Picture when your link is shared | Trust | 501,907 | 53%
+- Request form on the homepage | Contact | 522,494 | 55%
+- Links to your social pages | Trust | 566,001 | 59%
+- Search-result title and description | Search | 570,854 | 60%
+- Where you are or who you serve | Contact | 605,549 | 64%
+- Business details for Google | Search | 658,259 | 69%
+- Image descriptions | Search | 660,692 | 69%
+- Main headline | Search | 730,212 | 77%
+- Photos load only when needed | Speed | 742,018 | 78%
+- Current footer year | Freshness | 757,879 | 80%
+- Reviews on the homepage | Trust | 758,537 | 80%
+- Email or contact page | Contact | 785,847 | 83%
+- Clear next step near the top | Contact | 847,711 | 89%
+- Skimmable page | Search | 860,628 | 90%
+- Modern image formats | Freshness | 867,888 | 91%
+- Modern build | Freshness | 884,268 | 93%
+- Built for phones | Phone | 892,289 | 94%
+- Secure connection (https) | Security | 909,632 | 95%
+- Everything loads securely | Security | 913,886 | 96%
+- Modern layout | Freshness | 924,115 | 97%
+- A finished page | Trust | 943,726 | 99%
+- Content that plays everywhere | Phone | 947,865 | 99.5%
+
+## How we got these numbers.
+
+We built a list of 1,583,194 websites of independent US businesses. Most came from Overture Maps Places, an open map data set. The rest came from OpenStreetMap and our own lists of businesses that make their own products. We left out chains: anything tagged with a brand, and any website used by three or more locations. We also left out government offices, schools, places of worship, and social or listing pages.
+
+Between December 8 and 11, 2026 we tried the public homepage of each one. 1,031,817 opened. 79,309 of those were blank pages and are left out. That leaves 952,508 real homepages, and those are the ones counted here. The other 551,377 blocked automated visits, asked bots to stay away, or did not load.
+
+Each homepage ran through the same 24 automated checks as our free score: phone, contact, trust, speed, freshness, search and security. We read one page per site and followed each site's rules for automated visitors.
+
+This is a large sample, not every small business in the country. It covers businesses that are on a map with a website listed. A homepage check is not a full review, and a site can pass every check and still be hard to buy from. No business is named here.
+
+Business listings from Overture Maps Foundation and © OpenStreetMap contributors, used under their open licenses. Makers are also covered on their own: 10,535 maker websites.
+
+See how your own site scores. 24 checks · free · ten seconds
 
 # We checked 10,535 maker websites. 97% have a gap a buyer can hit.
 

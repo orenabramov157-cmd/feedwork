@@ -1,36 +1,44 @@
 # Pricing: Feedwork Studio
 
-Last updated: December 9, 2026
+Last updated: December 14, 2026
 
-## Website rebuilds
-- Price: website redesigns start at $1,500. Half is paid up front and half after you approve the preview, before launch.
-- You get one fixed price in writing before work begins.
-- Included: built for phones first, SEO setup, your own domain, hosting you own and pay for directly, two revision rounds.
-- Who it is for: US businesses that make their own products. Cabinet makers, knife makers, ironwork shops, smoker builders, sawmill makers and similar trades.
+Four services. Scope, price and timeline are agreed in writing before work begins.
+
+## Websites
+- Redesigns start at $1,500. New websites for shops with no site yet start at $1,800.
+- Half is paid up front and half after you approve the preview, before launch.
+- Included: built for phones first, search setup, your own domain, hosting you own and pay for directly, two revision rounds.
+- Platform: we build custom sites, not WordPress. If your site is on WordPress now, we rebuild it from what you have.
+- Details: https://feedworkstudio.com/websites
 
 ## Ad creative
-- You send product photos. You get finished ads back in every size, as files.
+- You send product photos. You get finished ads back in every size, as files. We do not run ad accounts.
 - Price: 5 finished ads for $250, or 10 for $450.
+- Details: https://feedworkstudio.com/ads
 
-## New websites
-- For shops with a Facebook page or no site yet. One clear page on a domain the shop owns.
-- Price: new websites start at $1,800.
+## Receptionist
+- An automated phone receptionist. It answers every call in your shop's name, day and night, says it is automated, rings you first when a job is urgent, and books visits.
+- Price: $449 every 4 weeks. 500 minutes of calls included. Extra minutes are 35 cents each.
+- No setup fee. No contract. Cancel anytime with one message.
+- Hear it: call +1 424-738-9011. Details: https://feedworkstudio.com/receptionist
 
-## SEO
-- We check a site against what search engines need, fix what is missing, and run the same checks again after.
-- Price: the check is free. Fixing everything it finds starts at $500.
-
-## AI search visibility
-- We ask the main AI assistants the questions a shop's buyers ask, record who they name, and make the site and listings easy for assistants to read and cite.
+## AI search
+- We ask the main AI assistants the questions your buyers ask, record who they name, and make your site and listings easy for assistants to read and cite.
 - Price: starts at $900.
+- No one can promise that an assistant will name a business.
+- Details: https://feedworkstudio.com/ai-search
+
+## Search fixes
+- The check is free. Fixing what it finds starts at $500.
 
 ## Free website score
 - Price: free.
 - 24 checks on any website in about ten seconds: https://feedworkstudio.com/score
 
+## Who it is for
+US businesses that make their own products. Cabinet makers, knife makers, ironwork shops, smoker builders, sawmill makers and similar trades.
+
 ## How to start
-1. Send your current site and photos of your work: https://feedworkstudio.com/start
+1. Tell us what you need: https://feedworkstudio.com/start
 2. Or book a call: https://feedworkstudio.com/call
 3. Or email consult@feedworkstudio.com, or call +1 424-738-9011.
-
-Scope, price and timeline are agreed in writing before work begins.
