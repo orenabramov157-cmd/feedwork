@@ -256,3 +256,28 @@ test("a call on a shop's line is emailed to that shop, counted, and never sent t
   assert.equal((await worker.fetch(post(mk("s5", 1)), e)).status, 502);
   telegramOk = true;
 });
+
+test("when a shop's phone rings: blocked numbers are declined, a returning caller gets their note, and nothing is kept unless the shop asked", async () => {
+  const { createHmac } = await import("node:crypto");
+  const sign = (path, b, ts = Date.now()) => new Request(`https://feedworkstudio.com${path}`, { method: "POST", body: b, headers: { "x-retell-signature": `v=${ts},d=${createHmac("sha256", "k").update(b + ts).digest("hex")}` } });
+  const ring = (from, agent = "agent_shop2") => JSON.stringify({ event: "call_inbound", call_inbound: { agent_id: agent, from_number: from, to_number: "+15550199" } });
+  const ended = (id, from, agent) => JSON.stringify({ event: "call_analyzed", call: { call_id: id, agent_id: agent, from_number: from, start_timestamp: Date.UTC(2026, 11, 16, 9), duration_ms: 120000, call_analysis: { custom_analysis_data: { caller_name: "Pat Sample", need: "no heat upstairs", address: "12 Sample Street" } } } });
+  const e = env({ RETELL_KEY: "k", RESEND_API_KEY: "r" });
+  e.LEADS.m.set("agent:agent_shop2", JSON.stringify({ business: "Sample Heating", to: ["office@example.test"], memory: true, blocked: ["+15550666"], start: "2026-12-15" }));
+  e.LEADS.m.set("agent:agent_shop3", JSON.stringify({ business: "Sample Bakery", to: ["shop@example.test"], start: "2026-12-15" }));
+  sent = []; telegramOk = true;
+  assert.equal((await worker.fetch(new Request("https://feedworkstudio.com/api/call-start", { method: "POST", body: ring("+15550100") }), e)).status, 401);
+  const first = await (await worker.fetch(sign("/api/call-start", ring("+15550100")), e)).json();
+  assert.equal(first.call_inbound.dynamic_variables.caller_note, "");
+  assert.equal((await (await worker.fetch(sign("/api/call-start", ring("+15550666")), e)).json()).call_inbound.reject, true);
+  await worker.fetch(sign("/api/call", ended("m1", "+15550100", "agent_shop2")), e);
+  await worker.fetch(sign("/api/call", ended("m2", "+15550100", "agent_shop3")), e);
+  const again = (await (await worker.fetch(sign("/api/call-start", ring("+1 (555) 0100")), e)).json()).call_inbound.dynamic_variables.caller_note;
+  for (const part of ["Pat Sample", "no heat upstairs", "12 Sample Street", "December 16"]) assert.ok(again.includes(part), part);
+  // the bakery did not ask for memory, so its caller is new every time, and no note was stored for it
+  assert.equal((await (await worker.fetch(sign("/api/call-start", ring("+15550100", "agent_shop3")), e)).json()).call_inbound.dynamic_variables.caller_note, "");
+  assert.equal([...e.LEADS.m.keys()].filter((k) => k.startsWith("caller:")).length, 1);
+  assert.ok(![...e.LEADS.m.keys()].some((k) => k.includes("5550100")));
+  // a line the site does not know is answered with nothing, never an error
+  assert.equal((await (await worker.fetch(sign("/api/call-start", ring("+15550100", "agent_unknown")), e)).json()).call_inbound.dynamic_variables.caller_note, "");
+});

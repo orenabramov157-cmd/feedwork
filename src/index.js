@@ -681,7 +681,7 @@ async function usage(env, shop, n) {
 export function shopCallMail(shop, call) {
   const a = call.call_analysis || {};
   const x = a.custom_analysis_data || {};
-  const secs = Math.max(0, Math.round(((call.end_timestamp || 0) - (call.start_timestamp || 0)) / 1000));
+  const secs = Math.max(0, Math.round((Number(call.duration_ms) || ((call.end_timestamp || 0) - (call.start_timestamp || 0))) / 1000));
   const mins = Math.max(1, Math.round(secs / 60));
   const who = line(x.caller_name || "", 80) || line(call.from_number || "", 20) || "a caller";
   const need = line(x.need || "", 300);
@@ -705,6 +705,7 @@ export function shopCallMail(shop, call) {
     subject: `${yes(x.urgent) ? "URGENT: " : ""}${yes(x.booked) ? "Booked" : "Call"}: ${who}${need ? `, ${line(need, 60)}` : ""}`,
     text: rows.filter((r) => r !== "").join("\n").replace(/\n{3,}/g, "\n\n"),
     secs, booked: yes(x.booked), urgent: yes(x.urgent),
+    note: [x.caller_name ? `Name: ${line(x.caller_name, 80)}.` : "", need ? `Last call, ${new Date(call.start_timestamp || Date.now()).toLocaleDateString("en-US", { timeZone: shop.tz, month: "long", day: "numeric" })}: ${need}.` : "", yes(x.booked) && x.booked_time ? `Booked then: ${line(x.booked_time, 120)}.` : "", x.address ? `Address on file: ${line(x.address, 200)}.` : ""].filter(Boolean).join(" "),
   };
 }
 
@@ -735,6 +736,8 @@ async function shopCall(env, shop, call, seen) {
   await env.LEADS.put(seen, new Date().toISOString(), { expirationTtl: 30 * 86400 });
   const n = periodOf(shop, call.start_timestamp || Date.now());
   await env.LEADS.put(`use:${shop.id}:${n}:${String(call.call_id).slice(0, 80)}`, "1", { expirationTtl: 120 * 86400, metadata: { s: m.secs, b: m.booked ? 1 : 0, u: m.urgent ? 1 : 0 } });
+  // Only for a shop that asked for it: a short note so the same number is not asked everything twice. Gone after 90 days.
+  if (shop.memory && m.note && call.from_number) await env.LEADS.put(await callerKey(shop.id, call.from_number), m.note.slice(0, 600), { expirationTtl: 90 * 86400 });
   const u = await usage(env, shop, n);
   // Oren sees that a call happened and the running count, never who called or why.
   await tellOren(env, `${shop.business}: call, ${Math.max(1, Math.round(m.secs / 60))} min, sent to the shop. ${u.minutes} of ${shop.included} min used (${periodDays(shop, n)}).`);
@@ -749,6 +752,31 @@ async function shopCall(env, shop, call, seen) {
     break;
   }
   return new Response(null, { status: 204 });
+}
+
+async function callerKey(agent, number) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${agent}|${String(number).replace(/[^\d+]/g, "")}`));
+  return `caller:${[...new Uint8Array(d)].slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("")}`;
+}
+
+/* The voice service asks this the moment a shop's phone rings, before the assistant speaks.
+   A number the shop has blocked is declined. A number that called before gets its short note.
+   Anything unknown, unsigned or slow: answer plainly with nothing, so the call is never held up. */
+async function callStart(request, env) {
+  const raw = await request.text();
+  if (raw.length > 100_000) return new Response(null, { status: 413 });
+  if (!(await signedByVoice(env, raw, request.headers.get("x-retell-signature")))) return new Response(null, { status: 401 });
+  let body;
+  try { body = JSON.parse(raw); } catch { return new Response(null, { status: 400 }); }
+  const c = body && body.call_inbound;
+  const empty = { call_inbound: { dynamic_variables: { caller_note: "" } } };
+  if (body.event !== "call_inbound" || !c) return json(empty);
+  const shop = await shopFor(env, c);
+  const from = String(c.from_number || "").replace(/[^\d+]/g, "");
+  if (!shop || !from) return json(empty);
+  if (Array.isArray(shop.blocked) && shop.blocked.includes(from)) return json({ call_inbound: { reject: true } });
+  const note = shop.memory ? await env.LEADS.get(await callerKey(shop.id, from)) : "";
+  return json({ call_inbound: { dynamic_variables: { caller_note: note ? line(note, 600) : "" } } });
 }
 
 /* Once a day: any shop whose 28 days ended gets its report, once. */
@@ -840,6 +868,16 @@ export default {
       } catch (err) {
         console.error("call failed", err && err.message);
         return secured(new Response(null, { status: 500 }));
+      }
+    }
+
+    if (url.pathname === "/api/call-start") {
+      if (request.method !== "POST") return secured(json({ ok: false, error: "Use POST." }, 405));
+      try {
+        return secured(await callStart(request, env));
+      } catch (err) {
+        console.error("call start failed", err && err.message);
+        return secured(json({ call_inbound: { dynamic_variables: { caller_note: "" } } }));
       }
     }
 
