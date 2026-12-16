@@ -6,17 +6,18 @@ import worker from "../src/index.js";
 function kv() {
   const m = new Map();
   const puts = [];
+  const meta = new Map();
   return {
     m,
     puts,
     async get(k, type) { const v = m.get(k); return v === undefined ? null : type === "json" ? JSON.parse(v) : v; },
-    async put(k, v) { puts.push(k); m.set(k, v); },
+    async put(k, v, o) { puts.push(k); m.set(k, v); if (o && o.metadata) meta.set(k, o.metadata); },
     async list({ prefix, cursor }) {
       const all = [...m.keys()].filter((k) => k.startsWith(prefix)).sort();
       const start = cursor ? Number(cursor) : 0;
       const page = all.slice(start, start + 1000);
       const done = start + 1000 >= all.length;
-      return { keys: page.map((name) => ({ name })), list_complete: done, cursor: done ? undefined : String(start + 1000) };
+      return { keys: page.map((name) => ({ name, metadata: meta.get(name) })), list_complete: done, cursor: done ? undefined : String(start + 1000) };
     },
   };
 }
@@ -207,4 +208,51 @@ test("a finished phone call reaches Telegram once, only when signed by the voice
   const other = JSON.stringify({ event: "call_started", call: { call_id: "c2" } });
   assert.equal((await worker.fetch(post(other), e)).status, 204);
   assert.equal(sent.length, 1);
+});
+
+test("a call on a shop's line is emailed to that shop, counted, and never sent to Telegram in full", async () => {
+  const { createHmac } = await import("node:crypto");
+  const { reports } = await import("../src/index.js");
+  const start = Date.UTC(2026, 11, 15);
+  const mk = (id, mins, extra = {}) => JSON.stringify({ event: "call_analyzed", call: { call_id: id, agent_id: "agent_shop1", call_type: "phone_call", from_number: "+15550100", start_timestamp: start + 3600000, end_timestamp: start + 3600000 + mins * 60000,
+    call_analysis: { call_summary: "Pat Sample has a burst pipe.", custom_analysis_data: { caller_name: "Pat Sample", need: "burst pipe in the kitchen", urgent: true, address: "12 Sample Street", ...extra } } } });
+  const post = (b, ts = Date.now()) => new Request("https://feedworkstudio.com/api/call", { method: "POST", body: b, headers: { "x-retell-signature": `v=${ts},d=${createHmac("sha256", "k").update(b + ts).digest("hex")}` } });
+  const e = env({ RETELL_KEY: "k", RESEND_API_KEY: "r" });
+  e.LEADS.m.set("agent:agent_shop1", JSON.stringify({ business: "Sample Pipe and Drain", to: ["office@example.test"], tz: "America/Chicago", included: 10, start: "2026-12-15" }));
+  sent = []; telegramOk = true;
+  assert.equal((await worker.fetch(post(mk("s1", 3)), e)).status, 204);
+  assert.equal((await worker.fetch(post(mk("s1", 3)), e)).status, 204);
+  const mails = () => sent.filter((x) => String(x.url).includes("resend"));
+  const tg = () => sent.filter((x) => String(x.url).includes("telegram"));
+  assert.equal(mails().length, 1);
+  assert.deepEqual(mails()[0].body.to, ["office@example.test"]);
+  assert.match(mails()[0].body.subject, /^URGENT: Call: Pat Sample, burst pipe/);
+  for (const part of ["Sample Pipe and Drain", "12 Sample Street", "burst pipe in the kitchen", "+15550100"]) assert.ok(mails()[0].body.text.includes(part), part);
+  assert.equal(tg().length, 1);
+  assert.ok(!tg()[0].body.text.includes("Pat Sample") && !tg()[0].body.text.includes("+15550100"));
+  assert.match(tg()[0].body.text, /3 of 10 min used/);
+  // 80 percent, then full: one heads up each, once
+  sent = [];
+  await worker.fetch(post(mk("s2", 5, { booked: true, booked_time: "Thursday 2 PM" })), e);
+  assert.equal(mails().length, 2);
+  assert.match(mails()[0].body.subject, /Booked: Pat Sample/);
+  assert.match(mails()[1].body.subject, /8 of 10 minutes used/);
+  sent = [];
+  await worker.fetch(post(mk("s3", 4)), e);
+  assert.match(mails()[1].body.text, /used all 10 minutes/);
+  sent = [];
+  await worker.fetch(post(mk("s4", 1)), e);
+  assert.equal(mails().length, 1);
+  // nothing while the first 28 days are still running, one report after, never twice
+  sent = [];
+  assert.equal(await reports(e, start + 20 * 86400000), 0);
+  assert.equal(await reports(e, start + 29 * 86400000), 1);
+  assert.equal(await reports(e, start + 30 * 86400000), 0);
+  const rep = mails()[0].body.text;
+  for (const part of ["Calls answered:   4", "Booked:           1", "Marked urgent:    4", "13 of 10 included", "Extra minutes:    3", "Dec 15 to Jan 11"]) assert.ok(rep.includes(part), part + "\n" + rep);
+  for (const x of sent) assert.ok(!JSON.stringify(x.body).includes("\u2014"));
+  // the shop's mail failing means the voice service is asked to try again
+  telegramOk = false; sent = [];
+  assert.equal((await worker.fetch(post(mk("s5", 1)), e)).status, 502);
+  telegramOk = true;
 });

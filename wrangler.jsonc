@@ -18,5 +18,7 @@
     "LEAD_FROM": "Feedwork Studio <leads@feedworkstudio.com>",
     "PORTAL_ORIGIN": "https://portal.feedworkstudio.com"
   },
+  /* once a day: send any shop its 4-week call report */
+  "triggers": { "crons": ["0 16 * * *"] },
   "observability": { "enabled": true }
 }

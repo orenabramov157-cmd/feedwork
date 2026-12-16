@@ -620,7 +620,6 @@ export function callText(call) {
   const a = call.call_analysis || {};
   const x = a.custom_analysis_data || {};
   const mins = Math.max(1, Math.round(((call.end_timestamp || 0) - (call.start_timestamp || 0)) / 60000));
-  const yes = (v) => v === true || v === "true";
   const rows = [
     `${yes(x.urgent) ? "URGENT " : ""}Phone call, ${mins} min${call.call_type === "web_call" ? " (test call)" : ""}`,
     call.from_number ? `From: ${line(call.from_number, 20)}` : "",
@@ -637,6 +636,156 @@ export function callText(call) {
   return rows.filter(Boolean).join("\n");
 }
 
+/* ---- Client receptionists ----
+   One voice account answers for many shops. A shop's line is known by its agent id:
+     KV  agent:<agent_id>  {"business":"Sample Pipe","to":["office@example.test"],"tz":"America/Chicago","included":500,"start":"2026-12-15"}
+   A call on a known line is emailed to that shop, never to Telegram in full. A call on any other line
+   (Feedwork's own) goes to Telegram as before. Each call leaves one small counting record, no caller details:
+     KV  use:<agent_id>:<period>:<call_id>   metadata {s: seconds, b: booked, u: urgent}
+   A period is 28 days, counted from the shop's start date. */
+const PERIOD_MS = 28 * 86400000;
+const CALLS_FROM = "Phone assistant <calls@feedworkstudio.com>";
+const yes = (v) => v === true || v === "true";
+
+async function shopFor(env, call) {
+  const id = String(call.agent_id || "").slice(0, 80);
+  if (!/^[A-Za-z0-9_-]+$/.test(id)) return null;
+  const shop = await env.LEADS.get(`agent:${id}`, "json");
+  if (!shop || !shop.business || !Array.isArray(shop.to) || !shop.to.length || !shop.to.every((t) => EMAIL.test(t))) return null;
+  return { included: 500, tz: OREN_TZ, ...shop, id };
+}
+function periodOf(shop, ms) {
+  const start = Date.parse(`${shop.start || "2026-01-01"}T00:00:00Z`);
+  return Math.max(0, Math.floor((ms - start) / PERIOD_MS));
+}
+function periodDays(shop, n) {
+  const start = Date.parse(`${shop.start || "2026-01-01"}T00:00:00Z`) + n * PERIOD_MS;
+  const day = (ms) => new Date(ms).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
+  return `${day(start)} to ${day(start + PERIOD_MS - 86400000)}`;
+}
+async function usage(env, shop, n) {
+  const sum = { calls: 0, seconds: 0, booked: 0, urgent: 0 };
+  let cursor;
+  do {
+    const page = await env.LEADS.list({ prefix: `use:${shop.id}:${n}:`, cursor });
+    for (const k of page.keys) {
+      const m = k.metadata || {};
+      sum.calls += 1; sum.seconds += Number(m.s) || 0; sum.booked += m.b ? 1 : 0; sum.urgent += m.u ? 1 : 0;
+    }
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  sum.minutes = Math.ceil(sum.seconds / 60);
+  return sum;
+}
+
+export function shopCallMail(shop, call) {
+  const a = call.call_analysis || {};
+  const x = a.custom_analysis_data || {};
+  const secs = Math.max(0, Math.round(((call.end_timestamp || 0) - (call.start_timestamp || 0)) / 1000));
+  const mins = Math.max(1, Math.round(secs / 60));
+  const who = line(x.caller_name || "", 80) || line(call.from_number || "", 20) || "a caller";
+  const need = line(x.need || "", 300);
+  const rows = [
+    `${yes(x.urgent) ? "URGENT. " : ""}Call to ${shop.business}, ${mins} min, ${at(new Date(call.start_timestamp || Date.now()).toISOString(), shop.tz)}`,
+    "",
+    x.caller_name ? `Name:    ${line(x.caller_name, 80)}` : "",
+    call.from_number ? `Number:  ${line(call.from_number, 20)}` : "",
+    x.callback_number ? `Call back on: ${line(x.callback_number, 30)}` : "",
+    x.address ? `Address: ${line(x.address, 200)}` : "",
+    need ? `Wants:   ${need}` : "",
+    yes(x.booked) ? `Booked:  ${line(x.booked_time || "yes, see your calendar", 120)}` : "",
+    yes(x.wants_callback) || yes(x.wants_call) ? `Asked for a call back${x.best_time ? `: ${line(x.best_time, 120)}` : ""}` : "",
+    x.language && !/^english$/i.test(x.language) ? `Spoke:   ${line(x.language, 40)}` : "",
+    a.call_summary ? `\n${line(a.call_summary, 1200)}` : "",
+    call.recording_url ? `\nListen: ${call.recording_url}` : "",
+    "",
+    "Sent by your phone assistant. To change a price, a fact or your hours, reply to this email in plain words.",
+  ];
+  return {
+    subject: `${yes(x.urgent) ? "URGENT: " : ""}${yes(x.booked) ? "Booked" : "Call"}: ${who}${need ? `, ${line(need, 60)}` : ""}`,
+    text: rows.filter((r) => r !== "").join("\n").replace(/\n{3,}/g, "\n\n"),
+    secs, booked: yes(x.booked), urgent: yes(x.urgent),
+  };
+}
+
+async function shopMail(env, shop, subject, text) {
+  if (!env.RESEND_API_KEY) return false;
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
+    body: JSON.stringify({ from: CALLS_FROM, to: shop.to, reply_to: env.LEAD_TO || "consult@feedworkstudio.com", subject, text }),
+  });
+  return res.ok;
+}
+async function tellOren(env, text) {
+  if (!env.TG_TOKEN || !env.TG_CHAT) return false;
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ chat_id: env.TG_CHAT, text, disable_web_page_preview: true }),
+    });
+    return res.ok;
+  } catch { return false; }
+}
+
+async function shopCall(env, shop, call, seen) {
+  const m = shopCallMail(shop, call);
+  // Not marked as seen unless it reached the shop, so the voice service tries again.
+  if (!(await shopMail(env, shop, m.subject, m.text))) return new Response(null, { status: 502 });
+  await env.LEADS.put(seen, new Date().toISOString(), { expirationTtl: 30 * 86400 });
+  const n = periodOf(shop, call.start_timestamp || Date.now());
+  await env.LEADS.put(`use:${shop.id}:${n}:${String(call.call_id).slice(0, 80)}`, "1", { expirationTtl: 120 * 86400, metadata: { s: m.secs, b: m.booked ? 1 : 0, u: m.urgent ? 1 : 0 } });
+  const u = await usage(env, shop, n);
+  // Oren sees that a call happened and the running count, never who called or why.
+  await tellOren(env, `${shop.business}: call, ${Math.max(1, Math.round(m.secs / 60))} min, sent to the shop. ${u.minutes} of ${shop.included} min used (${periodDays(shop, n)}).`);
+  for (const [mark, share] of [["full", 1], ["most", 0.8]]) {
+    if (u.minutes < shop.included * share) continue;
+    const key = `warn:${shop.id}:${n}:${mark}`;
+    if (await env.LEADS.get(key)) break;
+    const text = mark === "full"
+      ? `Your phone assistant has now used all ${shop.included} minutes included for ${periodDays(shop, n)}. It keeps answering. Minutes past ${shop.included} are billed as extra minutes, as in your agreement.`
+      : `Your phone assistant has used ${u.minutes} of the ${shop.included} minutes included for ${periodDays(shop, n)}. It keeps answering. This is only a heads up.`;
+    if (await shopMail(env, shop, `${shop.business}: ${u.minutes} of ${shop.included} minutes used`, text)) await env.LEADS.put(key, new Date().toISOString(), { expirationTtl: 120 * 86400 });
+    break;
+  }
+  return new Response(null, { status: 204 });
+}
+
+/* Once a day: any shop whose 28 days ended gets its report, once. */
+export async function reports(env, now = Date.now()) {
+  let cursor, done = 0;
+  do {
+    const page = await env.LEADS.list({ prefix: "agent:", cursor });
+    for (const k of page.keys) {
+      const shop = await shopFor(env, { agent_id: k.name.slice(6) });
+      if (!shop) continue;
+      const last = periodOf(shop, now) - 1;
+      if (last < 0 || Date.parse(`${shop.start || "2026-01-01"}T00:00:00Z`) > now) continue;
+      const key = `report:${shop.id}:${last}`;
+      if (await env.LEADS.get(key)) continue;
+      const u = await usage(env, shop, last);
+      const over = Math.max(0, u.minutes - shop.included);
+      const text = [
+        `${shop.business}, ${periodDays(shop, last)}`,
+        "",
+        `Calls answered:   ${u.calls}`,
+        `Booked:           ${u.booked}`,
+        `Marked urgent:    ${u.urgent}`,
+        `Minutes used:     ${u.minutes} of ${shop.included} included`,
+        over ? `Extra minutes:    ${over}` : "",
+        "",
+        "Every call above was also sent to you when it ended. To change a price, a fact or your hours, reply to this email in plain words.",
+      ].filter((r, i, all) => r !== "" || all[i - 1] !== "").join("\n");
+      if (!(await shopMail(env, shop, `${shop.business}: your last 4 weeks of calls`, text))) continue;
+      await env.LEADS.put(key, new Date(now).toISOString(), { expirationTtl: 400 * 86400 });
+      await tellOren(env, `${shop.business}: 4-week report sent. ${u.calls} calls, ${u.booked} booked, ${u.minutes} min${over ? `, ${over} extra minutes to bill` : ""}.`);
+      done += 1;
+    }
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  return done;
+}
+
 async function postCall(request, env) {
   const raw = await request.text();
   if (raw.length > 2_000_000) return new Response(null, { status: 413 });
@@ -647,6 +796,8 @@ async function postCall(request, env) {
   if (body.event !== "call_analyzed" || !call || !call.call_id) return new Response(null, { status: 204 });
   const seen = `call:${String(call.call_id).slice(0, 80)}`;
   if (await env.LEADS.get(seen)) return new Response(null, { status: 204 });
+  const shop = await shopFor(env, call);
+  if (shop) return shopCall(env, shop, call, seen);
   if (!env.TG_TOKEN || !env.TG_CHAT) return new Response(null, { status: 503 });
   const res = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, {
     method: "POST",
@@ -666,6 +817,9 @@ function secured(response) {
 }
 
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(reports(env).catch((err) => console.error("reports failed", err && err.message)));
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
 
