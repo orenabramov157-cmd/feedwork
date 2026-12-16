@@ -1,9 +1,9 @@
 /* Site promo: a free homepage, with 5 ads when the full site goes ahead. Shows a sample shop
    (Oak & Iron, invented) so the visitor sees what they get. Shows once after 25 seconds or half a
-   page of scrolling, never on form pages, stays away 14 days after a close and for good after a
+   page of scrolling, never on form pages or the receptionist page (a different buyer), stays away 14 days after a close and for good after a
    sign-up. Sends to /api/lead like the project form. */
 (function () {
-  var KEY = 'fw-promo', SKIP = /^\/(start|members|call|score|privacy|terms|samples|review)/;
+  var KEY = 'fw-promo', SKIP = /^\/(start|members|call|score|privacy|terms|samples|review|receptionist)/;
   if (SKIP.test(location.pathname)) return;
   try {
     var seen = JSON.parse(localStorage.getItem(KEY) || 'null');
