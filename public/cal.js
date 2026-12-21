@@ -11,7 +11,7 @@
   var link = document.createElement('a');
   link.href = url.href; link.textContent = 'Open the booking calendar';
   link.target = '_blank'; link.rel = 'noopener'; direct.appendChild(link);
-  url.searchParams.set('primary_color', '1a82e1');
+  url.searchParams.set('primary_color', '1672cc');
   url.searchParams.set('background_color', 'FFFFFF');
   url.searchParams.set('text_color', '0c2a4d');
   /* the page already says what the call is, so the widget shows only the calendar */

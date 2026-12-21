@@ -11,7 +11,7 @@
 .panel .hd b{font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.02em}
 .panel .hd span{font-size:15px;font-weight:600;color:var(--ink2)}
 .go-score{display:flex;gap:10px;margin-top:18px;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:10px}
-.go-score:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,130,225,.25)}
+.go-score:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,114,204,.25)}
 .go-score input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:0 0 0 16px;font:500 clamp(18px,1.7vw,24px) 'Switzer',system-ui,sans-serif;color:var(--ink)}
 .go-score input::placeholder{color:#8a94a3}
 .res{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap;font-size:15px;font-weight:700}

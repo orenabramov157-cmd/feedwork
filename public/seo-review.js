@@ -23,7 +23,7 @@
   url.searchParams.set('embed_type', 'Inline');
   url.searchParams.set('hide_gdpr_banner', '1');
   url.searchParams.set('hide_event_type_details', '1');
-  url.searchParams.set('primary_color', '1a82e1');
+  url.searchParams.set('primary_color', '1672cc');
   url.searchParams.set('text_color', '0c2a4d');
   url.searchParams.set('background_color', 'ffffff');
   var wait = document.getElementById('calWait');

@@ -6,8 +6,8 @@
 .top .panel .hd b{display:block;font-weight:700;color:var(--ink);font-size:clamp(17px,1.6vw,20px)}
 .top .panel .hd span{display:none}
 
-.ab{--mut:#5d6b80;--fa:#8a96a8;--ln:rgba(12,42,77,.12);--b:#1a82e1;--miss:#f08a24;--missT:#a85400;
-  margin-top:22px;background:#fff;color:var(--ink);border:1.5px solid var(--ln);border-radius:10px;text-align:left;box-shadow:0 2px 0 var(--tb),0 22px 60px rgba(26,130,225,.14);overflow:hidden;font-family:'Switzer',system-ui,sans-serif}
+.ab{--mut:#5d6b80;--fa:#8a96a8;--ln:rgba(12,42,77,.12);--b:#1672cc;--miss:#f08a24;--missT:#a85400;
+  margin-top:22px;background:#fff;color:var(--ink);border:1.5px solid var(--ln);border-radius:10px;text-align:left;box-shadow:0 2px 0 var(--tb),0 22px 60px rgba(22,114,204,.14);overflow:hidden;font-family:'Switzer',system-ui,sans-serif}
 .ab *{box-sizing:border-box}
 .ab:focus-within{border-color:var(--b)}
 .ab svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
