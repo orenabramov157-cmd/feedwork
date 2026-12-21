@@ -150,7 +150,7 @@ textarea.in{min-height:128px;resize:vertical;line-height:1.45}
 .nvp small{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
 .nvp .g a{display:flex;align-items:center;min-height:44px;font-size:20px;font-weight:700;letter-spacing:-.02em}.nvp .g a:hover,.nvp .g a[aria-current]{color:var(--blue)}
 .nvp .bs{display:grid;gap:10px;align-content:start}.nvp .bs a{text-align:center;border-radius:12px;font-weight:700;font-size:16px;padding:15px}.nvp .b1{background:var(--blue);color:#fff}.nvp .b2{border:1.5px solid var(--ink)}
-.ft .fb{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ft .fb .mark-sq{width:26px;height:26px}.ft .fb b{font-size:16px}.ft .fb small{font-size:14px;font-weight:600;opacity:.75;margin-left:4px}
+.ft .fb{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ft .fb .mark-sq{width:26px;height:26px}.ft .fb b{font-size:16px}.ft .fb small{font-size:14px;font-weight:600;margin-left:4px}
 @media(max-width:820px){.nvp{grid-template-columns:1fr 1fr;gap:20px 16px;padding:22px 18px 24px;max-height:calc(100dvh - 80px);overflow:auto}.nvp .g a{font-size:18px}.nvp .bs{grid-column:1/-1;grid-template-columns:1fr 1fr}}
 @media(max-width:380px){.nvl{gap:8px}}
 @media(max-width:359px){.nav .go{display:none}}
