@@ -8,7 +8,7 @@
   /* The field: a site as blacked-out lines. Each assistant lights different ones, then the lines resolve into "Your shop". */
   var cv = $('xfrC'); if (cv) (function () {
     var g = cv.getContext('2d'), cap = $('xfrT'), keys = [].slice.call($('xfr').querySelectorAll('.xfr-i')), LINES = cap.getAttribute('data-l').split('|'), END = cap.textContent;
-    var COL = [[12, 42, 77], [217, 119, 87], [120, 116, 222], [32, 128, 141]], BASE = [196, 204, 214], BLUE = [22,114,204], W, H, B = [], pitch, bh, run = 0, raf = 0, busy = false;
+    var COL = [[12, 42, 77], [217, 119, 87], [120, 116, 222], [32, 128, 141]], BASE = [196, 204, 214], BLUE = [23,117,208], W, H, B = [], pitch, bh, run = 0, raf = 0, busy = false;
     var S = { grow: 0, k: -1, beam: 0, lit: [0, 0, 0, 0], end: 0 };
     function rnd(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
     function ease(t) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3); }

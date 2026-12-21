@@ -62,10 +62,10 @@
   var steps = document.querySelectorAll('#rxFlow li'), end = document.getElementById('rxEnd'), picks = document.querySelectorAll('.rx-pick button'), det = document.getElementById('rxDet'), run = 0;
   var IC = { bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>', cal: '<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/><path d="m9 15 2 2 4-4"/>', tag: '<path d="M3 12V4h8l10 10-8 8z"/><path d="M7.5 8h.01"/>', pers: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>' };
   var ENDS = { u: ['Rings you first', 'Your phone rings before anything else happens. The caller stays on the line.', '#1f9d6b', 'Name, address, and that water is on the floor right now.', 'bell'],
-               b: ['Books the visit', 'Thursday at 9 goes on your calendar, in a slot you left open. The caller hears it confirmed, and can get it by text once texting is set up.', '#1672cc', 'Name, address, and what is wrong.', 'cal'],
-               p: ['Says your price', 'Only the prices you gave it, in your words. It never makes up a number.', '#1672cc', 'Which job they are asking about.', 'tag'],
+               b: ['Books the visit', 'Thursday at 9 goes on your calendar, in a slot you left open. The caller hears it confirmed, and can get it by text once texting is set up.', '#1775d0', 'Name, address, and what is wrong.', 'cal'],
+               p: ['Says your price', 'Only the prices you gave it, in your words. It never makes up a number.', '#1775d0', 'Which job they are asking about.', 'tag'],
                h: ['Passes the call to you', 'In the hours you set, your phone rings. Outside them it takes a message.', '#1f9d6b', 'Who is calling and what it is about.', 'pers'],
-               w: ['Waits for morning', 'Nobody wakes you. It is at the top of your summary when you get up.', '#1672cc', 'Name, number, and what they want quoted.', 'sun'] };
+               w: ['Waits for morning', 'Nobody wakes you. It is at the top of your summary when you get up.', '#1775d0', 'Name, number, and what they want quoted.', 'sun'] };
   function flow(k) {
     var id = ++run, e = ENDS[k];
     [].forEach.call(picks, function (p) { p.setAttribute('aria-pressed', String(p.getAttribute('data-k') === k)); });
