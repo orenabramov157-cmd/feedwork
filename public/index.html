@@ -278,7 +278,8 @@ main .sec{padding-top:clamp(56px,6.6vw,104px)}main .end{margin-top:clamp(56px,6.
 .nq a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 @media(max-width:820px){.nq-4{grid-template-columns:1fr}.nq p{font-size:18.5px;margin-top:12px}.nq-h{flex-direction:column;align-items:flex-start;gap:0}.nq-f{margin-top:16px}.nq-1{grid-template-columns:1fr}.nq-w{margin-right:-18px}.nq-wi{height:340px}.nq-ki{width:104%;margin-right:-10%}.nq .nq-b{font-size:17px;padding:15px 20px}.nq-h .nq-f{flex-wrap:wrap}.nq-kh{height:27vw}.nqk5{-webkit-text-stroke-width:1.2px}.nq-g{order:2}.nq-f b{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.nq-wi img{animation:none}.nq-kh span{transition:none}}
-</style></head>
+</style><style>/* the box keeps its opened height reserved, so the section below never moves */.panel-slot{display:flow-root;min-height:calc(450px + clamp(28px,6vh,64px))}@media(max-width:820px){.panel-slot{min-height:calc(490px + clamp(28px,6vh,64px))}}@media(prefers-reduced-motion:reduce){.panel-slot{min-height:0}}</style>
+</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="tick tp" aria-hidden="true"><div id="tk"><span>Websites</span><i></i><span>SEO</span><i></i><span>Ad creative</span><i></i><span>Receptionist</span><i></i><span>AI search</span><i></i><span>One price, agreed up front</span><i></i><span>Your domain, your hosting</span><i></i><span>Two revision rounds included</span><i></i></div></div>
@@ -296,10 +297,10 @@ main .sec{padding-top:clamp(56px,6.6vw,104px)}main .end{margin-top:clamp(56px,6.
 <main id="main">
 <section class="top pad">
   <h1 class="cap"><span class="l"><span>You make it.</span></span><span class="l o"><span><span>we get </span><span>it seen.</span></span></span></h1>
-  <div class="panel">
+  <div class="panel-slot"><div class="panel">
     <div class="hd"><b>See your site the way a customer does.</b><span>24 checks · free · ten seconds</span></div>
     <form class="go-score" action="/score" method="get"><label class="sr" for="hs">Website address</label><span class="tyw"><input id="hs" name="site" type="text" inputmode="url" autocomplete="url" placeholder="yourbrand.com" maxlength="200"><span class="ty" aria-hidden="true"><span id="tyt"></span><i></i></span></span><button class="btn" type="submit">Score my website</button></form>
-  </div>
+  </div></div>
 </section>
 <section class="sec dvs pad">
   <h2 class="h2 t2"><b class="bn">1,000,000+</b> small-business websites.<span><b class="bn">98%</b> have a gap. Find yours.</span></h2>
