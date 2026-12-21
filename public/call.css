@@ -34,3 +34,6 @@
   .mob2 a{display:block;text-align:center;background:#fff;border:1.5px solid var(--ink);border-radius:16px;font-weight:800;font-size:17px;letter-spacing:-.02em;padding:10px 6px}
   .mob2 small{display:block;font-weight:500;font-size:12px;letter-spacing:0;color:var(--ink2);margin-top:2px}
 }
+
+/* the calendar box holds its final height before the calendar arrives, so nothing moves */
+@media(min-width:821px){#calMount{min-height:630px}}
