@@ -20,6 +20,7 @@ Four services. Scope, price and timeline are agreed in writing before work begin
 - An automated phone receptionist. It answers every call in your shop's name, day and night, says it is automated, rings you first when a job is urgent, and books visits.
 - Price: $449 every 4 weeks. 500 minutes of calls included. Extra minutes are 35 cents each.
 - It can text callers their booking if they say yes on the call. Included in the price once phone carriers approve the shop, usually 2 to 3 weeks, for a one-time $19 sign-up fee. The shop needs a registered business and a website.
+- You see every call: an email when each call ends with who called, their number, what they need and whether a visit was booked. Urgent calls are marked urgent. A heads-up at 400 of the 500 minutes and a report every 4 weeks.
 - No setup fee. No contract. Cancel anytime with one message.
 - Hear it: call +1 424-738-9011. Details: https://feedworkstudio.com/receptionist
 
